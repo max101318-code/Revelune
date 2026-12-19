@@ -1,0 +1,51 @@
+{
+  "_comment": "Auto-provision manifest. Only fetches from the upstream official source of the tool itself, into decompiler-tools/_downloaded/ (bundled tool folders are never overwritten). 'auto': true = fetched on the first run that needs it; false = only when named with --provision <id>. pip/npm entries are always auto:false because they install into the machine's Python/Node environment, not just this folder - say it explicitly with --provision <id>. Disable the whole feature with --no-provision or DEOB_PROVISION=0. Kinds: file (direct download), github-archive (repo zip), pip (install requirements.txt), npm (install a bundled package's deps).",
+  "entries": [
+    {
+      "id": "unluac",
+      "engine": "unluac_java",
+      "env": "UNLUAC_JAR",
+      "kind": "file",
+      "label": "unluac.jar (SourceForge official project files) - needs Java 8+",
+      "url": "https://sourceforge.net/projects/unluac/files/latest/download",
+      "dest": "decompiler-tools/_downloaded/unluac/unluac.jar",
+      "magic": "PK",
+      "minBytes": 100000,
+      "auto": true,
+      "requires": { "cmd": "java" }
+    },
+
+    {
+      "id": "ljd",
+      "engine": "ljd_luajit",
+      "env": "LJD_DIR",
+      "kind": "github-archive",
+      "label": "LJD LuaJIT decompiler (AzurLaneTools/ljd, pure Python library) - needs Python 3",
+      "repo": "AzurLaneTools/ljd",
+      "ref": "main",
+      "dest": "decompiler-tools/_downloaded/ljd",
+      "entryProbe": ["main.py", "ljd/main.py", "ljd/tools.py"],
+      "auto": true,
+      "requires": { "python": true }
+    },
+
+    {
+      "id": "prometheus-deps",
+      "engine": "prometheus_v1",
+      "kind": "pip",
+      "label": "Prometheus v1 python deps (pip install -r the bundled requirements.txt)",
+      "requirements": "decompiler-tools/2-deobfuscators/Prometheus-Deobfuscator/requirements.txt",
+      "auto": false,
+      "requires": { "python": true, "file": "decompiler-tools/2-deobfuscators/Prometheus-Deobfuscator/pol.py" }
+    },
+
+    {
+      "id": "de4lua-deps",
+      "engine": "de4lua",
+      "kind": "npm",
+      "label": "De4Lua node deps (npm install inside the bundled De4Lua folder, ~40MB)",
+      "dir": "decompiler-tools/2-deobfuscators/De4Lua",
+      "auto": false
+    }
+  ]
+}

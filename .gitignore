@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.tox/
+.venv/
+venv/
+.eggs/
+*.egg-info/
+
+# Node tooling caches (Babel/Jest/eslint - not used today, ignored so adding them stays clean)
+.babel_cache/
+.cache/
+coverage/
+*.tsbuildinfo
+.npm/
+
+# Editors & OS
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Deobfuscator outputs & intermediates
+output/*
+!output/.gitkeep
+deob_output/
+*.deobf.luau
+*.deobf.lua
+*.trace.txt
+*.bc.bin
+# compiled-bytecode dumps produced by engine chains
+*.luac
+*.luauc
+
+# Local configuration (machine-specific paths); config.example.json stays tracked
+config.json
+
+# Downloaded Luau runtime (harness.js fetches it into bin/ on first run on Windows)
+bin/luau.zip

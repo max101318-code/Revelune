@@ -1,0 +1,632 @@
+{
+ "_comment": "External engines. Paths use $ENV or {input}/{output}/{key}; $DEOB_ROOT is this folder and $DEOB_TOOLS is decompiler-tools/, both defaulted by src/engines.js so a double-clicked START.bat needs no setup, and TOOLS_DIR still works for a tool set kept elsewhere. {input} is never the file you dropped in: src/engines.js stages an ASCII, .lua-suffixed copy in the output folder first, because several tools write beside the path they are given and one rewrites the input itself when its name has no .lua ending. 'stdin' = the tool is a console REPL that ignores argv, so this line is typed in for it. 'outputBeforeCrash' = a declared exception for tools that write a complete file and then exit badly (Ironbrew calls Console.ReadKey() on a piped stdin); no other engine's failure is forgiven. 'partialExit' = this exit code means the tool wrote a usable *partial* file and graded itself that way (XHider exits 3 when some instructions stayed unclassified); unlike outputBeforeCrash it is a documented outcome, and the output file still has to exist and be non-empty. 'then' = feed output to a decompiler engine. 'detect' regexes run on the first 200KB; --engine <name> forces one, and an engine with \"detect\": [] can ONLY be forced - that is deliberate for tools that execute the input (goofy runs your file in a local Lua interpreter outside our sandbox). 'stdout':true = the tool prints its result to stdout and we capture it into {output}. Bytecode engines match compiled inputs by magic header: unluac_java (\\u001bLua), luau_decompiler_rs (\\u0000luau), ljd_luajit (\\u001bLJ); clua_decompiler is magic-agnostic. None are downloaded or run until you enable them and set the env vars. 'needs' lists the files that prove this engine is really installed - it is for a tool we may not ship (no licence upstream), so it lives in external/, which $DEOB_EXTERNAL defaults to inside this folder; an engine that fails its 'needs' is not auto-detected, and a forced --engine run stops before it stages anything and prints 'needsNote' instead of the tool's own ENOENT. 'brands' are the protector names this engine owns, which is how the announcement says 'an engine for this one is installed' instead of 'no engine for this one'.",
+ "engines": [
+  {
+   "name": "luraph_v14x_fork",
+   "label": "Luraph v14.7/14.8/14.9/15 fork (luraph-v15-v14.x-deobfuscator, python deob.py; downloads a Luau runtime on first run)",
+   "enabled": false,
+   "detect": [
+    "Luraph Obfuscator v14"
+   ],
+   "cmd": [
+    "python",
+    "$LURAPH_FORK_DIR/deob.py",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "cwd": "$LURAPH_FORK_DIR",
+   "timeout": 1800
+  },
+  {
+   "name": "luaobfuscator_ferib",
+   "label": "LuaObfuscator.com (Ferib) VM scripts - NOT Luraph (top-level deobfuscate.py of the fork repo, pure python)",
+   "enabled": false,
+   "detect": [
+    "luaobfuscator\\.com",
+    "LuaObfuscator"
+   ],
+   "cmd": [
+    "python",
+    "$LURAPH_FORK_ROOT/deobfuscate.py",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "cwd": "$LURAPH_FORK_ROOT",
+   "timeout": 600
+  },
+  {
+   "name": "unluac_rs",
+   "label": "unluac-rs (Lua/LuaJIT/Luau bytecode -> source; native binary bundled at decompiler-tools/1-bytecode-decompilers/unluac-rs/bin, rebuilt with cargo build --release -p unluac-cli). It is listed before unluac_java because on this machine it decompiles Ironbrew's Lua 5.1 dump, where Java unluac aborts at 'Register r1 is out of range'",
+   "enabled": false,
+   "detect": [
+    "\\u001bLua"
+   ],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/unluac-rs/bin/unluac-cli.exe",
+    "-i",
+    "{input}",
+    "-o",
+    "{output}",
+    "-n",
+    "heuristic"
+   ],
+   "timeout": 300
+  },
+  {
+   "name": "luadec",
+   "label": "luadec 5.1 (viruscamp/luadec; unbuilt C sources in decompiler-tools/1-bytecode-decompilers/luadec - reads Lua 5.1/5.2/5.3 bytecode, NOT Luau; build: see README_ENGINES.md)",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/luadec/luadec/luadec.exe",
+    "-o",
+    "{output}",
+    "{input}"
+   ],
+   "timeout": 300
+  },
+  {
+   "name": "moonsec_v3",
+   "label": "MoonSec V3 -> bytecode -> source",
+   "enabled": false,
+   "detect": [
+    "MoonSec",
+    "Moonsec"
+   ],
+   "cmd": [
+    "dotnet",
+    "$MOONSEC_DIR/MoonsecDeobfuscator.dll",
+    "-dev",
+    "-i",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "bytecode": true,
+   "then": "unluac_rs",
+   "timeout": 180
+  },
+  {
+   "name": "ironbrew2",
+   "label": "Ironbrew2 (Asteriva/IronbrewDeobfuscator, GPL-3, dotnet 8) -> bytecode -> source. Its beta CLI ignores argv and reads one console line, and it stops on a key press it cannot read after writing the file - that line is typed in through 'stdin' and the crash is declared by 'outputBeforeCrash'",
+   "enabled": false,
+   "detect": [
+    "IronBrew",
+    "Ironbrew"
+   ],
+   "cmd": [
+    "dotnet",
+    "$DEOB_TOOLS/2-deobfuscators/IronbrewDeobfuscator/bin/Release/net8.0/IronbrewDeobfuscator.dll"
+   ],
+   "stdin": "deobf -t ib2 -f {input} -o {output}",
+   "outputBeforeCrash": true,
+   "bytecode": true,
+   "then": "unluac_rs",
+   "timeout": 180
+  },
+  {
+   "name": "luraph_v11",
+   "label": "Luraph v11.5-11.8.1 only (TheGreatSageEqualToHeaven, Java 8+) -> bytecode -> source",
+   "enabled": false,
+   "detect": [
+    "Luraph Obfuscator v11"
+   ],
+   "cmd": [
+    "java",
+    "-jar",
+    "$LURAPH11_JAR",
+    "-i",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "bytecode": true,
+   "then": "unluac_rs",
+   "timeout": 300
+  },
+  {
+   "name": "prometheus_v1",
+   "label": "Prometheus (0x251/Prometheus-Deobfuscator, python 3.12, pip install -r requirements.txt)",
+   "enabled": false,
+   "detect": [
+    "Prometheus"
+   ],
+   "cmd": [
+    "python",
+    "$DEOB_TOOLS/2-deobfuscators/Prometheus-Deobfuscator/pol.py",
+    "{input}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/Prometheus-Deobfuscator",
+   "produces": "{inputbase}_deobf.lua",
+   "timeout": 300
+  },
+  {
+   "name": "prometheus_v2",
+   "label": "Prometheus V2 (0x251/Prometheus-DeobfuscatorV2; needs lua 5.1 or luajit AND the wcrddn/Prometheus source unzipped into decompiler-tools/2-deobfuscators/Prometheus-DeobfuscatorV2/Prometheus)",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "lua",
+    "$DEOB_TOOLS/2-deobfuscators/Prometheus-DeobfuscatorV2/src/deob/cli.lua",
+    "{input}",
+    "--trace",
+    "api",
+    "--out",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/Prometheus-DeobfuscatorV2",
+   "timeout": 300
+  },
+  {
+   "name": "de4lua",
+   "label": "De4Lua (ShufflePerson, node; in development)",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/2-deobfuscators/De4Lua/src/index.ts",
+    "{input}",
+    "{output}"
+   ],
+   "timeout": 120
+  },
+  {
+   "name": "hercules_deobf",
+   "label": "deobfhercules (hercules-deobfuscator, python 3 純標準函式庫) - Hercules 的 VM 與 BytecodeEncoder 靜態拆解; 2026-10-06 實測: 本夾 [11] maximum 檔還原出 78 條頂層指令/47 個常數, light..heavy 那三級它找不到 payload 所以自己回非零",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "python",
+    "$DEOB_TOOLS/2-deobfuscators/HerculesDeobfuscator/hercules/deobfhercules_fixed/deobfhercules.py",
+    "{input}",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/HerculesDeobfuscator/hercules/deobfhercules_fixed",
+   "timeout": 120
+  },
+  {
+   "name": "clyde",
+   "label": "ClydeDeobfuscator (JamiesNolandGiggleShi1er, node, MIT; 上游號稱 Clyde V2-V6 的 stack/register VM) - 全靜態符號執行, 不跑輸入; 附件沒附樣本檔, 所以這台只驗證過它對非 Clyde 檔會正經地回非零",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/2-deobfuscators/ClydeDeobfuscator/cli.js",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/ClydeDeobfuscator",
+   "timeout": 600
+  },
+  {
+   "name": "ironveil",
+   "label": "Ironveil v1 deobfuscator (prostone_, node, MIT) - base64+xorshift+LZW 全靜態; vendored 副本把上游拿輸入文字去跑 JS eval 的兩處換成只讀算術的解析器, 實測輸出與上游 Samples/deobfuscated.lua 逐字相同",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/2-deobfuscators/IronveilDeobfuscatorV1/deobfuscator/index.js",
+    "{input}",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/IronveilDeobfuscatorV1/deobfuscator",
+   "timeout": 600
+  },
+  {
+   "name": "leakd_luaobf",
+   "label": "LeakD LuaObfuscator deobfuscator (Prostone, node, MIT; Chaotic Good/Evil) - 靜態還原它那台 VM; 沒有 --out 時它會寫進自己樹裡的 output/, 所以這條一定帶著 --out",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/2-deobfuscators/LeakDLuaObfuscatorDeobf/index.js",
+    "{input}",
+    "--out",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/LeakDLuaObfuscatorDeobf",
+   "timeout": 600
+  },
+  {
+   "name": "fuscator77",
+   "label": "77fuscator deobfuscator (Bytecode1337, .NET 8, MIT; 隨附 bin/Debug/net8.0/deobfuscator.exe) - 靜態重建標準 Lua 5.1 二元 chunk, 因此要再接 unluac_rs; 2026-10-06 實測: tests/hello-obfuscated.lua 還原後在 Lua 5.1 下跑起來與原檔 stdout 逐字相同",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "$DEOB_TOOLS/2-deobfuscators/77fuscatorDeobfuscator/bin/Debug/net8.0/deobfuscator.exe",
+    "{input}",
+    "-o",
+    "{output}",
+    "--strings"
+   ],
+   "bytecode": true,
+   "then": "unluac_rs",
+   "timeout": 300
+  },
+  {
+   "name": "luapro_format",
+   "label": "LuaPro formatter (Vurv78/LuaPro, GPL-3, pure Lua 5.1) - pretty-print only. Needs a real lua/luajit on PATH: the bundled bin/luau cannot start it (Luau has no require and no package.path). Overlaps src/luafmt.js, which runs without any Lua",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "lua",
+    "src/cli.lua",
+    "format",
+    "{input}",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/LuaPro",
+   "timeout": 60
+  },
+  {
+   "name": "xhider",
+   "label": "XHider deobfuscator (memcpython/lua-deobfuscators, .NET 8, MIT) - 全靜態拆它那層 [[XHD:...]] 容器與 opcode handler, 不執行輸入; 隨附的 bin/ 是 2026-10-09 本機 dotnet build 的成品 (上游也提交 bin/obj, 我們只附自己編的那份, 並拿掉 obj 與 *.pdb). 結束碼是它的輸出契約: 0=每個 handler 都分類了, 3=檔已寫出但仍有未分類指令 (用 partialExit 承認這份部分成果), 1=不是 XHider 的檔, 2=參數不對. 2026-10-09 實測: 非 XHider 輸入回 rc=1 且不輸出任何檔",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "$DEOB_TOOLS/2-deobfuscators/XHiderDeobfuscator/bin/Release/net8.0/XHiderDeobfuscator.exe",
+    "{input}",
+    "{output}"
+   ],
+   "partialExit": 3,
+   "timeout": 300
+  },
+  {
+   "name": "luast",
+   "label": "Luast 常數池就地還原 (HamieXD/luast-deobfuscator 的分析層 + 我們的 restore.py, python 純標準函式庫, MIT) - 開檔讀文字、把被當成值使用的 pool[i] 讀取換成它在開機置換之後的字面值, 全程不執行輸入. 2026-10-12 實測: 隨附樣本 537 個池讀取裡 386 個摺成字面值 (前綴與開機置換語句本身一律不動, 那樣寫出來的文字編不過), 產物過 bin/luau-ast.exe; level 2/3 的字串加密這版不解 (上游只寫了 b4_inv/decode_stream, 沒有接線). 沒有可摺的池讀取時回 rc=1 且不輸出任何檔",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "python",
+    "$DEOB_TOOLS/2-deobfuscators/LuastDeobfuscator/restore.py",
+    "{input}",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/LuastDeobfuscator",
+   "timeout": 300
+  },
+  {
+   "name": "goofy",
+   "label": "Goofyscator V10 devirtualizer (memcpython/lua-deobfuscators, node, MIT, 零 npm 依賴) - 上游做靜態 data-flow 加結構化還原. 這台和資料夾裡其他去混淆器不一樣: src/runtime/probe.js 會 spawnSync 一個本機 lua (lua5.4/lua5.3/lua/texlua 或 $LUA), 把「你的輸入」真的跑起來擷取 VM 狀態, 而那不在本專案的沙盒 (Job Object 記憶體上限) 裡面. 所以它不進 auto-decompile.py 的自動工具清單、detect 一律留空, 只能由使用者自己 --engine goofy 點名, 也請只用在自己有權執行的檔上. 2026-10-09 實測: 非 Goofyscator 輸入在 parse 階段就回 rc=1 (Not a Goofyscator table wrapper) 且不輸出",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/2-deobfuscators/GoofyscatorDeobfuscator/src/cli.js",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "cwd": "$DEOB_TOOLS/2-deobfuscators/GoofyscatorDeobfuscator",
+   "timeout": 600
+  },
+  {
+   "name": "unluac_java",
+   "label": "unluac (Java 8+; set UNLUAC_JAR to unluac.jar) - Lua 5.1-5.4 bytecode -> source, MIT",
+   "enabled": false,
+   "detect": [
+    "\\u001bLua"
+   ],
+   "cmd": [
+    "java",
+    "-jar",
+    "$UNLUAC_JAR",
+    "{input}"
+   ],
+   "stdout": true,
+   "timeout": 300
+  },
+  {
+   "name": "luau_decompiler_rs",
+   "label": "luau-decompiler (PumbaaDev, Rust; bundled build at decompiler-tools/1-bytecode-decompilers/luau-decompiler/bin - the python dispatcher takes $LUAU_DEC_EXE instead when it is set) - Luau bytecode v3-v9 -> source, MIT. Second opinion after unluau; not exercised on this machine because no Luau bytecode file exists here to feed it",
+   "enabled": false,
+   "detect": [
+    "\\u0000luau"
+   ],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/luau-decompiler/bin/luau-decompiler.exe",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "timeout": 300
+  },
+  {
+   "name": "unluau_cli",
+   "label": "Unluau (atrexus/unluau, C# .NET 6; set UNLUAU_EXE to Unluau.CLI.exe, or use one_click_luraph.bat with the bundled decompiler-tools) - Luau bytecode -> source",
+   "enabled": false,
+   "detect": [
+    "\\u0000luau"
+   ],
+   "cmd": [
+    "$UNLUAU_EXE",
+    "{input}",
+    "-o",
+    "{output}"
+   ],
+   "timeout": 300
+  },
+  {
+   "name": "clua_decompiler",
+   "label": "cLuaDecompiler (Coldzer0, Free Pascal/Lazarus; builds to a native cLuaDecompiler.exe in decompiler-tools/1-bytecode-decompilers/LuaDecompiler) - Lua 5.1-5.5 bytecode -> source, AGPL-3.0. NOT Luau",
+   "enabled": false,
+   "detect": [],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/LuaDecompiler/bin/cLuaDecompiler.exe",
+    "--dec",
+    "{input}"
+   ],
+   "stdout": true,
+   "timeout": 300
+  },
+  {
+   "name": "ljd_luajit",
+   "label": "LJD LuaJIT Decompiler (AzurLaneTools/ljd, Python 3; set LJD_DIR to the unpacked repo root - or let --provision fetch it) - LuaJIT 2.x bytecode -> source",
+   "enabled": false,
+   "detect": [
+    "\\u001bLJ"
+   ],
+   "cmd": [
+    "python",
+    "src/ljd_cli.py",
+    "{input}"
+   ],
+   "stdout": true,
+   "timeout": 300
+  },
+  {
+   "name": "psu_deobf",
+   "label": "PSU Obfuscator 4.0.A 靜態 devirt (memcpython/PSU-Deobfuscator, node) - 把它那 256 槽、用二元搜尋樹分派的 VM 靜態分類後重建成標準 Lua 5.1 位元組碼, 再交給 unluac_rs 反編譯; --check 這一步完全不需要 Java。它不在壓縮檔裡: 上游沒有任何授權宣告 (LICENSE、README、package.json 都查過), 所以只能由使用者自己放到 external/PSU-Deobfuscator。2026-10-11 實測: 用戶的 93,867 B 真檔 -> 54,620 B 位元組碼 (handlers=256, unknown=0, rc=0) -> 本專案隨附的 unluac-rs 出 122,288 B 可讀源碼; 同一檔在沒有這引擎時只有 947 B 的行為追蹤。餵非 PSU 的檔它自己退出 1 並說 Input does not contain a PSU payload, 所以不會產出假結果",
+   "enabled": false,
+   "detect": [
+    "PSU\\|"
+   ],
+   "brands": [
+    "PSU"
+   ],
+   "cmd": [
+    "node",
+    "$DEOB_EXTERNAL/PSU-Deobfuscator/src/cli.js",
+    "{input}",
+    "--check",
+    "--bytecode",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_EXTERNAL/PSU-Deobfuscator/src/cli.js",
+    "$DEOB_EXTERNAL/PSU-Deobfuscator/node_modules/luaparse/package.json"
+   ],
+   "needsNote": "PSU 的 devirt 我們不能替您下載或附在壓縮檔裡 (上游 memcpython/PSU-Deobfuscator 沒有授權宣告)。要還原這一檔: 自己抓官方來源, 把整個資料夾放成 <本夾>/external/PSU-Deobfuscator, 在裡面執行 npm install (它用到 luaparse), 重跑即可。放好之前這一檔仍會照常交付, 只是只有行為追蹤。",
+   "bytecode": true,
+   "then": "unluac_rs",
+   "timeout": 300
+  },
+  {
+   "name": "fission",
+   "label": "UNBUILT (user must build / place the tool): Fission (SecondNewtonLaw/Fission, C++23 Luau decompiler, MIT; LICENSE 正文逐字 MIT, HEAD 61★ 2026-12-12, API 亦認 MIT). 從零自研、非 Tovek/medal 血統, Rosetta 榜 1230/1230. 本樹 2026-12-13 用 MSVC 14.44 + cmake 4.4.4 親自編出 Fission.CLI 並實測: raw Luau BC v6 三支 (p03_unary/m02_mirror_branch/m04_mirror_flow) rc=0, clean 輸出過本樹 luau-ast 語法閘 3/3, p03 的 IR 與答案 ir_equal=True/cov=1.0 (與現有引擎打平, 無增量); v12 兩支成功、callheavy_v12_fboff 拒絕 (與本樹 Tovek 一致). 靜態反編譯器, 不執行輸入. 要它: 自行 clone 官方 source 編出 Fission.CLI.exe 放 decompiler-tools/Fission/Release/.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/Fission/Release/Fission.CLI.exe",
+    "--vanilla-file",
+    "{input}",
+    "--omit-comments",
+    "--auto-name",
+    "-o",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/Fission/Release/Fission.CLI.exe"
+   ],
+   "needsNote": "Fission 需 C++23 + cmake 3.31+ 自行編譯 (本樹實測可編, 但交付不含 5MB exe)。cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target Fission.CLI --config Release, 把 Fission.CLI.exe 放成 <本夾>/decompiler-tools/Fission/Release/.",
+   "timeout": 120
+  },
+  {
+   "name": "fission_dec",
+   "label": "SecondNewtonLaw/Fission v1.0.9-beta (MIT 預編譯 Windows x64 二進位 Fission.Batch, 已逐位元組 vendored 於 1-bytecode-decompilers/FissionDecompiler/, release asset sha256 6af7b5c8… 與官方 digest 相符, 見該夾 SOURCE.txt; 純靜態 Luau 位元組碼 BC 3-14 -> 結構化 Luau, 不執行輸入、不上網. tools/fission_decompile.py 從它的 JSONL 取 output 並封頂部分還原. 2026-12-13 本樹實測: 答案卡 verified.bc 163 B -> 863 B 含 add(40)/value+2 與答案逐字相同、過 luau-ast 解析閘; Fission 對任意檔證明不了交回的是原來的整個程式, 交付照樣封頂部分還原. 刻意不在任何棒次列裡, 要 --order fission_dec,... 自己點名)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/FissionDecompiler/bin/fission-batch.exe",
+    "--kind",
+    "bytecode",
+    "{input}",
+    "--out",
+    "{output}.fission.jsonl"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/FissionDecompiler/bin/fission-batch.exe"
+   ],
+   "needsNote": "已 vendored 官方預編譯 release 1.0.9-beta (fission-batch-windows-x86_64.exe, sha256 6af7b5c8…), 解壓二進位逐位元組放進 <本夾>/decompiler-tools/1-bytecode-decompilers/FissionDecompiler/bin/. 不需 C++/cmake 工具鏈. 注意 engines.json 這條 cmd 是上游 CLI 的直接形式 (JSONL 寫到 {output}.fission.jsonl); 主派發器 auto-decompile.py 實際走 tools/fission_decompile.py 外層, 它把 JSONL 的 output 欄位抽出成 {output} 的 Lua 源碼並加狀態頭. 外層上限 600s 依 p688 那條『每台 bytecode reader >= 258*2 秒』的負載尺 (與 cLua/pyluajit 同排), wrapper 單檔 120s 不變.",
+   "timeout": 600
+  },
+  {
+   "name": "zionqyl_luau_dec",
+   "label": "zionqyl/luau-decompiler v0.4.0-rc.5 (MIT 預編譯 Windows x64 二進位, 已逐位元組 vendored 於 1-bytecode-decompilers/zionqyl-luau-decompiler/, release zip sha256 41b45bbd…, 見該夾 SOURCE.txt; 純靜態 Luau 位元組碼 BC 3-14 -> 結構化 Luau 源碼, 不執行輸入、不上網. 2026-12-13 本樹實測: 官方答案卡 verified.bc 163 B -> 234 B 與答案逐字相同; 真樣本 m02_mirror_branch.luac 1,213 B -> 3,039 B、m04_mirror_flow.luac 1,795 B -> 4,198 B, 皆 complete=true/quality=structured 且過 luau-ast 解析閘; 但 complete=true 只代表這支程式解完, 它證明不了交回的是原來的整個程式, 所以交付照樣封頂部分還原. 它刻意不在任何棒次列裡, 要用 --order zionqyl_luau_dec,... 自己點名)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/zionqyl-luau-decompiler/bin/luau-decompile.exe",
+    "decompile",
+    "{input}",
+    "-o",
+    "{output}",
+    "--force"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/1-bytecode-decompilers/zionqyl-luau-decompiler/bin/luau-decompile.exe"
+   ],
+   "needsNote": "已 vendored 官方預編譯 release v0.4.0-rc.5 (windows-x64.zip, sha256 41b45bbd…), 解壓內容逐位元組放進 <本夾>/decompiler-tools/1-bytecode-decompilers/zionqyl-luau-decompiler/. 二進位在 bin/luau-decompile.exe; 不需 cargo/工具鏈.",
+   "timeout": 120
+  },
+  {
+   "name": "insane_luau",
+   "label": "UNBUILT (user must build / place the tool): Bradar2000/InsaneLuau (C++17 library+CLI, MIT 正文逐字 MIT, HEAD 0★ 2026-12-06). BC 3-9, 以 IR 還原運算式與控制流, 強調不輸出暫存器流; 有 tests/docs/THIRD_PARTY_NOTICES, 結構完整. 本輪僅核實授權與原始碼 (34 檔), 未編譯實測.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/InsaneLuau/build/insane_luau",
+    "{input}",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/InsaneLuau/build/insane_luau"
+   ],
+   "needsNote": "抓 Bradar2000/InsaneLuau 官方 source 並依 README 編出 CLI, 把可執行檔放成 <本夾>/decompiler-tools/InsaneLuau/build/insane_luau.",
+   "timeout": 120
+  },
+  {
+   "name": "rusty_lua_dec",
+   "label": "UNBUILT (user must build / place the tool): dondish/RustyLuaDec (Rust, MIT 正文逐字 MIT, HEAD 10★ 2023-09-02). 官方 Lua 5.4 位元組碼反組譯+反編譯; Lua 5.4 是本工具鏈的空白 (現有 luadec/unluac 主攻 5.1). 本輪僅核實授權與原始碼 (19 檔), 未編譯實測.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/RustyLuaDec/target/release/rusty_lua_dec",
+    "{input}",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/RustyLuaDec/target/release/rusty_lua_dec"
+   ],
+   "needsNote": "抓 dondish/RustyLuaDec 官方 source, cargo build --release, 把 target/release/rusty_lua_dec 放成 <本夾>/decompiler-tools/RustyLuaDec/target/release/.",
+   "timeout": 120
+  },
+  {
+   "name": "dslua_decompiler",
+   "label": "UNBUILT (user must build / place the tool): katalash/DSLuaDecompiler (C#, MIT 正文逐字 MIT, HEAD 168★ 2025-05-09). Lua/HavokScript 反編譯器 (黑魂/血源/隻狼 AI lua); HavokScript 分支本工具鏈完全沒有. 本輪僅核實授權與原始碼 (101 檔), 未編譯實測.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "dotnet",
+    "$DEOB_TOOLS/DSLuaDecompiler/DecompilerTester/bin/Release/DecompilerTester.dll",
+    "{input}",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/DSLuaDecompiler/DecompilerTester/bin/Release/DecompilerTester.dll"
+   ],
+   "needsNote": "抓 katalash/DSLuaDecompiler 官方 source, dotnet build -c Release, 把 DecompilerTester.dll 放成 <本夾>/decompiler-tools/DSLuaDecompiler/DecompilerTester/bin/Release/. 需 .NET SDK.",
+   "timeout": 120
+  },
+  {
+   "name": "lua_decompy",
+   "label": "UNBUILT (user must build / place the tool): CPunch/LuaDecompy (Python 3 純標準函式庫, MIT 正文逐字 MIT, HEAD 26★ 2023-12-09). 實驗性 Lua 5.1 dump 反編譯器, 入口 python main.py <luac>, stdout 交反組譯+偽碼. 2026-12-13 本樹實測 rc=0 能跑, 但輸出非可解析原始碼且作者自述只能解極簡單腳本, 與既有 Lua 5.1 讀者重疊, 故 detect 為空、只可 --engine 點名.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "python",
+    "$DEOB_TOOLS/LuaDecompy/main.py",
+    "{input}"
+   ],
+   "stdout": true,
+   "needs": [
+    "$DEOB_TOOLS/LuaDecompy/main.py",
+    "$DEOB_TOOLS/LuaDecompy/lparser.py",
+    "$DEOB_TOOLS/LuaDecompy/lundump.py"
+   ],
+   "needsNote": "抓 CPunch/LuaDecompy 官方 source, 把 main.py/lparser.py/lundump.py 放成 <本夾>/decompiler-tools/LuaDecompy/. 需 Python 3.10+.",
+   "timeout": 60
+  },
+  {
+   "name": "luajit_dec_v2",
+   "label": "UNBUILT (user must build / place the tool): marsinator358/luajit-decompiler-v2 (C++, MIT 正文逐字 MIT — GitHub API 誤報 NOASSERTION, LICENSE 1230B 含 marsinator358/LuaJIT/Lua 三方版權, HEAD 496★; 本樹 clone 實測最後 commit 2026-05-14, 資料表 2026-11-25 應為 release 日). LuaJIT 位元組碼反編譯器 v2, 支援 goto 與 strip 除錯資訊; 與現有 ljd (2013 Python, Andrian Nord 血統) 非同源 (Mike Pall/PUC-Rio 版權頭). 本樹 2026-12-13 用 MSVC 14.44 (/J /std:c++20, 加 user32/comdlg32/shlwapi) 親自編出 265KB exe 並與 ljd 對打 9 支真 LuaJIT 檔: 2 支有答案的 float/string 完全打平 (string T2/cov=1.0/ir_equal, float T4/cov=0.2143), 其餘 7 支 v2 語句數全數不多於 ljd (最多少 15 條), 且 v2 丟失 float 的 .0 尾綴; 唯一進步是 config.ljbc ljd 產出語法錯的 `cfg.volume = --cfg.volume`, v2 寫成有效的 `-(-cfg.volume)`. 綜合未達『多解一條語句且不回退』, 故維持停用, 只留手動 opt-in 入口. 工具寫檔不寫 stdout, 用 src/luajit_v2_cli.py 包一層.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "python",
+    "src/luajit_v2_cli.py",
+    "$DEOB_TOOLS/luajit-decompiler-v2/luajit-decompiler-v2.exe",
+    "{input}"
+   ],
+   "stdout": true,
+   "needs": [
+    "$DEOB_TOOLS/luajit-decompiler-v2/luajit-decompiler-v2.exe"
+   ],
+   "needsNote": "抓 marsinator358/luajit-decompiler-v2 release exe, 放成 <本夾>/decompiler-tools/luajit-decompiler-v2/luajit-decompiler-v2.exe; 或自行用 Visual Studio 編 main.cpp+ast/bytecode/lua 三目錄 (/J /std:c++20 /EHsc, link user32 comdlg32 shlwapi). 本機實測 A/B 見 label, 未達增量故不自動路由.",
+   "timeout": 120
+  },
+  {
+   "name": "bypassx",
+   "label": "UNBUILT (user must build / place the tool): BypassX-Deobf 鏡像 (sanzprime22/BypassX-Deobf, MIT 正文逐字 MIT, 上游 LegendXD221 已 404; HEAD 2026-12-09, 266 檔但本體是 Discord bot 非命令列引擎). 唯一覆蓋 8 個本工具鏈空白品牌的 MIT 專案: Synapse Xen/WeAreDevs/PSU/SLua/wYnFuscate/Boronide/DarkSec/25ms, 且 Luraph v11->v15.1 (無 v15.2). 27 服務加權位元組簽名 + 信心百分比. 本輪僅核實授權與原始碼; 因它是 bot (.detect file:), 無直接命令列入口, 需另寫適配層, 故 detect 為空、未接入管線.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "node",
+    "$DEOB_TOOLS/BypassX-Deobf/src/index.js",
+    "{input}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/BypassX-Deobf/src/index.js",
+    "$DEOB_TOOLS/BypassX-Deobf/node_modules"
+   ],
+   "needsNote": "抓 sanzprime22/BypassX-Deobf 鏡像 (上游已刪), npm install, 放成 <本夾>/decompiler-tools/BypassX-Deobf/. 注意它是 Discord bot, 此 cmd 僅為佔位, 需另寫非同步適配層才能真正還原; 本輪未驗證.",
+   "timeout": 120
+  },
+  {
+   "name": "polaris_luau_dec",
+   "label": "UNBUILT (user must build / place the tool): PolarisHub/luau-disassembler-decompiler (Luau/Rust, MIT 正文逐字 MIT, HEAD 4★ 2026-07-16). BC 3-11 全量反組譯 + IR -> 原始碼重建, 另有 luau-server HTTP API; 規範直接轉寫自 Luau 原始碼. CLI 入口是 xtask decompile (cargo run -p xtask -- decompile <file>). 本輪僅核實授權與原始碼 (含 release/bin/luau-server.exe 與 corpus), 未編譯實測.",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/PolarisHub_luau-disassembler-decompiler/target/release/xtask",
+    "decompile",
+    "{input}"
+   ],
+   "stdout": true,
+   "needs": [
+    "$DEOB_TOOLS/PolarisHub_luau-disassembler-decompiler/target/release/xtask"
+   ],
+   "needsNote": "抓 PolarisHub/luau-disassembler-decompiler 官方 source, cargo build --release -p xtask, 把 target/release/xtask 放成 <本夾>/decompiler-tools/PolarisHub_luau-disassembler-decompiler/target/release/xtask. 需 Rust toolchain; 本輪未實測還原品質.",
+   "timeout": 120
+  },
+  {
+   "name": "bacon_deobf",
+   "label": "Bacon Guard / FORGE 離線還原器 (Mainery-foxxie/bacon-deobfuscation, release v1 預編譯 Windows x64 bgdeobf.exe, Apache-2.0, 已逐位元組 vendored 於 2-deobfuscators/BaconGuardDeobfuscator/, asset sha256 24773a43… 與官方 digest 相符, 見該夾 SOURCE.txt; 檔案模式靜態重組 Bacon Guard / FORGE 保護, 原始碼稽核確認 fetch:: 只被 bot.rs 呼叫、CLI 檔案路徑無網路, 永不呼叫 --bot/--sandbox/--executor. tools/bacon_deobf.py 加部分還原頭、拒空/同路徑/非 bacon 輸入. 2026-12-14 本樹實測: 隨附 178,551 B 答案卡輸入刨頭後 41,365 B 與上游期望逐位元組相同(md5 0e6bf625…), 整鏈 [執行] 出現、rc=0; 純文字 rc=3 不交檔. 單一答案卡證明不了任意檔完整, 交付封頂部分還原. 刻意不在任何棒次列, 要 --order bacon_deobf,... 自己點名)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/2-deobfuscators/BaconGuardDeobfuscator/bin/bgdeobf.exe",
+    "{input}",
+    "--no-clean",
+    "-o",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/2-deobfuscators/BaconGuardDeobfuscator/bin/bgdeobf.exe"
+   ],
+   "needsNote": "已 vendored 官方預編譯 release v1 (bgdeobf.exe, 21,339,648 B, sha256 debb6eb0…, asset sha256 24773a43… 與官方相符), 連同 3 支 luau 工具放進 <本夾>/decompiler-tools/2-deobfuscators/BaconGuardDeobfuscator/bin/；外層 tools/bacon_deobf.py 用 BGDEOBF_LUAU_DIR 指向該 bin/, 不需任何工具鏈、不聯網。",
+   "timeout": 600
+  },
+  {
+   "name": "luraph_buffer",
+   "label": "Luraph buffer-v1 / WeAreDevs 靜態還原器 (tonybolivar/luraph-deobfuscator-updated v0.2.0, MIT commit 150772ed…, 已逐位元組 vendored 於 2-deobfuscators/LuraphBufferDeobfuscator/, 見該夾 SOURCE.txt; 本樹第一台靜態讀 Luraph 指紋 buffer-v1 VM 與一個 WeAreDevs/Prometheus wrapper 家族, 純靜態不在 Lua 執行環境跑使用者輸入、不上網, 唯一 subprocess 是本機 java -jar unluac.jar, 依賴已 vendored 在 _deps 不需 pip; tools/luraph_buffer.py 加部分還原頭、拒空/同路徑/非 Luraph 輸入. 2026-12-15 本樹實測: 50 B 答案卡還原出常數 'hello oxygen' 並交出過解析閘門的 Luau 原始碼; alpha 版對任意檔無等價性證明, 交付封頂部分還原. 刻意不在任何棒次列, 要 --order luraph_buffer,... 自己點名)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "$DEOB_TOOLS/2-deobfuscators/LuraphBufferDeobfuscator/_upstream",
+    "luraph_deobfuscator",
+    "__main__"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/2-deobfuscators/LuraphBufferDeobfuscator/_upstream/luraph_deobfuscator/__init__.py"
+   ],
+   "needsNote": "上游純 Python 套件已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/LuraphBufferDeobfuscator/_upstream/, 依賴在 _deps/; 需要 Java 8+ (用 DEOB_JAVA_EXE 或 PATH 或可攜 JRE). 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/luraph_buffer.py; 直接照 cmd 手動呼叫不會得到 wrapper 的部分還原頭, 屬已知限制.",
+   "timeout": 600
+  }
+ ]
+}

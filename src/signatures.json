@@ -1,0 +1,332 @@
+{
+  "_comment": [
+    "Single source of truth for every obfuscator signature the tool believes, the magic",
+    "bytes that separate Lua / LuaJIT / Luau bytecode from source, and the tool order the",
+    "dispatcher uses. It is one file on purpose: the Python dispatcher and the Node",
+    "pipeline used to carry their own copies of the same patterns and drifted, so the",
+    "[分析] line and the 偵測: line could disagree about the same file for reasons that",
+    "were only duplication. auto-decompile.py, src/detect.js and src/engines.js all read",
+    "this file; tests/test_signatures.py fails if a signature string appears in a second",
+    "place, so a pattern added here cannot silently stop being used.",
+    "",
+    "Each signature rule is either a 'banner' (a line the protector writes about itself,",
+    "credible only near the top, so it is scanned in banner_bytes) or a 'token' (a name or",
+    "shape the protector injects into generated code, which can sit megabytes deep, so it",
+    "is scanned in token_bytes). Keeping the two apart is what stops a normal game script",
+    "that merely mentions 'prometheus' or 'ironbrew' from being called obfuscated.",
+    "",
+    "A token rule has to be a shape the generator itself writes, not a word somebody typed:",
+    "the prometheus token is that tool's ConstantArray shuffle loop, measured 2026-10-06 on",
+    "87 banner-less upstream outputs (55 carry it), 2731 files of the shipped tree and the",
+    "98 fixtures of the ten other attachments (0 carry it). A file whose protector turned",
+    "that step off is not named by it, and stays on the generic pipeline.",
+    "",
+    "A *banner* row has the same duty, and 2026-10-17 measured where the old ones did not hold",
+    "it: scanning the 619 .lua/.luau/.txt files of decompiler-tools/ (upstream tool source, which",
+    "is never a protected script, so every brand hit there is a false positive) gave 212 hits.",
+    "165 of them came from one row, \"Prometheus Obfus\", and every one of those was the vendored",
+    "tool's own file header \"-- This Script is Part of the Prometheus Obfuscator by levno-710\" -",
+    "attribution inside the tool, not a banner on a script. Measured on the 48 artifacts this",
+    "folder generates with that same tool: it writes no name of its own, so the brand is carried",
+    "by the token row (46 of 48) plus the [11] marker line (all 48). The row now requires the",
+    "version number that only a real banner carries: prometheus 165 -> 0, and all 48 artifacts",
+    "still name the brand. The luaxen row was replaced the same day for the same reason: a",
+    "marker comment we write ourselves is not generator evidence (it also matched our own",
+    "SOURCE.txt), so luaxen is named by the CFF state-machine loop the AST generator emits -",
+    "one row, and it is written with \\s+ because the pipeline re-indents a delivered file and",
+    "the whitespace-exact spelling read only the one-line artifact, which let a file that still",
+    "held the whole state machine be reported FULLY_RESOLVED. Measured 2026-10-17: 4 of 4",
+    "artifacts at levels 1-4, 8 of 8 re-indented deliveries that still carry the shell (the 2",
+    "that read as nothing are the level-1 files, which really are cleaned - they come back as",
+    "the probe's own print call), 0 of the 619 tool sources, 0 of the 61 sample/ files. A second",
+    "row was tried for the string-split template and rejected: it is the generator's own source",
+    "text, so it hit decompiler-tools/1-bytecode-decompilers/LuaXen/src/Obfuscator/AST/",
+    "ConstantsObfuscator/ConstantsObfuscator.lua - 1 of 619 - and the CFF row alone already",
+    "reads all 12 files that need reading. Total with the same detector over the same 619-file",
+    "list, old table versus new: 202 -> 30 hits, and the sample/+tests/ bucket is unchanged at",
+    "27, so no brand that used to be named correctly is now mis-named. That 30 split into 24",
+    "upstream-shipped *protected* files that are correctly named (Luraph v14/v15 dumps under",
+    "Deobfuscator/deobf/, Hercules test_samples/, captured luaobfuscator/leakd files), 1",
+    "no-brand 'general' file and 5 readable tool sources the table mistook for a shell.",
+    "2026-10-18 (#299) removed those 5: the same classifier over the same 619 files now names",
+    "24 files - 20 flattened outputs, 1 upstream-shipped protected sample, 3 note files (two",
+    "SOURCE.txt that quote the protector's own name, one .NET FileListAbsolute carrying the",
+    "build path), and 0 readable tool sources - while the 20 files that were correctly named",
+    "before are still named, plus sample/BloxFruit.lua, which the token row alone reads. Three",
+    "rows did it, each in the narrowest form that still names the real script: a hercules banner",
+    "has to open the line it is on (its own generator writes the same characters inside a",
+    "string), the hercules watermark assignment keeps a quote lookbehind rather than a line",
+    "anchor because the anchored form measured as losing the delivery whose assignment sits",
+    "mid-line (scratch/p349_hercules_row.log), and a Luraph macro token no longer counts when a",
+    "comment opener sits between the line start and it. The fifth file needed no row: clean.lua",
+    "is our own one-line report header, masked by scan.own_header_lines. Guard: tests/",
+    "test_signatures.py t_readable_upstream_source_is_not_named_as_a_shell, neuter audit",
+    "scratch/p349_audit299.py (5 guards, each RED when removed).",
+    "",
+    "A rule may also carry 'name': true, and that is a claim about what the report may say, not",
+    "about routing. src/detect.js only lets a *banner* row name a brand in a delivered header",
+    "(a body shape says what a script resembles, not who packed it - measured: 13 files this",
+    "folder ships that a wide token scan 'names' but every other detector calls clean). For a",
+    "protector that never writes its own name, that narrowing has the wrong side: luaxen's only",
+    "row is its generator shape, so the Node layer read a level-1 artifact as 「沒有偵測到任何",
+    "保護」 and stamped it 完全還原 while the state machine was still in the file - the same",
+    "defect class as #285/#288/#295, measured 2026-10-17 in this round's logs. 'name' is",
+    "therefore opt-in per row and only allowed where that row was measured at zero hits on the",
+    "619 upstream tool sources and zero on the 61 sample/ files; the shape rows of every other",
+    "brand keep the old rule and name nothing by themselves.",
+    "",
+    "The moonveil token is that tool's library-rebind ladder, and it is the one row written",
+    "with a backreference - {[0b10]=0b11,[0b11]=X}X[1]=X needs the SAME name in all three",
+    "slots, because 'a table with two numeric keys' is ordinary Lua and 'a table that reads",
+    "back through the name it was stored under' is that generator's own emitted shape.",
+    "Measured 2026-10-08 on the 10110 .lua/.luau files of this workspace: 11 carry it and all",
+    "11 are the user's MoonVeil 2.0.23 carrier or a copy of it; 0 of the 2954 files inside the",
+    "shipped tree carry it; the carrier itself has 45 such sites. It names the brand only -",
+    "the ladder tables are passed into VM calls, so no alias fold reads them, and a decimal",
+    "spelling of the same table is deliberately not matched.",
+    "",
+    "engines.json is the user's verified engine registry and is never rewritten from here;",
+    "src/engines.js only interprets it (see magic.luau below for the one pattern whose",
+    "stored form is wrong and is corrected in code)."
+  ],
+
+  "magic": {
+    "lua_bytecode": "1b4c7561",
+    "luajit_bytecode": "1b4c4a",
+    "luajit_versions": [1, 2],
+    "luau": {
+      "version_byte_min": 3,
+      "version_byte_max": 16,
+      "text_free_version_max": 8,
+      "version_byte_risky_min": 10,
+      "_why": "Luau bytecode carries NO magic string: the BCVersion byte is the very first byte of the file, and from v4 up the byte after it is the types-encoding version (crates/luau-core/src/parser/mod.rs:546-608 of the vendored luau-decompiler). The rule this table used to hold demanded a literal 'luau' after the version byte, which no compiler ever wrote, so every current dump read as source and never reached unluau or luau_dec. Measured 2026-10-18 with four official luau-compile releases on one source file: 0.743 writes 0e 03 (BCVersion 14), 0.656 writes 06 03 (v6), 0.623 writes 05 02 (v5) and 0.590 writes 03 09 (v3, where that second byte is the proto count) - the range has to name all of them, and the .luac fixtures bundled inside the vendored decompiler start 06 03 / 0c 03. version_byte_min 3 skips the version-0 compilation-error container and the never-shipped 1-2; version_byte_max 16 is headroom over the newest loader (upstream BCVersion is 14) because anything above 8 is checked on its second byte too. That second check is what keeps the rule narrow: 3..8 can never be the first character of a saved text file (tab, 0x09, is the lowest), while 9..16 are tab/LF/VT/FF/CR/SO/SI/DLE, so above text_free_version_max the following byte must also be a small non-zero one - a chunk carries its proto count (v3) or types version (v4+) there and both are always >= 1, while a UTF-16 file that opens with a whitespace character has 0x00 as that second byte and must not be called bytecode. Measured 2026-10-18 over 5,705 .lua/.luau/.txt files of this tree and the installed copy: 58 hits, all of them genuine bytecode under Unluau.Test/Binary or the vendored luau-decompiler crates, 0 readable source files. version_byte_risky_min 10 is not part of detection: the same measurement showed the decompiler's answer for a v14 chunk of a source it lifts correctly at v3/v6 is shorter and missing both declared functions, so the dispatcher caps a v10+ lift instead of trusting it."
+    },
+    "xlua_bytecode": {
+      "prefix_hex": "3f40",
+      "marker_hex": "808000",
+      "marker_window": 2048,
+      "_why": "Tencent xLua hot-update bytecode opens with the source path it was compiled from: \"?@<path>.lua\" then the marker 80 80 00, then nupval+maxstacksize+body (GabHST/xlua-decompiler converter.py, pinned dde4a9a6). \"?@\" cannot open a valid Lua source file (? is no Lua token), and the marker must sit within marker_window bytes - the same rule upstream is_xlua_bytecode uses. Measured 2026-11-18 (scratch/p693_xlua_works.log): 4/4 generated xLua-framed Lua 5.4 chunks convert+decompile to behaviour-identical source; raw xLua fed straight to unluac is refused 4/4. The constant-tag swap the upstream README claims is inverted against official lua-5.4.6 lobject.h:323-324 (LUA_VNUMINT=0x03, LUA_VNUMFLT=0x13); its shipped typemap is the standard mapping, so this tree swaps no tags."
+    }
+  },
+
+  "scan": {
+    "banner_bytes": 4096,
+    "token_bytes": 200000,
+    "evidence_bytes": 240,
+    "_own_header_comment": "這些 shape 只出現在「我們自己的還原報告」寫在檔案最前面那幾行（比對 lstrip 之後的行首，大小寫不分）。報告會把引擎與殼名寫進去（-- engine: luaobfuscator_ferib、-- 混淆器: Luraph v15、-- 本檔出現的 Luraph v15 巨集…、--   <假設條件>），所以把還原出來的檔案再掃一次時，光是看到我們自己打的字就會判定『還帶有簽名』——[11] 的 round trip 於是永遠報 PARTIAL（2026-10-06 在 bill 級 2 實測到：還原檔只剩兩行我們的檔頭，[同價] 逐字相同卻拿到 RC=3），派工那側也可能白剝一層。規則：只在檔案開頭連續的註解區裡（空行與註解行讓區塊繼續，第一行真正的程式碼就永久結束它）、且行首對得上表裡某一條 shape 時才忽略那一行；深處出現同樣的字照樣算。保護器自己寫的 -- Protection: X 與 [11] 加的辨識記號第一行都不在這張表裡，所以真的檔頭與我們自己的路由行都抓得到；行內容用空白取代（不刪行），後面的位元組只會往前提，不會被跳過不看。收錄規則：一條 shape 只在「把這條拿掉之後，那一行確實讓偵測報出品牌或殼名」時才進表；量過不會觸發的行不進表（2026-10-15 在 MoonVeil 兩個 profile 的真實產物上逐條量測：10 條新候選只有 `^-- reconstructed from` 會觸發，其餘 9 條未進表，逐條數字見 scratch/p633_shape_deadness.log）。2026-10-18 (#299) 把收錄規則用在同一張表自己的 18 條上：行內容一律取自碟上真的寫過那幾行（scratch/p349_real_lines.json，用編出來的措辭會把死活顛倒，`-- 混淆器: Luraph v15` 與 `-- 混淆器: Luraph Obfuscator v15` 就不一樣），逐條比「未遮蔽 / 遮蔽後」兩個判定，結果是活 3（`^-- engine:`、`^-- obfuscator:`、這輪新增的 `^-- reconstructed automatically by`）、死 9、碟上無樣本 6（scratch/p349_shape_deadness.log）。本輪依此移除兩條（收緊後的 luraph_v15 token 行已經不會讀到巨集名註解，那兩條壓的是不會發生的事），新增一條有牙的。其餘 15 條留著是下一輪的工作，不是這輪的宣稱：`^-- reconstructed from` 列在「無樣本」是樣本收取範圍的缺口（既有測試用真措辭證明它會觸發），其餘的死條要刪得先確認沒有別的產物會寫出那一行。",
+    "own_header_lines": [
+      "^-- devirtualization status:",
+      "^-- run status:",
+      "^-- engine:",
+      "^-- obfuscator:",
+      "^-- 混淆器:",
+      "^-- static pass:",
+      "^-- 靜態還原:",
+      "^-- recovered:",
+      "^-- 還原統計:",
+      "^-- layers peeled in this run:",
+      "^-- 這次剝掉的層數:",
+      "^-- library aliases in this file:",
+      "^-- 這支檔案的函式庫別名:",
+      "^-- lift source:",
+      "^-- 提升來源:",
+      "^-- reconstructed from",
+      "^-- reconstructed automatically by",
+      "^--   "
+    ]
+  },
+
+  "signatures": {
+    "luraph_v151": [
+      { "re": "Luraph Obfuscator v15\\.1", "where": "banner" }
+    ],
+    "luraph_v15": [
+      { "re": "(?:^|[\\r\\n])(?:(?!--)[^\\r\\n])*?LPH_(?:ENCSTR|ENCFUNC|CRASH)", "where": "token" },
+      { "re": "Luraph Obfuscator v15|lura\\.ph", "where": "banner" },
+      { "re": "return\\s*setmetatable\\(\\{.{0,200}\\[\\d+\\]=(bit32|buffer|string|table|math)\\.", "where": "banner" }
+    ],
+    "luraph_v14": [
+      { "re": "Luraph Obfuscator v14", "where": "banner" },
+      { "re": "while true do local op=", "where": "token", "weak": true },
+      { "re": "^[ \\t\\r\\n]*return\\(function\\(\\)[\\s\\S]{0,4000}?loadstring", "where": "token", "weak": true },
+      { "re": "^[ \\t\\r\\n]*return\\(\\{[\\s\\S]{0,100000}?(?:bit32|loadstring)", "where": "token", "weak": true }
+    ],
+    "luraph_v11": [
+      { "re": "Luraph Obfuscator v11", "where": "banner" }
+    ],
+    "ironbrew2": [
+      { "re": "IronBrew:?tm:|IRONBREW_PTRACE|IronBrew Obfus|ironbrew\\.(pw|xyz)", "where": "banner" },
+      { "re": "local\\s+\\w+\\s*=\\s*string\\.byte\\s*;?\\s*local\\s+\\w+\\s*=\\s*string\\.char\\s*;?\\s*local\\s+\\w+\\s*=\\s*string\\.sub\\s*;?\\s*local\\s+\\w+\\s*=\\s*table\\.concat\\s*;?\\s*local\\s+\\w+\\s*=\\s*table\\.insert\\s*;?\\s*local\\s+\\w+\\s*=\\s*math\\.ldexp\\s*;?\\s*local\\s+\\w+\\s*=\\s*getfenv", "where": "token" }
+    ],
+    "moonsec": [
+      { "re": "MoonSec Obfus|moonsec\\.(site|pw|dev)|MoonSec", "where": "banner" }
+    ],
+    "moonveil_2_0_26": [
+      { "re": "generated using MoonVeil 2\\.0\\.26", "where": "banner" }
+    ],
+    "moonveil": [
+      { "re": "generated using MoonVeil|MoonVeil Obfus|moonveil\\.cc", "where": "banner" },
+      { "re": "\\{\\[0b10\\]=0b11,\\[0b11\\]=(\\w+)\\}\\1\\[1\\]=\\1", "where": "token" }
+    ],
+    "prometheus": [
+      { "re": "Prometheus Obfusc(?:ation|erator)[ \\t]+v?\\d|prometheus\\.land|Protection: *Prometheus", "where": "banner" },
+      { "re": "in ipairs\\(\\{\\{.{0,400}?\\}+\\)do while \\w+\\[[^\\]]{1,60}\\]<\\w+\\[[^\\]]{1,60}\\]do", "where": "token" }
+    ],
+    "hercules": [
+      { "re": "(?:^|[\\r\\n])[ \\t]*--\\[Obfuscated by Hercules", "where": "banner" },
+      { "re": "(?<![\\\"'\\[])hercules,v\\d+,alpha,__,_\\s*=\\s*['\\\"]Protected By Hercules", "where": "token" }
+    ],
+    "clyde": [
+      { "re": "Clyde ?Protection|clydeprotection", "where": "banner" },
+      { "re": "clydeprotectionde\\.cloud", "where": "token" }
+    ],
+    "ironveil": [
+      { "re": "ironveil v?[0-9]|Obfuscated using ironveil", "where": "banner" }
+    ],
+    "fuscator77": [
+      { "re": "77 ?fuscator", "where": "banner" }
+    ],
+    "leakd_luaobf": [
+      { "re": "Much Love, *Ferib|Chaotic (Good|Evil)", "where": "banner" }
+    ],
+    "luaobfuscator": [
+      { "re": "luaobfuscator\\.com|LuaObfuscator", "where": "banner" }
+    ],
+    "zero_obf": [
+      { "re": "ZERO[\\s_-]*Obfuscator|Zero_Obf|zero_obfuscator", "where": "banner" },
+      { "re": "pcall\\(function\\(\\)\\s*local \\w+=\\(type\\(os\\)==\"table\" and type\\(os\\.clock\\)==\"function\"\\)", "where": "token" }
+    ],
+    "obscura": [
+      { "re": "-- *Obscura( VM)? *\\[", "where": "banner" }
+    ],
+    "luau_protect": [
+      { "re": "(?:^|[\\r\\n])-- Generated by luau-protect v\\d", "where": "banner" },
+      { "re": "local _P = \\{\\{c=\"(?:\\\\.|[^\"\\\\])*\",np=\\d+,nl=\\d+,nu=\\d+,va=(?:true|false),k=\\d+\\}", "where": "token" }
+    ],
+    "xhider": [
+      { "re": "\\[[=]*\\[XHD:", "where": "token" }
+    ],
+    "luast": [
+      { "re": "generated by luast|luast\\.clv\\.cloud", "where": "banner" },
+      { "re": "while true do\\s*(\\w+) = \\d+(?:\\.\\d*)? - \\1;", "where": "token" }
+    ],
+    "luaxen": [
+      { "re": "local\\s+state\\s*=\\s*\\d+\\s+while\\s+0\\.\\d+\\s+do\\s+if\\s+state\\s*==\\s*\\d+\\s+then", "where": "token", "name": true }
+    ]
+  },
+
+  "unknown_shell": {
+    "_why": "a shell we can name but have no engine for is still worth saying out loud; the verdict shell:<slug> is printed and the pipeline degrades to behaviour tracing",
+    "_evidence": "naming a protector is a claim about the user's file, so the line has to prove it: verb form requires a version number, a [bracket] or a URL right after the name, because '-- created by Alice' and 'handles are protected by mutexes' are ordinary comments. group 1 is the name, group 2 is the version when there is one. The noun form ('Packer: Foo') additionally requires the colon, because measured 2026-10-17 the loose \"[: <space-or-tab>]+\" separator named six files that are not protected at all: 'or not api.Obfuscator then' (a Lua code line), 'MoonVeil deobfuscator contributors' (a copyright line), 'Luraph v14.x deobfuscator v22' (a notes file), and three ordinary comments ('the obfuscator should hide it well', 'this obfuscator is semi-skidded from moonseec', 'the most powerful obfuscator in the world'). With the colon those six go to 0 and 'Packer: VoidVault' still names its shell. 2026-10-18 (#299) added the verb row's prefix, measured over the same 619 upstream tool sources: the verb phrase alone reads a claim sitting anywhere in a line, so a generator source that stores its own watermark in a string (`watermark_text = \"--[Obfuscated by Hercules v2.0.0 ...\"`, `add(\"hercules,v1,alpha,... = 'Protected By Hercules ...')`) named a shell that no file carries. The claim now has to sit either behind a comment opener on its own line, or on the first line of the file with nothing above it - which is how a protector actually opens a script, and the branch that keeps PSU's `local U=\"This file was obfuscated using PSU Obfuscator 4.0.A ...\"` banner on line 1. The two branches are ONE non-capturing alternation in front of a single copy of the verb: writing the verb twice duplicates its three capture groups, and the dispatcher reads m.group(1) for the name, so the second copy silently became None (measured as AttributeError in auto-decompile.py today; tests/test_signatures.py and scratch/p349_apply_table.py now pin group count 3 and the PSU name).",
+    "banner": [
+      "(?:(?:(?:^|[\\r\\n])[ \\t]*(?:--|\\[\\[)[^\\r\\n]*?)|^(?:(?![\\r\\n]).)*?)(?:protected|obfuscated|packed|secured|created|generated|written|made) (?:using|by|with|via) ([A-Za-z][A-Za-z0-9 ._\\-]{2,28}?)(?:[ \\t]+v?([0-9][\\w.]*)|[ \\t]*(\\[[^\\]\\n]{2,}\\]|https?://\\S+))",
+      "(?:packer|protector|crypter|obfuscator)[ \\t]*:[ \\t]+([A-Za-z][A-Za-z0-9 ._\\-]{2,28}?)(?:[ \\t]+v?([0-9][\\w.]*))?[ \\t]*(?:\\r?\\n|$|\\[)"
+    ],
+    "min_slug": 3
+  },
+
+  "general_fallback": {
+    "_why": "no known name, but the file is obviously string-packed: hex escapes plus loadstring",
+    "token_rules": ["\\\\x[0-9a-fA-F]{2}", "loadstring"]
+  },
+
+  "tool_order": {
+    "_why": "what the dispatcher tries, in order, for a given file kind and detector verdict. Declarative so a user can read and override it (--order a,b,c / DEOB_ORDER) instead of editing pick(). A row may only name an engine that can read this brand: `ferib_deobf` sits on the LuaObfuscator rows and not on the Luraph ones, because that script is the LuaObfuscator.com (Ferib) VM deobfuscator the luraph-v14x-v15-deobfuscator repo ships beside its own Luraph front end - measured 2026-10-11 it raises `could not find the VM loader (not a LuaObfuscator VM script?)` in 0.29s on every Luraph file, including that repo's own bundled Luraph v15 sample. `luast` routes to its own engine ALONE because that generator keeps everything behind `pool[index]` reads, which the vendored restore.py folds into literals: measured 2026-10-12 on its bundled sample, 386 of its 537 `pool[i]` reads become literals (the 151 it leaves are function slots, reads the generator used as a call/index/method prefix, reads inside the boot-time swap statements, and slots the file writes again after boot), and the file still parses afterwards (`bin/luau-ast.exe` exit 0). The built-in pipeline is not chained behind it here: measured the same day and re-measured after those guards shipped, the second step handed back a 541-byte PARTIALLY_RESOLVED sandbox trace shell in place of the 15,991-byte restored file, because the shell carries no surviving signature and the comparison prefers a shell over a script (a 541-byte trace outranks a 15,991-byte restored file), which is a limit of the general scoring, not of this row. On the `prometheus` row `leakd_prom` goes first because it is the only engine measured on this machine that returns plain readable source for that family (2026-10-13, samples generated by the vendored obfuscator: 20,971 B -> 261 B, and 23,632 B -> 691 B with every function, the ipairs loop, the __index proxy and the pcall all present), while `prometheus_v2` answers the same first input with 27,962 B that still carries the tamper guards. Putting a step first normally risks handing the *next* step a worse file, because each planned step reads what the previous one produced; that risk is closed by our restore.js, which writes nothing when upstream's own warning list says the lift did not complete - measured: both Strong samples refused with rc=1 and no file, so prometheus_v2 and the main pipeline were fed the untouched original. The same day the family's token row was widened, because Medium and Strong run the generator's own Numbers-To-Expressions step over that very loop: the row used to demand `{{1,7}` and `while X[1]<X[2]do`, and the real artifacts read `{{970302+-970301;…})do while w[-316585-(-316586)]<w[23585+-23583]do`, so a file with no banner was 未辨識 and never reached any Prometheus engine. Measured the shipped string, in Python's re and in JavaScript's RegExp, over 6,877 .lua/.luau files (this tree 2,960, the installed copy 2,389, the session folder with the user extracts 818, the workspace 710): 59 hits, every one a Prometheus artifact written by our own measurement runs; 0 in decompiler-tools/, 0 in the project's sample/ (the 12 files keep their own verdicts), 0 in the installed copy, 0 in the user extracts (scratch/p601_prom_token_measure.log). The `moonveil` row is new (2026-10-15) because an engine for that brand finally exists: `moonveil_deobf` (vendored MoonVeilDeobfuscator, MIT) first, `main_launcher` behind it. Chained is what the measurement decided, in two steps. First attempt alone: on the engine's own bundled real sample (93,317 B -> 49,246 B) the delivered header of the lift is followed by the engine's report lines, one of which reads `-- Reconstructed from MoonVeil Obfuscator v1.4.5`, and the banner row matches it - so a chained second step used to re-read our own output as still protected, announce `本資料夾沒有能剝這層殼的引擎` and deliver a 37,105 B pass-through headed `UNRESOLVED (未還原)` in place of the lift. The fix was the table's own report-line ignore list, not a routing trick - and measured line by line (scratch/p633_shape_deadness.log) it needs EXACTLY ONE entry: `^-- reconstructed from`, the one report line carrying the words `MoonVeil Obfus`. The other nine shapes this round first added - our three report lines (`-- 引擎自報:`, `-- 狀態封頂的原因:`, `-- 這一層交出的檔案`), the structured profile's `-- Original local names...` and `-- Stable R/U names...`, and the four the source-level path writes at moonveil/v145_source.py:1550 - were removed again, because each of them gives the same verdict with and without the entry, both for its own line alone and on all three real artifacts (source-level fixture lift 1,681 B, structured sample lift 50,048 B, the chained lift of the same bytes). A shape that cannot fire is an unmeasured claim about the engine, so it does not ship; the collection rule is written into scan._own_header_comment. Re-measured chained (scratch/p633_run_chained4.log): step 2 receives the lift, prints 直接交付 with the prior-step provenance line, executes nothing, reflows 1,291 lines after a token-by-token equivalence check, and both artifacts score (0, 0 leftovers, 部分還原) - the tie keeps the earlier file, so the 50,048 B lift is what reaches the Desktop. What stays detected on purpose: a lift whose recovered text still carries the generator's own banner line is still named `moonveil` (measured on the engine's synthetic source-level fixture), because that line is program text, not one of our reports. The chain is kept for the input this engine refuses: with the banner rewritten to v2.0.23 the step exits 2 in 0.2 s and writes no file (`this public build supports only MoonVeil v1.4.5; detected 2.0.23` - the engine's own version gate, not this table), and 主管線 then runs on the untouched original exactly as it did before this row existed (scratch/p633_run_fallthrough.log); an alone-routing would have dropped that. MoonVeil 2.0.23 (the carrier family #279/#280 describe) is therefore still not devirtualized by anything here. No signature row was added for it: the two `moonveil` shapes are the pre-existing ones, and the banner they match was re-measured on 2026-10-15 over 5,649 files in this tree - 10 hits, 6 inside the vendored tool's own folder (its sample, its docs, its own banner-parsing code) and 4 in our test/fingerprint files that quote the shape, 0 in `sample/` and 0 under `decompiler-tools/3-obfuscators/` (scratch/p633_banner_measure.log). The `luau_protect` row is new (2026-10-21) for the companion protector that has been vendored inside the luau-decompiler repo since 2026-10-05 (`bin/luau-protect.exe`, upstream crate `luau-compiler`) and was never named by this table, never routed, and never asked: its artifacts arrived as ordinary Lua source. `luauprotect_unpack` goes first because it is pure static and reads only the shell's own in-file key material (it recovers the build seed from the ciphertext fold the carrier already carries, then the constant pool and the per-proto instruction listing). It routes ALONE, and that is a measurement, not a preference: chained as `luauprotect_unpack -> main_launcher` the second step ran behaviour tracking on the analysis file and handed back a 665 B `UNRESOLVED` trace shell in place of the 36,208 B file (same failure the `luast` row documents - the ranking prefers a small shell over a real file), so the chained form delivers less information than no second step at all; run alone it ends `[總結] 1/1 成功` with the analysis file as the output (scratch/p681_lp/chain2). It claims no statement-level reconstruction, so nothing here calls the carrier devirtualized. Both shapes were measured before shipping (scratch/p681_sig_check.log): 0 hits over the 2,971 .lua/.luau files in this tree, and Python's re and JavaScript's RegExp agree on all four inputs (three real luau-protect builds hit, the plain source misses).",
+    "by_kind": {
+      "luau_bytecode": ["unluau", "luau_dec"],
+      "luau_bytecode_risky": ["unluau", "luau_dec", "luadicrous"],
+      "lua_bytecode": ["unluac_rs", "jte_dec", "clua_decompiler", "unluac"],
+      "luajit_bytecode": ["jte_dec", "ljd", "unluac"],
+      "xlua_bytecode": ["xlua_dec"]
+    },
+    "_by_kind_jte_why": "jte_dec (jte/lua-decompiler, 雙授權 MIT+Apache-2.0, 上游 commit feef0240, 出處 decompiler-tools/1-bytecode-decompilers/jte_lua_decompiler/SOURCE.txt) 是 2026-11-01 進樹的第三台原生 Lua 位元組碼讀者。它在這兩列的位置不是「排最後」, 這一輪量出來的結果決定的：派工把 `pool[-1]`（最後一個成功步）交給下一步, 所以排最後的那一台, 它的文字才是主管線重新整理時讀到的東西, 而交付又是「主管線的產品排名高於任何外部引擎的原始文字」。把 jte_dec 追加在 `lua_bytecode` 最後跑出來的實證在 scratch/p686_slot_pipe_ab.log: 對 `xunlei/checkEnv.lua` 是 24,250 B -> 51,140 B、對 `JX3_BF_InfoBox.lua` 是 17,509 B -> 23,345 B (變好), 但對 `defense_witches/game.lua` 是 176,912 B/8,453 行 -> 697 B/26 行 (崩掉)。塌掉的原因不是新台解得比較少(它對這一檔交 74,662 B, 比 clua 的 68,235 B 多), 是它那一份文字裡的機器命名區域讓主管線把「已還原好的腳本」當成未知混淆器去執行, 執行停在 require 清單, 交回的是一份行為追蹤; 這一條已經由 result_score 新增的 no-lifter-ran 否決項堵住(見 auto-decompile.py::no_lifter_ran), 並列為明天的第 1 個主題。否決項只是安全網, 不是「排最後」的放行證: 把 jte_dec 挪回這一列最後那一棒重跑, 即使帶著 no-lifter-ran 否決項, 交回的也只是 unluac_rs 的原始文字 106,950 B/3,427 行, 仍比現在這一棒的 176,912 B/8,453 行少 (scratch/p686_neuter_jte_guards.log 那一對)。因此本列把它插在 unluac_rs 之後、clua_decompiler 之前, 接線確定後的最終實證在 scratch/p686_slot_final_ab.log (同一支檔「把 jte_dec 從這一列拿掉」對打「照表裡這一列跑」, 9 支逐支比對: 交付 md5 全同、0 支被換人、0 支變差, 而它每一步照樣跑、照樣在自己的 <stem>_jte_dec.lua 交一份讀法): 交付與今天逐位元組相同(主管線讀到的仍是最後那台), 外部文字的下限也仍是 unluac_rs(排在最前)。這一列給 jte_dec 的是**機制上的下限位置**, 但今天還沒有任何一支檔案真的用到它: 49 支語料逐支對打裡 `jte 獨交 0`(四種 kind 全是 0, scratch/p686_jte_ab2.log 那一欄欄自己印的), 沒有「排在它前面的引擎全部交不出、只剩它交得出」的實例, 所以這句話只能宣稱位置, 不能宣稱撐住過東西; 它今天量得出的貢獻是 49 支裡勝 3 支(交出的文字比同輪最高的那台多)與 `luajit_bytecode` 那一列真的多一台會動的讀者頂在 `ljd` 前面。`luajit_bytecode` 那一列沒有同樣的下限可守: `unluac` 對 LuaJIT 的檔頭直接拒絕(0/2; 本機 Java 1.8.0_451 在 PATH, 是它自己只認 Lua 的 magic、不認 LuaJIT 的 magic, 2026-11-01 當場重跑取證), 所以排在中間就會取代 `ljd` 變成主管線的輸入(實測 float.luac 的交付 md5 改變、內容少了 `111122223333.0` 那個 `.0`); 把它放在 ljd 之前則交付與今天相同, 而且真的多一台會動的讀者頂在前面。它「沒有」進 Luau 那兩列: 對自帶的 v14 探針 chunk 它過了解析閘門卻交出一份在第 9 行 `attempt to perform arithmetic (add) on nil` 的檔(看得懂卻是錯的), 而 26 支 v3-v9 的彙總也是它交得比 luau_dec 少(17,993 B 對 22,938 B; v10+ 333 B 對 619 B) — 見 scratch/p686_jte_ab2.log 與 SOURCE.txt。",
+    "_by_kind_risky_why": "luau_bytecode_risky is the same route read at BCVersion >= magic.luau.version_byte_risky_min (10); pick() swaps to it from that version, and nothing else changes the v3-v9 row. Measured 2026-10-30 over all 29 Luau chunks this tree can see (scratch/p682_luau_corpus_ab.log): on v3-v9 the vendored lifter returns MORE readable text than Luadicrous does - 23,557 B against 19,604 B, 29/29 deliveries against 27/29 - so the v3-v9 row is left exactly as it was and Luadicrous is not on it at all. On the v10+ side the two disagree the other way: the lifter's own --help stops at v9 and the risky cap exists because of it, and the paired v12 fixture with feedback slots ON comes back from it as 170 B that prints one line ('done\\t33\\t66') where Luadicrous returns 312 B printing all six ('start/mid/end' twice, i.e. the same stdout as the sibling fixture it was compiled from) . One source compiled by the bundled official luau-compile into BCVersion 14: Luadicrous 582 B, and running that file with the bundled luau prints `sum=66 fib10=55 idx=10` - character-for-character the output of the original source; the lifter's 277 B answer passes our parse gate and then dies at line 13. Luadicrous is placed LAST, not first, because each planned step is handed what the previous step produced: last means its text is what 主管線 re-flows and what the Desktop receives, and when it refuses (measured: the feedback-OFF sibling and one v3 chunk return no file at all) the previous step's file is what stays in play, which is today's behaviour unchanged.",
+    "by_verdict": {
+      "moonsec": ["moonsec", "unluac", "unluau"],
+      "moonveil_2_0_26": ["moonveil_profile", "luauvmp_analyse", "moonveil_deobf", "main_launcher"],
+      "moonveil": ["luauvmp_analyse", "moonveil_deobf", "main_launcher"],
+      "luraph_v151": ["luraph_v151", "luauvmp_analyse", "main_launcher"],
+      "luraph_v15": ["luauvmp_analyse", "main_launcher"],
+      "luraph_v14": ["main_launcher"],
+      "luraph_v11": ["main_launcher"],
+      "luaobfuscator": ["main_launcher", "ferib_deobf"],
+      "leakd_luaobf": ["leakd_luaobf", "main_launcher", "ferib_deobf"],
+      "prometheus": ["yanto_v3", "leakd_prom", "prometheus_v2", "main_launcher", "prometheus"],
+      "hercules": ["hercules_deobf", "main_launcher"],
+      "clyde": ["clyde", "main_launcher"],
+      "luaxen": ["main_launcher"],
+      "ironbrew2": ["ironbrew2_deob", "ironbrew", "unluac_rs", "main_launcher"],
+      "ironveil": ["ironveil", "main_launcher"],
+      "xhider": ["xhider", "main_launcher"],
+      "fuscator77": ["fuscator77", "unluac_rs", "unluac", "main_launcher"],
+      "luast": ["luast"],
+      "luau_protect": ["luauprotect_unpack"],
+      "shell:psu_obfuscator": ["psu_deobf", "unluac_rs", "main_launcher"]
+    },
+    "absent_notes": {
+      "psu_deobf": "它不在壓縮檔裡也不會在這一輪被抓下來：上游 memcpython/PSU-Deobfuscator 沒有任何授權宣告（2026-10-11 查過：整個 repo 沒有 LICENSE 檔，README 與 package.json 也沒有），所以我們不能替您下載。要這一檔被解開：自己抓官方來源，把整個資料夾放成 external/PSU-Deobfuscator（或把 DEOB_EXTERNAL 指到它所在處），在裡面跑一次 npm install，重跑就好。"
+    },
+    "default": ["main_launcher"],
+    "after_bytecode": ["main_launcher"]
+  },
+
+  "platform": {
+    "_why": "how a compiled tool is spelled on each system. Windows publishes win-x64/<name>.exe, Linux and macOS the same binary with no suffix under their own identifier, so a path written with a hardcoded .exe was invisible off Windows. `apphosts` says where each bundled tool lives; the Python dispatcher and the Node launcher both read this instead of carrying a second copy of the folder names.",
+    "exe_suffix": { "win32": ".exe", "darwin": "", "linux": "" },
+    "rids": {
+      "win32": ["win-x64", "win-x86"],
+      "darwin": ["osx-arm64", "osx-x64"],
+      "linux": ["linux-x64", "linux-arm64"]
+    },
+    "apphosts": {
+      "unluau": {
+        "label": "Unluau",
+        "stem": "Unluau.CLI",
+        "dirs": ["1-bytecode-decompilers/unluau",
+                 "1-bytecode-decompilers/unluau/Unluau.CLI/bin/Release/net6.0"]
+      },
+      "moonsec": {
+        "label": "MoonsecDeobfuscator",
+        "stem": "MoonsecDeobfuscator",
+        "dirs": ["2-deobfuscators/MoonsecDeobfuscator/bin/Release/net9.0",
+                 "2-deobfuscators/MoonsecDeobfuscator"]
+      },
+      "ironbrew": {
+        "label": "IronbrewDeobfuscator",
+        "stem": "IronbrewDeobfuscator",
+        "dirs": ["2-deobfuscators/IronbrewDeobfuscator/bin/Release/net8.0"]
+      },
+      "fuscator77": {
+        "label": "77fuscator deobfuscator",
+        "stem": "deobfuscator",
+        "dirs": ["2-deobfuscators/77fuscatorDeobfuscator/bin/Debug/net8.0",
+                 "2-deobfuscators/77fuscatorDeobfuscator/bin/Release/net8.0"]
+      },
+      "xhider": {
+        "label": "XHiderDeobfuscator",
+        "stem": "XHiderDeobfuscator",
+        "dirs": ["2-deobfuscators/XHiderDeobfuscator/bin/Release/net8.0"]
+      }
+    }
+  },
+
+  "limits": {
+    "max_repo_files": 300,
+    "max_batch": 200
+  },
+
+  "node_pipeline": {
+    "_why": "patterns src/detect.js scores the same file against; they must describe the same protectors as `signatures` above",
+    "luraph_header": "This file was protected using Luraph Obfuscator v(\\d+)(?:\\.(\\d+))?",
+    "luraph_vm_shape": "\\[\\d+\\]=(bit32|buffer|string|table|math)\\.\\w+",
+    "luraph_token": "LPH",
+    "header_line": "\\s*--[ \\t]*This file was protected using Luraph Obfuscator v[\\d.]+[ \\t]*\\[https?:\\/\\/lura\\.ph\\/?\\]",
+    "_shapes_why": "the banner-less v14 shapes: a file that opens with one of these starts and carries the token inside its window is the same protector the `signatures.luraph_v14` rows describe. window 0 means the whole source. score < 0.5 is only a hint, so the engine stays on behaviour tracing.",
+    "_weak_why": "all three are 'how the file opens' plus 'some library word appears somewhere near it', which several protectors write - MoonVeil's carrier opens with return({ and rebinds bit32 too, so a MoonVeil file whose banner line is gone was reported as Luraph v14.x by both layers (bug 167, 2026-10-08). weak means the shape may name this brand only while the file carries no other protector's own evidence; the Python side then still lists it, after the brand that named itself, and src/detect.js drops the score instead of claiming it.",
+    "luraph_v14_shapes": [
+      { "start": "return(function()", "token": "loadstring", "window": 4000, "score": 0.8, "weak": true },
+      { "start": "return({", "token": "bit32|loadstring", "window": 100000, "score": 0.8, "weak": true },
+      { "start": "local init = (function(", "token": "return\\(\\{", "window": 0, "score": 0.4, "weak": true }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+First run - which language should this menu use?
+Type en for English, zh for 中文. Your answer is stored, so the next time you
+open this window the menu comes straight up in that language, and [12] in the
+menu switches it later. Pressing Enter without typing anything keeps 中文.
+只有 en 與 zh 兩種會被記住；存到檔案後下次開啟就直接用那個語言。
+按 Enter 不輸入代表選中文（原本的語言）。

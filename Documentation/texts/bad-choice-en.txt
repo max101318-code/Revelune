@@ -1,0 +1,3 @@
+[!] This box takes a menu number or a link, not a path.
+    Press 1 to restore a file, then paste the path at the next prompt.
+    Keeping the quotes Windows adds when you copy a path is fine - they are stripped.

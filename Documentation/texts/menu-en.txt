@@ -1,0 +1,27 @@
+============================================================
+   Revelune  |  Lua / Luraph auto-restore  v1.5.0
+============================================================
+
+  [1]  One-click restore       (no drag needed: it asks for the file or folder)
+  [2]  Tool check              (which engines this machine can run right now)
+  [3]  Environment check       (Node / Python / bundled Luau / engines)
+  [4]  Plain Luraph pipeline   (deobx.js, no dispatcher in front of it)
+  [5]  Fetch missing tools     (official sources only, into _downloaded)
+  [6]  README
+  [7]  Restore from a link     (a .lua file, or a GitHub repo/folder page)
+  [8]  Fetch missing runtimes  (portable node / python / java, this window only)
+  [9]  Desktop shortcut        (installs into Documents\LuaRestore, icon on the Desktop)
+  [10] Watch an inbox folder   (drop files in, each one gets restored)
+  [11] Obfuscate a script      (hand Lua to an obfuscator, then restore it back)
+  [12] Menu language           (English / Chinese, remembered for the next start)
+  [Q]  Quit
+
+Tip: you can also drop one .lua file - or a whole folder - straight onto this
+window's icon, or onto the Desktop shortcut. Same route as [1].
+
+What this switch translates, and what it does not:
+  - this menu, the prompts, and the header lines the tool writes into the output
+    file (those come from the Node entries, and they follow DEOB_LANG).
+  - NOT the Python dispatcher's own progress lines ([1], [7], [10], [11] print
+    those in Chinese; they are not translated yet), and NOT the restored script.
+  - nothing about the analysis changes: the same engines run on the same bytes.

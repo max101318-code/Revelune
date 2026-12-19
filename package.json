@@ -1,0 +1,39 @@
+{
+  "name": "luraphv15-node",
+  "version": "1.5.0",
+  "description": "Revelune - Luraph v15/v14 Luau deobfuscator: Node.js driver + Python devirtualization core, a bytecode front end (unluac / luau-decompiler / Unluau / cLuaDecompiler / LJD engines), hybrid multi-obfuscator cascading, a token-aware static AST cleanup pass (constant folding + dead-code elimination), a whitespace-only layout pass that re-indents the finished file, and a merged auto bundle (auto_tool_launcher.js + auto-decompile.py) that enables whichever tools are actually present in decompiler-tools/, fetches a missing one from its own official source into decompiler-tools/_downloaded/ (--provision, opt out with --no-provision), takes a plain http(s) link as input (input_downloads/), and drops each restored file on the Desktop twice over as <name>_反混淆.lua plus an untouched <name>_原始混淆.lua (--no-desktop / DEOB_DESKTOP=0 to skip, --no-original to keep only the lift). Zero runtime npm dependencies by design: Babel/Prettier/Jest parse and format JavaScript, not Lua/Luau, so the test suite is plain Node assert scripts run by 'npm test'.",
+  "main": "deob.js",
+  "bin": {
+    "deob": "./deob.js",
+    "deobx": "./deobx.js",
+    "deob-auto": "./auto_tool_launcher.js"
+  },
+  "scripts": {
+    "start": "node deob.js",
+    "deob": "node deob.js",
+    "auto": "python auto-decompile.py",
+    "oneclick": "node auto_tool_launcher.js",
+    "provision": "node auto_tool_launcher.js --provision",
+    "equivalence": "node tools/equivalence_report.js",
+    "build": "node -e \"console.log('Nothing to compile: zero-dependency JS driver + Python core. Run: npm test')\"",
+    "test": "node tests/config.test.js && node tests/status.test.js && node tests/vmguard.test.js && node tests/review.test.js && node tests/traceout.test.js && node tests/zh.test.js && node tests/engines.test.js && node tests/deobx.test.js && node tests/zero.test.js && node tests/zero_vm.test.js && node tests/luaxen.test.js && node tests/astclean.test.js && node tests/alias.test.js && node tests/remotefold.test.js && node tests/mvcontainer.test.js && node tests/verify.test.js && node tests/console.test.js && node tests/bytecode.test.js && node tests/bcconsts.test.js && node tests/luafmt.test.js && node tests/equivcheck.test.js && node tests/launcher.test.js && node tests/provision.test.js && node tests/shortcut.test.js && node tests/language.test.js && node tests/hygiene.test.js && python tests/structure_deflatten.test.py && python tests/devirt_driver.test.py && python tests/luraph_lua51_output.test.py && python tests/test_self_running_suites.py && python tests/test_portable.py && python tests/test_auto_decompile.py && python tests/test_luau_inventory.py && python tests/test_signatures.py && python tests/test_platform.py && python tests/test_sandbox.py && python tests/test_sbom.py && python tests/test_benchmark.py",
+    "regression": "node tools/astclean_regression.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "luraph",
+    "deobfuscator",
+    "roblox",
+    "luau",
+    "lua",
+    "bytecode",
+    "decompiler",
+    "ast"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}

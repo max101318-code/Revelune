@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy this file to config.json and edit. Every value is optional. Precedence: CLI flag > environment variable > config.json > built-in defaults. Empty string = not set.",
+  "externalTools": {
+    "_comment": "Bridged binaries. luauExe/luauAstExe override the bundled runtime search (same as DEOB_LUAU_EXE / DEOB_LUAU_AST_EXE); pythonBin overrides the python used by the devirtualization worker (same as PYTHON_BIN); enginesFile points at an alternative engines.json (same as DEOB_ENGINES).",
+    "luauExe": "",
+    "luauAstExe": "",
+    "pythonBin": "",
+    "enginesFile": ""
+  },
+  "limits": {
+    "_comment": "Same bounds as the CLI flags: timeout 1-3600, budget 1-3600, jobs 1-64, maxRuns 1-1000, devirtRounds 1-10000, devirtTimeout 1-7200.",
+    "timeout": 90,
+    "budget": 30,
+    "jobs": 1,
+    "maxRuns": 12,
+    "devirtRounds": 200,
+    "devirtTimeout": 600
+  },
+  "passes": {
+    "_comment": "astclean = token-aware constant folding + dead-code elimination applied after deobfuscation (CLI: --no-astclean). staticPass = built-in static decoders such as zero_obf (CLI: --no-static).",
+    "astclean": true,
+    "staticPass": true
+  }
+}

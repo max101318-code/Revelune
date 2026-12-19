@@ -1,0 +1,4 @@
+只抓取 provision.json 標記為 auto 的工具，一律從該工具自己的官方來源，
+下載到 decompiler-tools\_downloaded；內建的工具目錄絕不動到。
+下面的 prometheus-deps（pip）與 de4lua-deps（npm）會裝進你的 Python / Node
+環境（不只是這個資料夾），要用的話請自己確認可以接受。

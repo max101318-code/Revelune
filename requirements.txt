@@ -1,0 +1,15 @@
+# Python side of the toolchain (the Node driver shells out to `python`, or to
+# PYTHON_BIN / config.externalTools.pythonBin when set).
+#
+# The devirtualization core (core/, src/devirt_bridge.py) and the standalone
+# tools (tools/*.py) use the STANDARD LIBRARY ONLY - nothing below is required
+# to run deob.js. These packages are for tests, diagnostics and convenience.
+
+# Test runner. tests/devirt_driver.test.py also runs standalone (`python tests/devirt_driver.test.py`).
+pytest>=7.0
+
+# Pretty diagnostic output for the helper tools (tools/bytecode_probe.py works without it).
+rich>=13.0
+
+# Backported typing syntax (PEP 604 unions etc.) for Python 3.9 compatibility.
+typing-extensions>=4.8; python_version < "3.11"

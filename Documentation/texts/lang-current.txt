@@ -1,0 +1,10 @@
+Switching the menu language.
+Currently stored (this is what the next start will use) - the file is created on
+the first run and [12] overwrites it, so nothing else in the folder is touched.
+The two lines below are the language now stored and the file it lives in.
+Changing this only rewords the menu, the prompts and the header lines the tool
+writes into the restored file. The Python dispatcher's progress lines stay
+Chinese, and the restored script is never reworded or re-encoded.
+這裡只在換選單與提示文字的語言：檔頭的說明文字會跟著走（DEOB_LANG），
+但 Python 派工的進度訊息目前仍是中文，輸出腳本本身也不會被改動。
+下面是現在記住的語言與存放位置。
