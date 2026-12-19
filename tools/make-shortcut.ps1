@@ -2,7 +2,7 @@
   make-shortcut.ps1 - turn an extracted copy of this tool into
     1. a stable install at  %USERPROFILE%\Documents\LuaRestore\Deobfuscator-Luraph-V15-master
     2. a Desktop shortcut called Revelune.lnk that runs that install's START.bat
-       with the dog icon from assets\icon.ico
+       with the Revelune crescent icon from assets\icon.ico
 
   Run it from inside the extracted folder (tools\make-shortcut.ps1), or let START.bat [9]
   run it. Nothing else on the machine is touched: no system PATH, no registry, no installer,
