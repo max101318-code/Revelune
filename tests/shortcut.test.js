@@ -133,7 +133,7 @@ tUnless(!PWSH, '-Refresh backs up the old install before replacing its files', (
   }
 });
 
-t('the dog icon travels inside the package, not from this workspace', () => {
+t('the Revelune icon travels inside the package, not from this workspace', () => {
   // the shortcut points at <install>\assets\icon.ico, so a recipient who only has the
   // zip gets the same picture only while that file ships with the zip.
   const ico = path.join(ROOT, 'assets', 'icon.ico');
