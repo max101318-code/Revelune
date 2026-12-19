@@ -179,7 +179,7 @@ python auto-obfuscate.py my.lua --engine hercules --preset virtual_machine
 這支程式裝在 `%USERPROFILE%\Documents\LuaRestore\Deobfuscator-Luraph-V15-master\`，
 桌面上只需要**一個**捷徑：
 
-- `Revelune`（圖示是那隻黃色小狗，`assets\icon.ico`）— 雙擊 = 開選單
+- `Revelune`（圖示是新月商標，`assets\icon.ico`）— 雙擊 = 開選單
   （1 一鍵還原、2 工具、3 檢查、4 主鏈、5 抓工具、6 README、7 貼連結或倉庫批次抓、
   8 抓執行環境、9 建桌面捷徑＋安裝到 Documents\LuaRestore、10 收件資料夾自動排檔）；
   把**檔案或整個資料夾**拖到這個圖示上 = 直接跳 [1] 還原，跑完結果出現在桌面。

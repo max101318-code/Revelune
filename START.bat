@@ -300,11 +300,11 @@ goto done
 echo.
 if "%DEOB_LANG%"=="en" (
   echo This copies the folder to your Documents\LuaRestore folder and puts a
-  echo dog-icon shortcut on the Desktop. Only that same-name shortcut is replaced.
+  echo Revelune shortcut on the Desktop. Only that same-name shortcut is replaced.
   echo Use this after extracting a new package. Existing files are backed up first.
 ) else (
   echo 會把這個資料夾複製到  %USERPROFILE%\Documents\LuaRestore （只寫入檔案，
-  echo 不會刪除那裡已有的東西），並在桌面放一個帶狗頭圖示的
+  echo 不會刪除那裡已有的東西），並在桌面放一個新月商標圖示的
   echo Revelune.lnk，之後拖檔案到捷徑就能還原。
   echo 只有同名捷徑會被取代。剛解壓到新電腦、或想重新整理安裝時用這個。
 )
