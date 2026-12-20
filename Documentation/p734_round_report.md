@@ -2,7 +2,12 @@
 
 > 本輪主題：把 `zip-inventory.md` 的只讀盤點方法補進發布流程。
 > 最終桌面包 `Revelune-20261220.zip` md5 `ce048c552f1ad58d0abbc1d17e9a6690`，187,938,819 B，7,339 entries。
-> 授權：AGPL-3.0-only；作者 caomod2077（Discord：`ezez.ez`）。
+> 授權：AGPL-3.0-only；作者 ezez.ez（Discord：`ezez.ez`），協助者 caomod2077。
+>
+> 補充（同日微調）：使用者其後更正作者歸屬。此微調只改署名文字，依使用者指示**不重跑整輪、
+> 不重打桌面包**；桌面 zip 仍是 `ce048c55` 那一包，GitHub 原始碼已改成正確署名。
+> 圖形 exe 在微調前已重建為 `4ffb152bcd5d1dae29846d52871e04a0`（66,844,097 B），
+> 放在桌面；包內那支仍是上一包。這是刻意保留的現況，不是新的發布。
 
 ## 1. 從 `zip-inventory.md` 拿走什麼、不拿什麼
 
@@ -56,7 +61,11 @@ exe 源碼不進 GitHub（每次由 `build_exe.py` 從源重建）。
 依使用者要求，本專案由 MIT 改採 **GNU AGPL v3（SPDX：`AGPL-3.0-only`）**：
 `LICENSE` 換成 GNU 官方全文（逐字未改），只在前面加專案版權與聯絡說明；
 新增 `NOTICE` 明確要求「重散布、修改或透過網路提供本專案時，保留作者標示
-`caomod2077（Discord: ezez.ez）` 與授權原文，並依 AGPL v3 提供原始碼」。
+`ezez.ez（Discord: ezez.ez）` 與授權原文，並依 AGPL v3 提供原始碼」。
+使用者其後更正：`caomod2077` 是協助者，不是作者；已立即把 `LICENSE`／`NOTICE`／
+README／`THIRD_PARTY_LICENSES.md`／`package.json` 的作者欄全數改為 `ezez.ez`，
+並在 `caomod2077` 旁標明「協助者」。第三方 upstream 出處與 git clone 網址中的
+`caomod2077` 是 facts，不是作者標示，刻意不改。
 README 徽章、License 段、特別致謝，`THIRD_PARTY_LICENSES.md` 開頭，以及
 `package.json` 的 `license` 欄都同步。選 AGPL 的理由照使用者的話寫進
 `NOTICE` 與 README：反對把別人的努力藏在服務後面的黑箱機器人。
@@ -102,5 +111,8 @@ Revelune／特別致謝」三節完整保留，`ccjvwsod` 與 `育成` 未改名
 
 - 最終桌面包安裝到 OneDrive 重定向桌面與安裝副本；`sync_install --apply` 後 p180 0。
 - 被取代的兩個同日包只移入 `bak/desktop_superseded_zips/`，未刪除任何 zip。
-- GitHub `max101318-code/Revelune` main 推送見本輪 commit；遠端 HEAD 複核一致。
+- GitHub `max101318-code/Revelune` main 推送完成：commit `67fe075`
+  （`8250543..67fe075`），遠端 HEAD 複核一致。
   長期義務遵守：每次發布同步 GitHub ✓；README 故事與致謝未動 ✓；每次自動更新 exe ✓。
+  AGPL v3 與作者／Discord 標示已進 `LICENSE`／`NOTICE`／README／package.json，
+  第三方工具原授權不被覆蓋。

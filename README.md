@@ -26,8 +26,9 @@ After watching the scripting community shift from open-source sharing toward hea
 
 - **ccjvwsod**：感謝在 Discord 上無私開源反虛擬化核心原始碼（Thanks source to ccjvwsod on Discord），成為本專案底層引擎最重要的基石；本版本在此基礎上以 Node.js 重新建構外層驅動，實現了多實例並發與多工具自動級聯。
 - **育成**：感謝一路上的技術啟發、核心資源提供與無私分享，沒有當初的推一把就沒有後來的美團腳本與 Revelune。
-- **作者／維護者**：caomod2077（Discord：`ezez.ez`）。本專案採 AGPL-3.0-only；
+- **作者／維護者**：ezez.ez（Discord：`ezez.ez`）。本專案採 AGPL-3.0-only；
   重散布、改作或透過網路提供本專案時，請保留作者標示與授權原文（見 `LICENSE` 與 `NOTICE`）。
+- **協助者**：caomod2077（舊授權檔保留了這個名字，經確認為協助者，不是作者）。
 
 ## 給直接拖檔的使用者（繁體中文，不用懂程式）
 
@@ -1398,9 +1399,11 @@ For in-depth explanations of the reverse-engineering methodology, SCCP symbolic 
 ## License
 
 This project is licensed under the [GNU Affero General Public License v3.0](LICENSE)
-(`AGPL-3.0-only`). Author and maintainer: **caomod2077** (Discord: `ezez.ez`).
+(`AGPL-3.0-only`). Author and maintainer: **ezez.ez** (Discord: `ezez.ez`).
+Contributor: **caomod2077**.
 
-作者／維護者為 **caomod2077**（Discord：`ezez.ez`）。重散布、修改或透過網路提供本專案
+作者／維護者為 **ezez.ez**（Discord：`ezez.ez`），協助者為 **caomod2077**。
+重散布、修改或透過網路提供本專案
 （或其衍生作品）時，必須保留作者標示與 `LICENSE`／`NOTICE` 原文，並依 AGPL v3 提供
 相對應的原始碼。選 AGPL 是刻意的：反對把別人的努力藏在服務後面的黑箱機器人。
 

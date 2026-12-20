@@ -1,7 +1,7 @@
 # 第三方工具授權明細（Third-Party Licences）
 
 本專案（Revelune / LuaRestore）本身以 [GNU AGPL v3](LICENSE) 發布，作者／維護者為
-caomod2077（Discord：`ezez.ez`）；重散布或改作請保留作者標示與授權原文。
+ezez.ez（Discord：`ezez.ez`），協助者為 caomod2077；重散布或改作請保留作者標示與授權原文。
 但**內建**了一批第三方的反編譯器與去混淆器，放在 `decompiler-tools/` 底下，另有
 `--provision` 執行期自動抓到 `decompiler-tools/_downloaded/` 的工具。這些第三方工具
 **各自保留自己的授權**，與本專案的 AGPL v3 無關；其中有多個是 **copyleft（GPL／AGPL）**，

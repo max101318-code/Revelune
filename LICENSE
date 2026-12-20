@@ -1,10 +1,11 @@
 Revelune — Lua / Luraph 反混淆器
-Copyright (C) 2026 caomod2077
-Discord: ezez.ez
+Copyright (C) 2026 ezez.ez
+作者：ezez.ez（Discord: ezez.ez）
+協助者：caomod2077
 
 本專案以 GNU Affero General Public License v3.0（AGPL-3.0-only）授權。
 重散布、修改或透過網路提供本專案（或其衍生作品）時，必須保留本授權原文與
-作者標示「caomod2077（Discord: ezez.ez）」，並依 AGPL v3 提供相對應的原始碼。
+作者標示「ezez.ez（Discord: ezez.ez）」，並依 AGPL v3 提供相對應的原始碼。
 以下是 GNU 官方授權全文，逐字未改。
 
                     GNU AFFERO GENERAL PUBLIC LICENSE
