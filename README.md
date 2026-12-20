@@ -729,14 +729,15 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 26 Node suites and 13 Python suites, every one of them self-running and
+> `npm test` runs 26 Node suites and 14 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
 > `shortcut`, `language`, `hygiene` | `structure_deflatten`, `devirt_driver`,
 > `luraph_lua51_output`, `test_self_running_suites` (it executes every Python suite once), `test_portable`,
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
-> `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`. Each suite ends by printing its own case count (`N tests passed`, and the
+> `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
+> `test_lua_threat_audit`. Each suite ends by printing its own case count (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
 > made the copy a stale statement, which happened twice before the list of names above
@@ -1168,10 +1169,10 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,333 entries — 320.2 MB unpacked, 119.3 MB of compressed stream
-  (121.5 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
+- The archive is **7,336 entries — 387.1 MB unpacked, 185.6 MB of compressed stream
+  (187.9 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  305.4 MiB unpacked / 115.9 MiB for the file — that difference is units, not drift) — and most of
+  369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   295.3 MB / 7,081 entries; the 106 native .exe/.dll/.jar files inside that folder are
   177.4 MB) and the
@@ -1180,6 +1181,18 @@ honest partial one:
   (`output/`, `deob_output/`, `inbox/`, `decompiler-tools/_downloaded/`, caches) and the
   sponsor / payment-QR images some upstream tool folders ship for their own authors are
   deliberately not in the archive, so what you unzip is a clean tree.
+
+### 解壓後直接用圖形介面（v1.1）
+
+壓縮包裡隨附 `Deobfuscator-Luraph-V15-master/Revelune-GUI-v1.1.exe`：**解壓後直接雙擊它**
+就是圖形視窗（真正的桌面視窗，不是 cmd），不需要安裝 Python／Node／Java，也不會抓任何工具。
+exe 內嵌 Node、可攜 Python 與 `luau-ast` 解析閘門，並會就地找到同資料夾的完整核心
+（含 301 MB `decompiler-tools`），所以靜態清理、深度還原與「安全體檢」三種模式都能用。
+・靜態模式（預設）不執行你的腳本；深度還原會在沙盒中執行，只對你信任的檔案使用。
+・安全體檢是純靜態掃描，彙整外部網址／可疑後門 API／殘留未解密區塊成 `_體檢.json`，
+　它是啟發式提示，不是「安全」保證；`PARTIALLY_RESOLVED` / `unproven_lift` 如實保留。
+・原有 `START.bat` / `PUBLIC_MODE.bat` 的 cmd 流程完全沒動；exe 只是多一個圖形入口。
+桌面 `Revelune.lnk` 快捷方式自 v1.1 起移除（舊檔留作備份），改以上面的 exe 作為入口。
 
 ## Frequently Asked Questions (FAQ)
 

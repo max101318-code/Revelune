@@ -5,8 +5,14 @@
 exe 內含：
   - pywebview + pythonnet（WebView2 圖形視窗）
   - node.exe（隨附，不依賴系統）
-  - Revelune 執行核心（deob.js + src/ + core/ + bin/luau-ast + 設定 + 文件）
+  - 可攜 Python（Windows embeddable，跑 devirt_bridge.py 深度還原）
+  - Revelune 精簡核心（deob.js + src/ + core/ + bin/luau-ast + 設定與說明）
     含 bin/luau-ast.exe，讓解析閘門在離線也能跑，不需另外抓取工具。
+
+引擎選擇（執行時）：
+  - 偵測到桌面 Revelune-*.zip：首次解壓到 %LOCALAPPDATA%/ReveluneGUI/core_cache/，
+    之後指向該完整包（含 301MB decompiler-tools），用內嵌 node + 可攜 Python 跑深度還原。
+  - 找不到 zip：退回內嵌精簡核心，只做靜態清理。
 
 打包前需先準備隔離 venv 並安裝依賴：
   python -m venv tools/gui/_venv
@@ -75,6 +81,24 @@ def find_node(explicit: str | None) -> Path:
     raise SystemExit("找不到 node.exe，請用 --node 指定")
 
 
+def find_python(explicit: str | None) -> Path:
+    """找可攜 Python（Windows embeddable）：深度還原要它跑 devirt_bridge.py。"""
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit))
+    env = os.environ.get("REVELUNE_PYTHON")
+    if env:
+        candidates.append(Path(env))
+    scratch = REPO.parent.parent / "workspace" / "scratch"  # 開發環境的 W
+    candidates.append(scratch / "_py_dl" / "py312" / "python.exe")
+    home = Path(os.environ.get("USERPROFILE", str(Path.home())))
+    candidates.append(home / "OneDrive" / "Desktop" / "2026-10-02" / "workspace" / "scratch" / "_py_dl" / "py312" / "python.exe")
+    for p in candidates:
+        if p.exists():
+            return p
+    raise SystemExit("找不到可攜 Python，請用 --python 指定 python.exe（Windows embeddable）")
+
+
 def core_specs():
     """要放進 revelune_core/ 的 (來源, 目的子路徑) 清單。只含執行需要，排除
     tests / research / scratch / output / 大量 decompiler-tools 二進位。"""
@@ -94,10 +118,14 @@ def core_specs():
         src = REPO / d
         if src.exists():
             items.append((src, d))
+    # v1.1 安全體檢：內嵌精簡核心也要能靜態掃描，獨帶這支純標準庫工具。
+    audit = REPO / "tools" / "lua_threat_audit.py"
+    if audit.exists():
+        items.append((audit, "tools/lua_threat_audit.py"))
     return items
 
 
-def stage_core(staging: Path, node: Path):
+def stage_core(staging: Path, node: Path, python: Path):
     core = staging / "revelune_core"
     core.mkdir(parents=True, exist_ok=True)
     for src, rel in core_specs():
@@ -106,14 +134,23 @@ def stage_core(staging: Path, node: Path):
             shutil.copytree(src, dst, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.log"))
         else:
+            dst.parent.mkdir(parents=True, exist_ok=True)  # rel 可能含 tools/ 子路徑
             shutil.copy2(src, dst)
     # node.exe 放到核心根，revelune_gui.find_node() 會先找這裡
     shutil.copy2(node, core / "node.exe")
+    # 可攜 Python 整棵放到 core/python/，revelune_gui.find_python() 會先找
+    # python/python.exe；設定PYTHON_BIN 指向它跑 devirt_bridge.py。
+    pydst = core / "python"
+    if pydst.exists():
+        shutil.rmtree(pydst)
+    shutil.copytree(python.parent, pydst)
     return core
 
 
-def build(explicit_node: str | None, exe_name: str, onefile: bool):
+def build(explicit_node: str | None, explicit_python: str | None, exe_name: str, onefile: bool):
     node = find_node(explicit_node)
+    python = find_python(explicit_python)
+    print(f"[build] node={node}  python={python}", flush=True)
     if sys.prefix == sys.base_prefix:
         raise SystemExit("請在隔離 venv 內執行（見檔頭說明），避免污染系統 Python")
 
@@ -126,7 +163,7 @@ def build(explicit_node: str | None, exe_name: str, onefile: bool):
 
     revelune_gui = HERE / "revelune_gui.py"
     shutil.copy2(revelune_gui, staging / "revelune_gui.py")
-    core = stage_core(staging, node)
+    core = stage_core(staging, node, python)
 
     spec_args = [
         sys.executable, "-m", "PyInstaller",
@@ -167,10 +204,11 @@ def build(explicit_node: str | None, exe_name: str, onefile: bool):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node", default=None, help="node.exe 路徑（預設用系統 node）")
+    ap.add_argument("--python", default=None, help="可攜 Python 路徑（Windows embeddable python.exe）")
     ap.add_argument("--name", default="Revelune-GUI", help="exe 名稱（不含副檔名）")
     ap.add_argument("--onedir", action="store_true", help="用 onefolder 而非 onefile")
     args = ap.parse_args()
-    build(args.node, args.name, onefile=not args.onedir)
+    build(args.node, args.python, args.name, onefile=not args.onedir)
 
 
 if __name__ == "__main__":

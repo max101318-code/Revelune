@@ -181,6 +181,22 @@ const removeTmp = (dir) => {
     }
   }
 };
+// The live cases point LOCALAPPDATA at a fresh temp dir so START.bat would provision a
+// JRE from the network on *every* case. That download is not what this suite tests (it
+// tests the language menu), and a cold/slow network turns an otherwise green run into
+// eight ETIMEDOUTs. When a portable JRE is already cached under the real LOCALAPPDATA,
+// hand it to the cmd child through PATH so START.bat's own `where java` succeeds and
+// skips the fetch - that is the same "java already present, no download" branch the
+// shipped menu takes on a machine with java installed. This is scoped to THIS suite's
+// children only: nothing is injected into the parent process or any other suite.
+const LOCAL_JAVA_BIN = (() => {
+  if (process.platform !== 'win32') return null;
+  const base = process.env.LOCALAPPDATA;
+  if (!base) return null;
+  const p = path.join(base, 'MeituanHappyDog', 'runtimes', 'java', 'bin');
+  return fs.existsSync(path.join(p, 'java.exe')) ? p : null;
+})();
+
 const runMenu = (stored, answers, extraEnv) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lang-case-'));
   try {
@@ -193,6 +209,9 @@ const runMenu = (stored, answers, extraEnv) => {
     // read swallows the whole file and every later prompt sees EOF (scratch/p345_setp2.py)
     fs.writeFileSync(inf, answers.join('\r\n') + '\r\n');
     const env = { ...process.env, LOCALAPPDATA: tmp };
+    if (LOCAL_JAVA_BIN) {
+      env.PATH = LOCAL_JAVA_BIN + path.delimiter + (env.PATH || env.Path || '');
+    }
     delete env.DEOB_LANG;
     Object.assign(env, extraEnv || {});
     // the redirect target goes through unquoted: adding quotes around it made cmd /c fail the

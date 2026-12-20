@@ -40,6 +40,12 @@ def excluded(p: Path) -> bool:
         return True
     if p.suffix.lower() in DONATION_IMG_EXT and DONATION_NAME_RE.search(p.name):
         return True
+    # GUI 外殼（pywebview/PyInstaller）與它的打包暫存 _build/ 不進反混淆交付包，
+    # 與 build_zip.py 的 excluded() 同一語義；_build 內含 node/python/luau-ast 的
+    # 二進位副本，清單若收錄它們會讓二進位計數與 zip 實際不符。圖形 exe 本身放在
+    # 樹根（Revelune-GUI-v1.1.exe），照樣進包、進清單。
+    if "tools" in parts and "gui" in parts:
+        return True
     if "target" in parts and "decompiler-tools" in parts:
         return True
     if "decompiler-tools" in parts and "obj" in parts:

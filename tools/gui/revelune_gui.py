@@ -7,7 +7,7 @@
 
 設計原則（與專案鐵律一致）：
   - 唯讀輸入：不修改使用者的原始檔。
-  - 誠實標記：狀態與 unproven_lift 由 deob.js 的檔頭决定，GUI 只如實轉述。
+  - 誠實標記：狀態與 unproven_lift 由 deob.js 的檔頭決定，GUI 只如實轉述。
   - 靜態優先：預設用 --static-only，不執行使用者的腳本；進階模式需明確勾選。
   - 不碰既有流程：本檔與 build_exe.py 全新的 tools/gui/ 目錄，START.bat /
     PUBLIC_MODE.bat / engines.json / decompiler-tools 完全沒動。
@@ -16,12 +16,15 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
 import traceback
+import zipfile
 from pathlib import Path
 
 try:
@@ -30,16 +33,20 @@ except ImportError:
     sys.stderr.write("需要先安裝 pywebview：python -m pip install pywebview pythonnet\n")
     raise
 
-APP_TITLE = "Revelune — 本地反混淆"
+APP_VERSION = "v1.1"
+APP_TITLE = f"Revelune {APP_VERSION} — 本地反混淆"
 DEFAULT_PORT = 0  # 讓 pywebview 自己選 port
 
 
 def runtime_root() -> Path:
-    """執行核心根目錄。
+    """執行核心根目錄：優先完整包（解壓樹），退回內嵌精簡核心。
 
-    - 開發模式：本檔在 <repo>/tools/gui/，核心在 <repo>/。
-    - 打包模式：PyInstaller 把 node + 核心解到 sys._MEIPASS/revelune_core/。
+    - 完整包：桌面 zip 解壓到 LOCALAPPDATA 的快取，含 301MB decompiler-tools。
+    - 內嵌核心：打包模式 sys._MEIPASS/revelune_core/；開發模式 <repo>/。
     """
+    full = find_full_core()
+    if full:
+        return full
     meipass = getattr(sys, "_MEIPASS", None)
     if meipass:
         p = Path(meipass) / "revelune_core"
@@ -53,15 +60,165 @@ def runtime_root() -> Path:
 
 
 def find_node() -> Path | None:
-    """找 node.exe：封裝的優先，其次系統 PATH。"""
-    root = runtime_root()
-    for cand in (root / "node.exe", root / "bin" / "node.exe"):
-        if cand.exists():
-            return cand
+    """找 node.exe：exe 內嵌的優先（完整包本身不帶 node），其次系統 PATH。"""
+    meipass = getattr(sys, "_MEIPASS", None)
+    roots = []
+    if meipass:
+        roots.append(Path(meipass) / "revelune_core")
+    roots.append(runtime_root())
+    for root in roots:
+        for cand in (root / "node.exe", root / "bin" / "node.exe"):
+            if cand.exists():
+                return cand
+    env = os.environ.get("REVELUNE_NODE")
+    if env and Path(env).exists():
+        return Path(env)
     from shutil import which
 
     w = which("node")
     return Path(w) if w else None
+
+
+def _shell_desktop() -> Path:
+    """使用者真正看到的桌面（OneDrive 重定向也可能是它）。"""
+    if os.name == "nt":
+        try:
+            import ctypes
+            import ctypes.wintypes as wt
+
+            buf = ctypes.create_unicode_buffer(wt.MAX_PATH)
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 0x10, None, 0, buf) == 0:
+                p = Path(buf.value)
+                if p.is_dir():
+                    return p
+        except Exception:
+            pass
+    return Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop"
+
+
+def _cache_dir() -> Path:
+    base = os.environ.get("LOCALAPPDATA") or os.environ.get("USERPROFILE") or str(Path.home())
+    return Path(base) / "ReveluneGUI" / "core_cache"
+
+
+_FULL_CORE_CACHE: dict = {"path": None, "checked": False}
+
+
+def _find_full_core_uncached() -> Path | None:
+    """實際找完整包（含 301MB decompiler-tools 引擎）。
+
+    優先順序：
+      1. 已解壓的快取（依桌面 zip 的 md5 命名，更新包自動換目錄）
+      2. 桌面 Revelune-*.zip -> 解壓到快取（只做一次，之後直接複用）
+    找不到 zip 時回 None，上層退回內嵌精簡核心。
+    """
+    # 0. 就地核心：exe 隨壓縮包交付。使用者解壓後直接雙擊 exe，exe 與完整核心
+    #    同在一個資料夾（或它的上一層）；這時不需要桌面 zip、也不需要解壓快取。
+    #    查找自身所在目錄與上一層，認 deob.js + decompiler-tools 為完整核心。
+    here = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+    for base in (here, here.parent):
+        for cand in (base, base / "Deobfuscator-Luraph-V15-master"):
+            if (cand / "deob.js").is_file() and (cand / "decompiler-tools").is_dir():
+                return cand
+    try:
+        zips = sorted(_shell_desktop().glob("Revelune-*.zip"))
+    except Exception:
+        zips = []
+    if not zips:
+        return None
+    # 取最新修改的那包（正常桌面只會有一份）
+    zip_path = max(zips, key=lambda p: p.stat().st_mtime)
+    try:
+        h = hashlib.md5()
+        with open(zip_path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        tag = h.hexdigest()[:10]
+    except Exception:
+        tag = "unknown"
+    cache = _cache_dir() / f"core_{tag}"
+    tree = cache / "Deobfuscator-Luraph-V15-master"
+    if (tree / "deob.js").is_file() and (tree / "decompiler-tools").is_dir():
+        return tree  # 已解壓過，直接複用
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+        marker = cache / ".extracting"
+        # 避免兩個視窗同時解壓同一包
+        if marker.exists():
+            return None
+        marker.write_text(zip_path.name, encoding="utf-8")
+        try:
+            with zipfile.ZipFile(zip_path) as zf:
+                zf.extractall(cache)
+        finally:
+            marker.unlink(missing_ok=True)
+        if (tree / "deob.js").is_file():
+            return tree
+    except Exception:
+        traceback.print_exc()
+    return None
+
+
+def find_full_core() -> Path | None:
+    """找完整包，結果在行程內快取（避免重複算 zip md5）。"""
+    if not _FULL_CORE_CACHE["checked"]:
+        _FULL_CORE_CACHE["checked"] = True
+        _FULL_CORE_CACHE["path"] = _find_full_core_uncached()
+    return _FULL_CORE_CACHE["path"]
+
+
+def find_python() -> Path | None:
+    """找 Python：打包模式優先用內嵌的可攜 Python（revelune_core/python/）。"""
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        for cand in (Path(meipass) / "revelune_core" / "python" / "python.exe",
+                     Path(meipass) / "revelune_core" / "python.exe"):
+            if cand.exists():
+                return cand
+    # 開發模式：scratch/_py_dl/py312/python.exe
+    env = os.environ.get("REVELUNE_PYTHON")
+    if env and Path(env).exists():
+        return Path(env)
+    from shutil import which
+
+    for name in ("python", "py", "python3"):
+        w = which(name)
+        if w:
+            return Path(w)
+    return None
+
+
+def detect_full_available() -> bool:
+    """輕量檢測：就地核心、桌面完整包 zip、或已有解壓快取。不觸發解壓（供啟動時快速顯示）。"""
+    here = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+    for base in (here, here.parent):
+        for cand in (base, base / "Deobfuscator-Luraph-V15-master"):
+            if (cand / "deob.js").is_file() and (cand / "decompiler-tools").is_dir():
+                return True
+    try:
+        if any(_shell_desktop().glob("Revelune-*.zip")):
+            return True
+    except Exception:
+        pass
+    base = _cache_dir()
+    try:
+        if base.is_dir():
+            for d in base.glob("core_*"):
+                if (d / "Deobfuscator-Luraph-V15-master" / "deob.js").is_file():
+                    return True
+    except Exception:
+        pass
+    return False
+
+
+def engine_info() -> dict:
+    """回報目前引擎狀態給前端顯示（不觸發解壓，啟動快）。"""
+    py = find_python()
+    return {
+        "has_full": detect_full_available(),
+        "has_python": bool(py),
+        "python": str(py) if py else "",
+    }
 
 
 HTML = r"""<!DOCTYPE html>
@@ -69,7 +226,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revelune</title>
+<title>Revelune __APP_VERSION__</title>
 <style>
   :root {
     --bg: #0f1117; --panel: #171a23; --panel2: #1e2230; --line: #2a3040;
@@ -122,7 +279,7 @@ HTML = r"""<!DOCTYPE html>
 <header>
   <div class="logo"></div>
   <div>
-    <h1>Revelune <span class="tag">本地 · 不執行輸入</span></h1>
+    <h1>Revelune <span class="tag" id="version">__APP_VERSION__</span> <span class="tag" id="engine">引擎：準備中…</span></h1>
     <div class="sub">Luraph / MoonVeil / Luau 反混淆 · 清淡黑箱，檔案只在你的電腦上處理</div>
   </div>
 </header>
@@ -139,9 +296,18 @@ HTML = r"""<!DOCTYPE html>
     </div>
     <div class="row">
       <button class="primary" id="run" disabled>開始還原</button>
-      <label class="chk"><input type="checkbox" id="static" checked> 純靜態模式（推薦，不執行腳本）</label>
+      <button id="audit" disabled>安全體檢</button>
+      <label class="chk"><input type="checkbox" id="static" checked> 純靜態模式（不執行腳本）</label>
       <label class="chk"><input type="checkbox" id="detect"> 僅偵測混淆器</label>
       <span class="status" id="status">等待檔案</span>
+    </div>
+    <div class="hint" style="margin-top:8px">
+      <b style="color:var(--accent2)">安全體檢</b>只做靜態掃描（不執行腳本），彙整外部網址、可疑後門 API 與殘留未解密區塊，
+      結果存成原檔旁的 <code>_體檢.json</code>。這是啟發式提示，不是「安全」保證。
+    </div>
+    <div class="hint" id="deepHint" style="display:none">
+      <b style="color:var(--warn)">深度還原模式</b>會在沙盒中執行可疑腳本以還原加密字串，只對你信任的檔案使用。
+      需要完整引擎與 Python；請確認上方引擎徽章顯示「完整引擎」。
     </div>
   </div>
 
@@ -161,7 +327,7 @@ HTML = r"""<!DOCTYPE html>
 </main>
 <script>
   const $ = id => document.getElementById(id);
-  const drop = $('drop'), picker = $('picker'), run = $('run'),
+  const drop = $('drop'), picker = $('picker'), run = $('run'), audit = $('audit'),
         status = $('status'), log = $('log'), fileBox = $('fileBox');
   let paths = [];
 
@@ -180,6 +346,7 @@ HTML = r"""<!DOCTYPE html>
     $('fileName').textContent = paths.length === 1 ? paths[0] : (paths.length + ' 個檔案');
     $('fileMeta').textContent = paths.length === 1 ? '已選取 1 個檔案' : paths.slice(0,3).join('\n');
     run.disabled = false;
+    audit.disabled = false;
     setStatus(paths.length + ' 個檔案待處理');
   }
   // 供 Python 端呼叫：WebView2 的 File.path 是空的，真實路徑由 pywebview 的
@@ -192,11 +359,29 @@ HTML = r"""<!DOCTYPE html>
   // 因此在這裡只做視覺回饋，不再自己讀 f.path。
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); });
   $('clear').addEventListener('click', () => { log.textContent = ''; });
+  $('static').addEventListener('change', () => {
+    $('deepHint').style.display = $('static').checked ? 'none' : 'block';
+  });
+
+  function showEngine(info) {
+    const el = $('engine');
+    if (info.has_full) {
+      el.textContent = '引擎：完整包' + (info.has_python ? ' + Python' : '（缺 Python，深度還原不可用）');
+      el.style.color = info.has_python ? 'var(--accent2)' : 'var(--warn)';
+    } else {
+      el.textContent = '引擎：內嵌精簡（靜態清理）';
+      el.style.color = 'var(--warn)';
+    }
+  }
 
   run.addEventListener('click', async () => {
     run.disabled = true;
     setStatus('處理中…', 'run');
-    const opts = { staticOnly: $('static').checked, detect: $('detect').checked };
+    const opts = {
+      staticOnly: $('static').checked,
+      detect: $('detect').checked,
+      allowExecute: !$('static').checked && !$('detect').checked,
+    };
     try {
       const res = await window.pywebview.api.restore(paths, opts);
       if (res.log) appendLog(res.log);
@@ -209,7 +394,34 @@ HTML = r"""<!DOCTYPE html>
     run.disabled = false;
   });
 
-  window.addEventListener('pywebviewready', () => setStatus('就緒'));
+  audit.addEventListener('click', async () => {
+    audit.disabled = true;
+    setStatus('體檢中…', 'run');
+    try {
+      const res = await window.pywebview.api.audit(paths);
+      if (res.log) appendLog(res.log);
+      if (res.ok) { setStatus('體檢完成', 'ok'); }
+      else { setStatus('體檢失敗', 'err'); }
+    } catch (e) {
+      appendLog('[體檢錯誤] ' + e);
+      setStatus('錯誤', 'err');
+    }
+    audit.disabled = false;
+  });
+
+  window.addEventListener('pywebviewready', async () => {
+    setStatus('就緒');
+    appendLog('Revelune __APP_VERSION__ 就緒。');
+    try {
+      const info = await window.pywebview.api.engine_info();
+      showEngine(info);
+      if (!info.has_full) {
+        appendLog('未找到桌面完整包，使用內嵌精簡引擎（靜態清理）。把 Revelune-*.zip 放桌面可啟用完整引擎。');
+      } else if (!info.has_python) {
+        appendLog('完整包已找到，但缺 Python，深度還原不可用；靜態清理仍可用。');
+      }
+    } catch (e) { appendLog('[引擎偵測錯誤] ' + e); }
+  });
 </script>
 </body>
 </html>
@@ -221,6 +433,61 @@ class Api:
 
     def __init__(self):
         self._busy = False
+
+    def engine_info(self) -> dict:
+        return engine_info()
+
+    def prepare_engine(self) -> dict:
+        """首次啟動時解壓完整包（較慢，放背景執行緒呼叫）；完成後回報狀態。"""
+        return engine_info()
+
+    def audit(self, paths) -> dict:
+        """安全體檢：對每個選取的檔呼叫 tools/lua_threat_audit.py（純靜態，不執行輸入）。
+
+        報告落在原檔旁的 <name>_體檢.json；原始檔保持不變。工具找不到時如實回報，
+        不假裝完成。用可攜 Python（若可用），否則用系統 python。
+        """
+        if not paths:
+            return {"ok": False, "log": "沒有選取檔案"}
+        root = runtime_root()
+        tool = root / "tools" / "lua_threat_audit.py"
+        if not tool.exists():
+            return {"ok": False, "log": f"找不到安全體檢工具：{tool}"}
+        py = find_python()
+        if not py:
+            py = Path(sys.executable)
+        logs: list[str] = []
+        all_ok = True
+        env = os.environ.copy()
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
+        for p in paths:
+            src = Path(p)
+            report = src.with_name(src.stem + "_體檢.json")
+            cmd = [str(py), str(tool), str(src), "--json", str(report)]
+            logs.append("\n$ " + " ".join(cmd))
+            try:
+                r = subprocess.run(cmd, cwd=str(root), env=env, capture_output=True,
+                                   text=True, encoding="utf-8", errors="replace", timeout=300)
+                out = (r.stdout or "") + (r.stderr or "")
+                logs.append(out.strip() or "(無輸出)")
+                if r.returncode != 0:
+                    all_ok = False
+                    logs.append(f"[結束碼 {r.returncode}]")
+                elif report.exists():
+                    try:
+                        data = json.loads(report.read_text(encoding="utf-8"))
+                        logs.append(f"判定：{data.get('verdict')}　"
+                                    f"網路 {data.get('counts', {}).get('network', 0)} / "
+                                    f"後門 {data.get('counts', {}).get('backdoor', 0)} / "
+                                    f"嚴重 {data.get('counts', {}).get('critical', 0)}　"
+                                    f"報告：{report.name}")
+                    except Exception:
+                        pass
+            except Exception as e:
+                all_ok = False
+                logs.append(f"[錯誤] {e!r}")
+        return {"ok": all_ok, "log": "\n".join(logs)}
 
     def restore(self, paths, options=None) -> dict:
         options = options or {}
@@ -245,12 +512,23 @@ class Api:
         if not deob.exists():
             return {"ok": False, "log": f"找不到 deob.js。root={root}"}
 
-        logs = [f"執行核心：{root}", f"Node：{node}"]
+        full = find_full_core()
+        engine = "完整引擎（含 decompiler-tools）" if full else "內嵌精簡引擎（靜態清理）"
+        py = find_python()
+        logs = [f"執行核心：{root}", f"引擎：{engine}",
+                f"Node：{node}", f"Python：{py or '未找到（深度還原需要）'}"]
         all_ok = True
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
         env["PYTHONIOENCODING"] = "utf-8"
         env["DEOB_DESKTOP"] = "0"  # GUI 不額外複製到桌面，結果留在原檔旁
+        if py:
+            env["PYTHON_BIN"] = str(py)  # devirt.js 據此找 python 跑反虛擬化核心
+        # 深度還原才做行為追蹤；靜態模式（預設）不執行使用者腳本
+        if options.get("allowExecute"):
+            env["DEOB_STATIC_ONLY"] = "0"
+        else:
+            env["DEOB_STATIC_ONLY"] = "1"
 
         for p in paths:
             cmd = [str(node), str(deob), p]
@@ -263,6 +541,9 @@ class Api:
                 cmd += ["-o", str(out)]
             if options.get("staticOnly", True):
                 cmd.append("--static-only")
+            else:
+                # 深度還原：明確同意執行（覆蓋 DEOB_STATIC_ONLY=1）
+                cmd.append("--allow-execute")
             logs.append("\n$ " + " ".join(cmd))
             try:
                 r = subprocess.run(
@@ -343,7 +624,8 @@ def setup_dom():
 
 def main():
     api = Api()
-    webview.create_window(APP_TITLE, html=HTML, js_api=api, width=940, height=720,
+    html = HTML.replace("__APP_VERSION__", APP_VERSION)
+    webview.create_window(APP_TITLE, html=html, js_api=api, width=940, height=720,
                           min_size=(700, 500), background_color="#0f1117")
     webview.start(gui="edgechromium", private_mode=False, func=setup_dom)
 
