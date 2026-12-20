@@ -1,6 +1,6 @@
 # Revelune — Lua / Luraph 反混淆器
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
 [![Target](https://img.shields.io/badge/Target-Luraph%20v15-red.svg)](https://lura.ph/)
 
@@ -26,6 +26,8 @@ After watching the scripting community shift from open-source sharing toward hea
 
 - **ccjvwsod**：感謝在 Discord 上無私開源反虛擬化核心原始碼（Thanks source to ccjvwsod on Discord），成為本專案底層引擎最重要的基石；本版本在此基礎上以 Node.js 重新建構外層驅動，實現了多實例並發與多工具自動級聯。
 - **育成**：感謝一路上的技術啟發、核心資源提供與無私分享，沒有當初的推一把就沒有後來的美團腳本與 Revelune。
+- **作者／維護者**：caomod2077（Discord：`ezez.ez`）。本專案採 AGPL-3.0-only；
+  重散布、改作或透過網路提供本專案時，請保留作者標示與授權原文（見 `LICENSE` 與 `NOTICE`）。
 
 ## 給直接拖檔的使用者（繁體中文，不用懂程式）
 
@@ -729,7 +731,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 26 Node suites and 14 Python suites, every one of them self-running and
+> `npm test` runs 26 Node suites and 15 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -737,7 +739,8 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `luraph_lua51_output`, `test_self_running_suites` (it executes every Python suite once), `test_portable`,
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
-> `test_lua_threat_audit`. Each suite ends by printing its own case count (`N tests passed`, and the
+> `test_lua_threat_audit`, `test_release_zip_audit`. Each suite ends by printing its own case count
+> (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
 > made the copy a stale statement, which happened twice before the list of names above
@@ -1169,7 +1172,7 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,336 entries — 387.1 MB unpacked, 185.6 MB of compressed stream
+- The archive is **7,339 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
   (187.9 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
@@ -1193,6 +1196,15 @@ exe 內嵌 Node、可攜 Python 與 `luau-ast` 解析閘門，並會就地找到
 　它是啟發式提示，不是「安全」保證；`PARTIALLY_RESOLVED` / `unproven_lift` 如實保留。
 ・原有 `START.bat` / `PUBLIC_MODE.bat` 的 cmd 流程完全沒動；exe 只是多一個圖形入口。
 桌面 `Revelune.lnk` 快捷方式自 v1.1 起移除（舊檔留作備份），改以上面的 exe 作為入口。
+
+### 只讀 ZIP 盤點（發布閘）
+
+`tools/release_zip_audit.py` 把壓縮包當成中繼資料來驗：只讀中央目錄，不解壓、不執行、
+不讀成員內容、不校驗 CRC。它會擋下多根目錄、加密條目、絕對路徑／`..`、重複名稱、
+暫存殘值、包中包、外部 2234 樣本語料痕跡、體積超限，以及缺入口／清冊／圖形 exe 的包。
+這道閘寫在 `build_zip.py`（覆蓋桌面前）、`prepublish_audit.py` 的第 4 項與 `verify_zip.py`
+（解包後用包裡那一份再驗一次）；`npm test` 的 `test_release_zip_audit` 用合成包把每條紅線
+逐項打紅。外部語料只作內部測試輸入，依其 README 的授權聲明不進公開發布包。
 
 ## Frequently Asked Questions (FAQ)
 
@@ -1385,9 +1397,16 @@ For in-depth explanations of the reverse-engineering methodology, SCCP symbolic 
 
 ## License
 
-This project is open-source under the [MIT License](LICENSE).
+This project is licensed under the [GNU Affero General Public License v3.0](LICENSE)
+(`AGPL-3.0-only`). Author and maintainer: **caomod2077** (Discord: `ezez.ez`).
 
-本工具內建（並可能自動下載）多個第三方反編譯／去混淆器，各自有其授權（含 GPL／AGPL 者，重散布條款不同於本專案的 MIT）；逐項明細見 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+作者／維護者為 **caomod2077**（Discord：`ezez.ez`）。重散布、修改或透過網路提供本專案
+（或其衍生作品）時，必須保留作者標示與 `LICENSE`／`NOTICE` 原文，並依 AGPL v3 提供
+相對應的原始碼。選 AGPL 是刻意的：反對把別人的努力藏在服務後面的黑箱機器人。
+
+本工具內建（並可能自動下載）多個第三方反編譯／去混淆器，各自保留自己的授權
+（含 GPL／AGPL 者，重散布條款不同於本專案的 AGPL v3，也不因本專案改採 AGPL 而自動改變）；
+逐項明細見 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
 ## Credits
 Thanks source to **ccjvwsod** on Discord

@@ -1,0 +1,16 @@
+Revelune — Lua / Luraph 反混淆器
+Copyright (C) 2026 caomod2077
+Discord: ezez.ez
+
+本專案以 GNU Affero General Public License v3.0（AGPL-3.0-only）授權。
+重散布、修改或透過網路提供本專案（或其衍生作品）時，請保留本檔案、
+`LICENSE` 原文，以及作者標示「caomod2077（Discord: ezez.ez）」，並依 AGPL v3
+提供相對應的原始碼。選擇 AGPL 是刻意的：黑箱機器人把別人的努力藏在服務後面，
+本專案要求連透過網路提供服務的人也必須把原始碼交出來。
+
+特別致謝：
+- ccjvwsod：Discord 上無私開源反虛擬化核心原始碼。
+- 育成：技術啟發、核心資源與無私分享。
+
+隨附的 `decompiler-tools/` 第三方工具各自保留原授權，不被本專案的 AGPL v3 覆蓋；
+逐項查證結果見 `THIRD_PARTY_LICENSES.md`。
