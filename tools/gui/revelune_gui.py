@@ -182,14 +182,15 @@ HTML = r"""<!DOCTYPE html>
     run.disabled = false;
     setStatus(paths.length + ' 個檔案待處理');
   }
+  // 供 Python 端呼叫：WebView2 的 File.path 是空的，真實路徑由 pywebview 的
+  // DOM drop/change 事件（event.dataTransfer.files[].pywebviewFullPath）注入。
+  window.acceptFiles = function(list) { showFiles(list); };
   drop.addEventListener('click', () => picker.click());
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', e => {
-    e.preventDefault(); drop.classList.remove('over');
-    showFiles(Array.from(e.dataTransfer.files).map(f => f.path));
-  });
-  picker.addEventListener('change', () => showFiles(Array.from(picker.files).map(f => f.path)));
+  // drop 與 picker 的 change 都由 Python 的 pywebview.dom 處理器接管（見 setup_dom），
+  // 因此在這裡只做視覺回饋，不再自己讀 f.path。
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); });
   $('clear').addEventListener('click', () => { log.textContent = ''; });
 
   run.addEventListener('click', async () => {
@@ -282,11 +283,69 @@ class Api:
         return {"ok": all_ok, "log": "\n".join(logs)}
 
 
+def _files_from_event(event) -> list[str]:
+    """從 pywebview 的 DOM 事件取出真實本機路徑。
+
+    WebView2 的 `File.path` 是空字串（瀏覽器安全策略），只有 pywebview 攔截
+    drop/change 事件後注入的 `pywebviewFullPath` 才是可用路徑。
+    """
+    out = []
+    try:
+        data = event.get("dataTransfer") or {}
+        files = data.get("files") or []
+    except Exception:
+        files = []
+    for f in files:
+        if not isinstance(f, dict):
+            continue
+        p = f.get("pywebviewFullPath") or f.get("path") or ""
+        if p:
+            out.append(p)
+    return out
+
+
+def _push_files(window, paths: list[str]):
+    """把真實路徑送回前端的 showFiles()。"""
+    if not paths:
+        window.evaluate_js("window.pywebview && window.acceptFiles && window.acceptFiles([]);")
+        return
+    window.evaluate_js(
+        "window.acceptFiles && window.acceptFiles(%s);" % json.dumps(paths, ensure_ascii=False)
+    )
+
+
+def setup_dom():
+    """視窗就緒後註冊拖放與檔案選擇的 DOM 事件處理器。
+
+    webview.start(func=...) 的 func 是無參呼叫，視窗要從 webview.windows 取。
+    """
+    try:
+        from webview.dom import DOMEventHandler
+
+        window = webview.windows[0]
+
+        def on_drop(event):
+            _push_files(window, _files_from_event(event))
+
+        def on_change(event):
+            _push_files(window, _files_from_event(event))
+
+        drop_el = window.dom.get_element("#drop")
+        if drop_el:
+            drop_el.on("drop", DOMEventHandler(on_drop, prevent_default=True))
+        picker = window.dom.get_element("#picker")
+        if picker:
+            picker.on("change", DOMEventHandler(on_change, prevent_default=False))
+    except Exception:
+        # DOM 橋接失敗不應讓整個 GUI 崩潰；檔案選擇仍可透過 JS 的 f.path 備援。
+        traceback.print_exc()
+
+
 def main():
     api = Api()
     webview.create_window(APP_TITLE, html=HTML, js_api=api, width=940, height=720,
                           min_size=(700, 500), background_color="#0f1117")
-    webview.start(gui="edgechromium", private_mode=False)
+    webview.start(gui="edgechromium", private_mode=False, func=setup_dom)
 
 
 if __name__ == "__main__":
