@@ -732,15 +732,15 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 26 Node suites and 15 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 16 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
-> `shortcut`, `language`, `hygiene` | `structure_deflatten`, `devirt_driver`,
+> `shortcut`, `language`, `hygiene`, `banner_window` | `structure_deflatten`, `devirt_driver`,
 > `luraph_lua51_output`, `test_self_running_suites` (it executes every Python suite once), `test_portable`,
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
-> `test_lua_threat_audit`, `test_release_zip_audit`. Each suite ends by printing its own case count
+> `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1173,8 +1173,8 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,339 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
-  (187.9 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
+- The archive is **7,342 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
+  (188.0 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
@@ -1205,7 +1205,28 @@ exe 內嵌 Node、可攜 Python 與 `luau-ast` 解析閘門，並會就地找到
 暫存殘值、包中包、外部 2234 樣本語料痕跡、體積超限，以及缺入口／清冊／圖形 exe 的包。
 這道閘寫在 `build_zip.py`（覆蓋桌面前）、`prepublish_audit.py` 的第 4 項與 `verify_zip.py`
 （解包後用包裡那一份再驗一次）；`npm test` 的 `test_release_zip_audit` 用合成包把每條紅線
-逐項打紅。外部語料只作內部測試輸入，依其 README 的授權聲明不進公開發布包。
+逐項打紅。**樣本本體不進公開發布包**：2,234 份語料是分析輸入，不是交付物；
+但從樣本形狀得出、由我們自己實作的偵測邏輯與工具照常進 GitHub 與 zip —— 兩件事不要混為一談。
+逐源授權查證（2026-12-20）：GitHub license API 對 11 個來源都是 404，但 raw README 並非
+一致「禁止再散布」——`Zain20m/Samples` 明文規範 copying/sharing/redistributing 時保留原署名，
+`broskieking/Obfuscator-Samples` 採署名制並提供移除管道，其餘來源沒有授權檔但也沒有散布禁令。
+所以不應把「公開可得」一概當成「無授權」，也不能把開源收藏的保守免責當成權利人的最終結論。
+
+### v15 橫幅視窗（2026-12-20 實測）
+
+`tools/luraph_banner_probe.py` 只讀靜態盤點一份 Lua 語料：只取每個檔前端若干 byte，
+不解壓整包、不執行 Lua、不上網，回報橫幅 offset 分布、版本分布與舊視窗會漏掉哪些檔。
+`--assert-window` 另用更大的 oracle 視窗重掃，擋住「把視窗改小回去」的退化。
+
+它可以重現這一輪的發現：230 份 v15 裡有 **14 份**自報版本的橫幅落在 byte 690–1170，
+被 loader 前導（`_G.SlugID` 設定、`FEMLOADER_CLEANUP`、ASCII 藝術橫幅）
+推離第 1 行；舊的 500-byte 掃描窗把它們報成「unknown obfuscator」。
+視窗現在是 `src/signatures.json` 的 `node_pipeline.luraph_header_window = 2048`，
+`src/detect.js` 的 v15／v14 兩條路徑與 Python v15 plugin 共讀這一個數字。
+修後同一批 **230/230 被辨識為 `luraph_v15`**；把 2,234 份語料全部掃過一遍，
+500–2048 之間沒有任何非 Luraph 檔出現 Luraph 橫幅（**誤報 0**）。
+這是「辨識率」的提升，不是還原能力提升：17 軸深度、FULLY_RESOLVED 標記與
+`unproven_lift` 規範都沒有因此放寬。
 
 ## Frequently Asked Questions (FAQ)
 

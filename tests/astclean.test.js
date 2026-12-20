@@ -1127,7 +1127,12 @@ t('cleanup hard limits refuse the original instead of returning partial edits', 
   const nestedRefused = clean(nestedBuiltin);
   assert.strictEqual(nestedRefused.text, nestedBuiltin);
   assert.strictEqual(nestedRefused.stats.stopped, 'budget');
-  assert.strictEqual(structuralPass(nestedBuiltin).stats.stopped, 'budget');
+  // structuralPass has no deadline: its refusal comes from a RangeError (stack limit).
+  // Measured 2026-12-20: 5000 nestings overflowed only about 1 in 3 node runs, so the
+  // assertion went red under `npm test` while the same file passed in isolation. 50000
+  // overflowed 5/5 in the same measurement - same refusal, no dice roll.
+  const deepBuiltin = 'return ' + 'string.char('.repeat(50000) + '65' + ')'.repeat(50000);
+  assert.strictEqual(structuralPass(deepBuiltin).stats.stopped, 'budget');
   const depthLimited = 'return ' + '('.repeat(100) + '1' + ')'.repeat(100);
   assert.strictEqual(clean(depthLimited, { maxDepth: 64 }).stats.stopped, 'budget');
 });

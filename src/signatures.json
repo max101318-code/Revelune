@@ -318,6 +318,8 @@
   "node_pipeline": {
     "_why": "patterns src/detect.js scores the same file against; they must describe the same protectors as `signatures` above",
     "luraph_header": "This file was protected using Luraph Obfuscator v(\\d+)(?:\\.(\\d+))?",
+    "luraph_header_window": 2048,
+    "_luraph_header_window_why": "a self-identifying banner is not always line 1: measured 2026-12-20 over the 230 v15 samples, 14 sat at byte 690..1184 behind a loader prelude (_G.SlugID, FEMLOADER_CLEANUP, an ASCII banner) and the old 500-byte window called them 'unknown obfuscator'. 2048 covers every one of them; the same scan over all 2234 samples found no banner in 500..2048 on a non-Luraph file, so the wider window adds zero false positives. Both detect.js paths and the Python v15 plugin read this one number.",
     "luraph_vm_shape": "\\[\\d+\\]=(bit32|buffer|string|table|math)\\.\\w+",
     "luraph_token": "LPH",
     "header_line": "\\s*--[ \\t]*This file was protected using Luraph Obfuscator v[\\d.]+[ \\t]*\\[https?:\\/\\/lura\\.ph\\/?\\]",

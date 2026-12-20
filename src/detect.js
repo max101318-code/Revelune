@@ -17,8 +17,10 @@ const LURAPH_VM_SHAPE = new RegExp(N.luraph_vm_shape);
 const LURAPH_TOKEN = N.luraph_token;
 
 function detectLuraph(source) {
-  const head500 = source.slice(0, 500);
-  const m = LURAPH_HEADER.exec(head500);
+  // A loader prelude can push the self-identifying banner past byte 500. The window is one
+  // number in signatures.json so this path and the Python v15 plugin cannot drift apart.
+  const bannerHead = source.slice(0, N.luraph_header_window);
+  const m = LURAPH_HEADER.exec(bannerHead);
   if (m) {
     return m[1] === '15' ? 1.0 : 0.3;
   }
@@ -153,7 +155,7 @@ function shapeScore(source) {
 }
 
 function detectLuraph14(source) {
-  const m = LURAPH_HEADER.exec(source.slice(0, 500));
+  const m = LURAPH_HEADER.exec(source.slice(0, N.luraph_header_window));
   if (!m) return shapeScore(source);
   if (m[1] === '14') {
     if (m[2] === '7' || m[2] === '8' || m[2] === '9') return 1.0;

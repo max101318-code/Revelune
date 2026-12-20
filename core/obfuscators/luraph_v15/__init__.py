@@ -1,5 +1,7 @@
+import json
 import re
 import sys
+from pathlib import Path
 
 from obfuscators.base import Obfuscator
 
@@ -7,13 +9,22 @@ HEADER = re.compile(r"This file was protected using Luraph Obfuscator v(\d+)(?:\
 HEADER_LINE = re.compile(r"\s*--[ \t]*This file was protected using Luraph Obfuscator v[\d.]+[ \t]*"
                          r"\[https?://lura\.ph/?\]")
 
+# The banner is self-identifying but not always on line 1: 14 of the 230 v15 samples measured
+# 2026-12-20 put it at byte 690..1184 behind a loader prelude. Read the window from the same
+# table src/detect.js reads; the fallback is only for a standalone copy of this package.
+_TABLE = Path(__file__).resolve().parents[3] / "src" / "signatures.json"
+try:
+    HEADER_WINDOW = json.loads(_TABLE.read_text(encoding="utf-8"))["node_pipeline"]["luraph_header_window"]
+except (OSError, ValueError, KeyError):
+    HEADER_WINDOW = 2048
+
 class LuraphV15(Obfuscator):
     name = "luraph_v15"
     label = "Luraph v15"
     doc = "LURAPH.md"
 
     def detect(self, source):
-        m = HEADER.search(source[:500])
+        m = HEADER.search(source[:HEADER_WINDOW])
         if m:
             return 1.0 if m.group(1) == "15" else 0.3     
 
