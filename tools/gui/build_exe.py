@@ -26,7 +26,31 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-OUT_DIR = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop"
+
+
+def desktop_dir() -> Path:
+    """使用者真正看到的桌面（可能是 OneDrive 重定向），不是 USERPROFILE\\Desktop。
+
+    Windows shell 的 Desktop 資料夾在 OneDrive 啟用時會重定向；直接拼 USERPROFILE\\Desktop
+    會把 exe 放到一個使用者看不到的目錄。用 SHGetFolderPath(CSIDL_DESKTOPDIRECTORY) 問 shell。
+    """
+    if os.name == "nt":
+        try:
+            import ctypes
+            import ctypes.wintypes as wt
+
+            buf = ctypes.create_unicode_buffer(wt.MAX_PATH)
+            # CSIDL_DESKTOPDIRECTORY = 0x10；SHGetFolderPathW 回 0 (S_OK) 成功
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 0x10, None, 0, buf) == 0:
+                p = Path(buf.value)
+                if p.is_dir():
+                    return p
+        except Exception:
+            pass
+    return Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop"
+
+
+OUT_DIR = desktop_dir()
 
 
 def find_node(explicit: str | None) -> Path:
