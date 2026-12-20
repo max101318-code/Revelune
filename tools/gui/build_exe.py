@@ -5,7 +5,8 @@
 exe 內含：
   - pywebview + pythonnet（WebView2 圖形視窗）
   - node.exe（隨附，不依賴系統）
-  - Revelune 執行核心（deob.js + src/ + core/ + 設定 + 文件）
+  - Revelune 執行核心（deob.js + src/ + core/ + bin/luau-ast + 設定 + 文件）
+    含 bin/luau-ast.exe，讓解析閘門在離線也能跑，不需另外抓取工具。
 
 打包前需先準備隔離 venv 並安裝依賴：
   python -m venv tools/gui/_venv
@@ -83,7 +84,7 @@ def core_specs():
         "package.json", "README.md", "README_ENGINES.md", "ONE_CLICK_README.md",
         "TECHNICAL.md", "THIRD_PARTY_LICENSES.md", "LICENSE",
     ]
-    dirs = ["src", "core", "config", "assets", "Documentation"]
+    dirs = ["src", "core", "config", "assets", "Documentation", "bin"]
     items = []
     for f in files:
         src = REPO / f
