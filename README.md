@@ -6,6 +6,27 @@
 
 A standalone, high-performance deobfuscator for Roblox Luau scripts protected by **Luraph v15**.
 
+## 開發緣起與故事（Story & Credits）
+
+Revelune 是一個由 14 歲開發者在短短 4 個月內從零打造完成的開源專案。
+
+回顧這段旅程，一切始於 2025 年中。當時我剛接觸 Roblox 腳本，還只是一個連 Lua 語法都不懂的新手。從最初嘗試把「體型放大」與「飛行」功能拼裝改編，到花了一週啃完基礎教學、把數值一點點推向極限；後來又跨足 Python 與網頁 JavaScript 開發，並整合出了三合一載入器「美團腳本」（這也是專案環境路徑 MeituanHappyDog 的由來）。
+
+在見證了腳本圈從開源共好走向封閉加密、大家只能依賴黑箱機器人解碼的現況後，我決定不再只當工具的使用者，而是親手打造一套透明、不改動原檔、人人都能一鍵上手的本地反混淆整合工具。在消化完核心逆向架構後，面對龐大的多引擎串接、嚴苛的位元組防呆與數十套回歸測試工程，我引入了 AI 協作與每日自動化工作流（歷經超過 700 輪自動迭代與驗證），在 4 個月內將 Revelune 一步步打磨成現在這個發布級的樣貌。
+
+### Story Behind Revelune (English)
+
+Revelune was built from scratch in just 4 months by a 14-year-old developer.
+
+My journey started in mid-2025 as a complete beginner who didn't even know basic Lua syntax. From piecing together simple Roblox scripts and pushing game mechanics to their limits, to picking up Python and web JavaScript—which eventually led to creating my all-in-one loader, Meituan Script (the origin behind the MeituanHappyDog environment path in this repo).
+
+After watching the scripting community shift from open-source sharing toward heavy commercial obfuscation and closed black-box bots, I decided to build a transparent, non-destructive, one-click local deobfuscator that anyone could run safely on their own machine. Combining reverse-engineering fundamentals with an AI-assisted daily automation workflow (spanning over 700 automated build and verification rounds), Revelune evolved into the full-featured suite you see today.
+
+### 特別致謝（Special Thanks）
+
+- **ccjvwsod**：感謝在 Discord 上無私開源反虛擬化核心原始碼（Thanks source to ccjvwsod on Discord），成為本專案底層引擎最重要的基石；本版本在此基礎上以 Node.js 重新建構外層驅動，實現了多實例並發與多工具自動級聯。
+- **育成**：感謝一路上的技術啟發、核心資源提供與無私分享，沒有當初的推一把就沒有後來的美團腳本與 Revelune。
+
 ## 給直接拖檔的使用者（繁體中文，不用懂程式）
 
 - **要做什麼**：雙擊 `START.bat`（或桌面的「Revelune」圖示）開選單；要處理一支檔案，
@@ -320,6 +341,18 @@ bytecode file the dispatcher itself would name - Luau by BCVersion, standard Lua
 at the range the bundled decompiler declares in its own `--help` (`Supports bytecode v3-9`) from
 the versions whose lift the dispatcher caps as partial. It asks `detect_kind`/`pick`, so it cannot
 disagree with a real run, and it never executes anything.
+`python tools/v15_pair_freeze.py build --pairs-dir <dir> --bench-report <json> --out <frozen.json>`
+(new 2026-12-20) locks the sha256 of every Luraph v15.1/v15.2 source↔obfuscated pair alongside
+the tier / literal-coverage / IR result that `tools/benchmark_pairs.py` measured, and classifies
+each pair's bottleneck as `LITERAL_DECRYPTION` (coverage < 1), `STRUCTURAL` (coverage 1 but IR
+differs), `STATUS_CEILING` (IR equal but the header stays `PARTIALLY_RESOLVED` because the lift
+is unproven) or `EVIDENCED` (IR equal and `FULLY_RESOLVED`). It is a read-only measuring tool:
+it routes nothing, changes no engine and never claims a pair is fully restored just because
+its bytes match. `... check` re-runs the same lock and exits non-zero if any pair's hash, tier,
+coverage or IR regresses, or if `benchmark_pairs.py` itself changed (a guard against moving the
+measuring stick). On the five bundled v15.1 pairs the measured baseline is 4 `STATUS_CEILING`
+and 1 `STRUCTURAL` (the 703 KB sample) - content restored token-for-token but never stamped
+FULLY, which this tool reports honestly rather than upgrading to a claim.
 
 Three engine capabilities keep hostile third-party tools away from the user's own file
 (`src/engines.js`, each covered by its own test):
@@ -696,14 +729,14 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 26 Node suites and 12 Python suites, every one of them self-running and
+> `npm test` runs 26 Node suites and 13 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
 > `shortcut`, `language`, `hygiene` | `structure_deflatten`, `devirt_driver`,
 > `luraph_lua51_output`, `test_self_running_suites` (it executes every Python suite once), `test_portable`,
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
-> `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`. Each suite ends by printing its own case count (`N tests passed`, and the
+> `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`. Each suite ends by printing its own case count (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
 > made the copy a stale statement, which happened twice before the list of names above
@@ -1135,13 +1168,13 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,322 entries — 320.5 MB unpacked, 119.6 MB of compressed stream
-  (121.9 MB as the file you download)** (measured on the built zip, 2026-12-18; **1 MB here is
+- The archive is **7,333 entries — 320.2 MB unpacked, 119.3 MB of compressed stream
+  (121.5 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  305.6 MiB unpacked / 116.2 MiB for the file — that difference is units, not drift) — and most of
+  305.4 MiB unpacked / 115.9 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
-  295.3 MB / 7,081 entries; the 108 native .exe/.dll/.jar files inside that folder are
-  179.7 MB) and the
+  295.3 MB / 7,081 entries; the 106 native .exe/.dll/.jar files inside that folder are
+  177.4 MB) and the
   real sample corpus (`sample/`, 14.3 MB / 41 files) that the regression run measures against. It is not
   going to shrink while those stay verifiable. Folders the tool rebuilds on your machine
   (`output/`, `deob_output/`, `inbox/`, `decompiler-tools/_downloaded/`, caches) and the
