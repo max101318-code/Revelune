@@ -1036,7 +1036,8 @@ async function processFile(absInput, args) {
         stringFoldNote(sf, foldLanded),
         didClean
           ? `-- ${t('hdrStaticPass')}: astclean (${t('hdrStats')}: ${JSON.stringify({
-            folded: cleaned.stats.folded, simplified: cleaned.stats.simplified,
+            folded: cleaned.stats.folded, dispatcher_folds: cleaned.stats.dispatcher_folds || 0,
+            simplified: cleaned.stats.simplified,
             deadRemoved: cleaned.stats.deadRemoved, unwrapped: cleaned.stats.unwrapped })})`
           : '',
         verifyNote(v),

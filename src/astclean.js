@@ -1355,8 +1355,306 @@ function matchXorDecoder(M, start, aliases) {
   return { end: p, payload, key, grouped };
 }
 
+// -------------------------------------------------- dispatcher constant propagation
+// MoonVeil 1.2.2 binds the three XOR builtins inside one arm of a state machine, but
+// calls the decoder only after the dispatcher has exited. The old proof required a
+// non-local assignment to dominate the call from the same lexical block, so all 370
+// closures were refused. These helpers prove the much narrower claim actually needed:
+// the state machine's literal-table lookups and arithmetic constants can be evaluated
+// offline, so we can see that the alias arm is visited before the exit and that no
+// other arm rebinds those names. Nothing here executes the obfuscated script.
+function xorConstExpr(M, from, to) {
+  let p = from;
+  const num = () => {
+    if (p >= to || M[p].t !== 'num') return null;
+    const v = numValue(M[p]); p++;
+    return v;
+  };
+  const unary = () => {
+    if (p >= to) return null;
+    if (isOp(M[p], '-') || isOp(M[p], '+')) {
+      const sign = M[p++].v;
+      const v = unary();
+      return v === null ? null : (sign === '-' ? -v : v);
+    }
+    if (isOp(M[p], '(')) {
+      p++;
+      const v = addSub();
+      if (v === null || !isOp(M[p], ')')) return null;
+      p++;
+      return v;
+    }
+    return num();
+  };
+  const mulDiv = () => {
+    let lhs = unary();
+    if (lhs === null) return null;
+    while (p < to && (isOp(M[p], '*') || isOp(M[p], '/') || isOp(M[p], '//') || isOp(M[p], '%'))) {
+      const op = M[p++].v;
+      const rhs = unary();
+      if (rhs === null || rhs === 0) return null;
+      if (op === '*') lhs *= rhs;
+      else if (op === '/') lhs /= rhs;
+      else if (op === '//') lhs = Math.floor(lhs / rhs);
+      else lhs = ((lhs % rhs) + rhs) % rhs;
+      if (!Number.isSafeInteger(lhs)) return null;
+    }
+    return lhs;
+  };
+  const addSub = () => {
+    let lhs = mulDiv();
+    if (lhs === null) return null;
+    while (p < to && (isOp(M[p], '+') || isOp(M[p], '-'))) {
+      const op = M[p++].v;
+      const rhs = mulDiv();
+      if (rhs === null) return null;
+      lhs = op === '+' ? lhs + rhs : lhs - rhs;
+      if (!Number.isSafeInteger(lhs)) return null;
+    }
+    return lhs;
+  };
+  const value = addSub();
+  return value === null || p !== to ? null : value;
+}
+
+function xorSignedArg(M, p) {
+  let sign = 1, q = p;
+  if (isOp(M[q], '-') || isOp(M[q], '+')) { sign = isOp(M[q], '-') ? -1 : 1; q++; }
+  if (!M[q] || M[q].t !== 'num') return null;
+  const v = numValue(M[q]);
+  return v === null ? null : { value: sign * v, next: q + 1 };
+}
+
+function xorLiteralTable(M, name) {
+  for (let p = 0; p + 1 < M.length; p++) {
+    if (!isOp(M[p], '=') || !isOp(M[p + 1], '{')) continue;
+    // MoonVeil writes `da,j={...},function(...) ... end`, so the table's name is
+    // one of several comma-separated LHS identifiers, not necessarily `local da =`.
+    const names = [];
+    let k = p - 1;
+    while (k >= 0 && M[k].t === 'id') {
+      names.push(M[k].v);
+      if (isOp(M[k - 1], ',')) k -= 2;
+      else break;
+    }
+    if (!names.includes(name)) continue;
+    const map = new Map();
+    let depth = 1;
+    let q = p + 2;
+    while (q < M.length && depth) {
+      if (isOp(M[q], '{')) depth++;
+      else if (isOp(M[q], '}')) { depth--; if (!depth) break; }
+      if (depth === 1 && isOp(M[q], '[')) {
+        const key = xorSignedArg(M, q + 1);
+        if (!key || !isOp(M[key.next], ']') || !isOp(M[key.next + 1], '=')) return null;
+        const val = xorSignedArg(M, key.next + 2);
+        if (!val) return null;
+        map.set(key.value, val.value);
+        q = val.next;
+      } else q++;
+    }
+    if (!depth && map.size) return map;
+  }
+  return null;
+}
+
+function xorStateLookup(M, scopes, fnName) {
+  for (let p = 0; p < M.length; p++) {
+    if (!isKw(M[p], 'function') || !M[p + 1] || M[p + 1].t !== 'id' || M[p + 1].v !== fnName
+      || !isOp(M[p + 2], '(')) continue;
+    const param = M[p + 3];
+    if (!param || param.t !== 'id' || !isOp(M[p + 4], ')')) continue;
+    const end = scopes.ends.get(p);
+    if (end === undefined) continue;
+    let q = p + 5;
+    if (!isKw(M[q], 'return')) continue;
+    q++;
+    const tbl = M[q];
+    if (!tbl || tbl.t !== 'id' || !isOp(M[q + 1], '[')) continue;
+    q += 2;
+    let offset = null;
+    if (M[q] && M[q].t === 'id' && M[q].v === param.v && isOp(M[q + 1], '+')
+      && M[q + 2] && M[q + 2].t === 'num') { offset = numValue(M[q + 2]); q += 3; }
+    else if (M[q] && M[q].t === 'num' && isOp(M[q + 1], '+')
+      && M[q + 2] && M[q + 2].t === 'id' && M[q + 2].v === param.v) { offset = numValue(M[q]); q += 3; }
+    if (offset === null || !isOp(M[q], ']') || !isKw(M[q + 1], 'end') || q + 1 !== end) continue;
+    const map = xorLiteralTable(M, tbl.v);
+    if (!map) continue;
+    return (idx) => map.get(idx + offset);
+  }
+  // Anonymous form: `da,j={...},function(I) return da[I+371] end`. The table
+  // literal's `=` entries must not be mistaken for the assignment being probed,
+  // so walk backwards with a brace depth until the statement's real `=`.
+  for (let p = 0; p < M.length; p++) {
+    if (!isKw(M[p], 'function') || !isOp(M[p + 1], '(')) continue;
+    const param = M[p + 2];
+    if (!param || param.t !== 'id' || !isOp(M[p + 3], ')')) continue;
+    const end = scopes.ends.get(p);
+    if (end === undefined) continue;
+    let q = p + 4;
+    if (!isKw(M[q], 'return')) continue;
+    q++;
+    const tbl = M[q];
+    if (!tbl || tbl.t !== 'id' || !isOp(M[q + 1], '[')) continue;
+    q += 2;
+    let offset = null;
+    if (M[q] && M[q].t === 'id' && M[q].v === param.v && isOp(M[q + 1], '+')
+      && M[q + 2] && M[q + 2].t === 'num') { offset = numValue(M[q + 2]); q += 3; }
+    else if (M[q] && M[q].t === 'num' && isOp(M[q + 1], '+')
+      && M[q + 2] && M[q + 2].t === 'id' && M[q + 2].v === param.v) { offset = numValue(M[q]); q += 3; }
+    if (offset === null || !isOp(M[q], ']') || !isKw(M[q + 1], 'end') || q + 1 !== end) continue;
+    let depth = 0, eq = -1;
+    for (let k = p - 1; k >= 0; k--) {
+      if (isOp(M[k], '}')) depth++;
+      else if (isOp(M[k], '{')) { if (depth) depth--; }
+      else if (depth) continue;
+      else if (isOp(M[k], '=')) { eq = k; break; }
+      else if (isKw(M[k], 'local') || isKw(M[k], 'end') || isKw(M[k], 'then')
+        || isKw(M[k], 'do') || isKw(M[k], 'repeat') || isOp(M[k], ';')) break;
+    }
+    if (eq < 0) continue;
+    const targets = [];
+    for (let k = eq - 1; k >= 0 && M[k].t === 'id'; k -= 2) {
+      targets.push(M[k].v);
+      if (!isOp(M[k - 1], ',')) break;
+    }
+    if (!targets.includes(fnName)) continue;
+    const map = xorLiteralTable(M, tbl.v);
+    if (!map) continue;
+    return (idx) => map.get(idx + offset);
+  }
+  return null;
+}
+
+function xorDispatcherInfo(M, scopes, bindings) {
+  for (let r = 0; r < M.length; r++) {
+    if (!isKw(M[r], 'repeat')) continue;
+    const until = scopes.ends.get(r);
+    if (until === undefined) continue;
+    const own = bindings.filter((b) => b.start > r && b.start < until && !b.hasGoto);
+    if (own.length !== 1) continue;
+    const binding = own[0];
+    const ifOpen = scopes.at[binding.start];
+    if (ifOpen < 0 || ifOpen <= r || ifOpen >= until) continue;
+    const branches = scopes.branches.get(ifOpen) || [];
+    const ifEnd = scopes.ends.get(ifOpen);
+    if (ifEnd === undefined) continue;
+    const heads = [ifOpen, ...branches, ifEnd];
+    const segments = [];
+    for (let k = 0; k + 1 < heads.length; k++) {
+      const head = heads[k], next = heads[k + 1];
+      let p = head + 1;
+      const stateTok = M[p++];
+      if (!stateTok || stateTok.t !== 'id' || !isOp(M[p++], '==')) break;
+      const condStart = p;
+      while (p < next && !isKw(M[p], 'then')) p++;
+      if (p >= next) break;
+      const cond = xorConstExpr(M, condStart, p);
+      if (cond === null) break;
+      segments.push({ head, from: head + 1, to: next, state: stateTok.v, cond, body: p + 1 });
+    }
+    if (segments.length !== heads.length - 1) continue;
+    const update = (seg) => {
+      for (let p = seg.body; p < seg.to; p++) {
+        if (M[p].t !== 'id' || M[p].v !== seg.state || !isOp(M[p + 1], '=')
+          || !M[p + 2] || M[p + 2].t !== 'id' || !isOp(M[p + 3], '(')) continue;
+        const argv = xorSignedArg(M, p + 4);
+        if (!argv || !isOp(M[argv.next], ')')) continue;
+        return { fn: M[p + 2].v, arg: argv.value };
+      }
+      return null;
+    };
+    const updates = segments.map(update);
+    if (updates.some((u) => !u || u.arg === null)) continue;
+    const fnName = updates[0].fn;
+    if (updates.some((u) => u.fn !== fnName)) continue;
+    const lookup = xorStateLookup(M, scopes, fnName);
+    if (!lookup) continue;
+    let init = null;
+    for (let p = r - 1; p >= 0; p--) {
+      if (M[p].t !== 'id' || !isOp(M[p + 1], '=') || !M[p + 2] || M[p + 2].t !== 'id'
+        || M[p + 2].v !== fnName || !isOp(M[p + 3], '(')) continue;
+      const argv = xorSignedArg(M, p + 4);
+      if (!argv || !isOp(M[argv.next], ')')) continue;
+      init = { state: M[p].v, arg: argv.value };
+      break;
+    }
+    if (!init || init.arg === null) continue;
+    let u = until + 1;
+    if (!M[u] || M[u].t !== 'id' || M[u].v !== init.state || !isOp(M[u + 1], '==')) continue;
+    u += 2;
+    const exprEnd = u;
+    while (u < M.length && !(M[u].t === 'kw' && KEYWORDS.has(M[u].v)) && !isOp(M[u], ';')
+      && !isOp(M[u], ')')) u++;
+    const exitValue = xorConstExpr(M, exprEnd, u);
+    if (exitValue === null) continue;
+    const names = [binding.char, binding.byte, binding.xor];
+    const barriers = xorAliasBarriers(M, names, new Map());
+    let otherArm = false;
+    for (let p = r; p < until; p++) {
+      if (p >= binding.start && p < binding.end) continue;
+      if (names.some((n) => (barriers.get(n) || []).includes(p))) { otherArm = true; break; }
+    }
+    if (otherArm) continue;
+    const aliasSeg = segments.find((s) => binding.start >= s.from && binding.start < s.to);
+    if (!aliasSeg) continue;
+    let state = lookup(init.arg), visited = false, exited = false;
+    for (let step = 0; step < 64; step++) {
+      if (state === undefined || state === null) break;
+      const idx = segments.findIndex((s) => s.cond === state);
+      if (idx < 0) break;
+      const seg = segments[idx];
+      if (seg === aliasSeg) visited = true;
+      state = lookup(updates[idx].arg);
+      if (state === undefined || state === null) break;
+      if (state === exitValue) { exited = true; break; }
+      for (let p = seg.body; p < seg.to; p++) if (isKw(M[p], 'break')) { p = seg.to; break; }
+    }
+    if (!visited || !exited) continue;
+    return { proven: true, binding, from: r, to: until };
+  }
+  return null;
+}
+
+// A deliberately narrow permission for the dispatcher path only. `getfenv` may be
+// read into a local, but that local may never be written through, and no environment
+// mutation or dynamic loader may appear anywhere in the proven range.
+function xorDispatcherEnvSafe(M, from, to) {
+  const hard = new Set(['setfenv', 'rawget', 'rawset', '_ENV', 'loadstring', 'load']);
+  const envNames = new Set();
+  for (let p = from; p < to; p++) {
+    const t = M[p];
+    if (t.t !== 'id') continue;
+    if (hard.has(t.v)) return false;
+    if (t.v !== 'getfenv') continue;
+    if (!isOp(M[p + 1], '(') || !isOp(M[p + 2], ')')) return false;
+    let q = p - 1;
+    if (isOp(M[q], '(')) q--; // `(getfenv())` grouping open
+    if (!isOp(M[q], '=') || !M[q - 1] || M[q - 1].t !== 'id') return false;
+    envNames.add(M[q - 1].v);
+  }
+  for (let p = from; p < to; p++) {
+    const t = M[p];
+    if (t.t !== 'id' || !envNames.has(t.v)) continue;
+    if (isOp(M[p + 1], '.') && M[p + 2] && M[p + 3] && ASSIGN_OPS.has(M[p + 3].v)) return false;
+    if (isOp(M[p + 1], '[')) {
+      let depth = 1, q = p + 2;
+      while (q < M.length && depth) {
+        if (isOp(M[q], '[')) depth++;
+        else if (isOp(M[q], ']')) depth--;
+        q++;
+      }
+      if (depth || (M[q] && ASSIGN_OPS.has(M[q].v))) return false;
+    }
+    // Writes through the environment local are handled above. Reads and passing
+    // the table to a call cannot rebind the captured aliases by themselves; the
+    // mutation primitives (`setfenv`/`rawset`) are already rejected globally.
+  }
+  return true;
+}
+
 function xorDecoderPass(src, budget = cleanBudget()) {
-  const stats = { folded: 0 };
+  const stats = { folded: 0, dispatcher_folds: 0 };
   if (unsafeInterpolation(src, budget)) return { text: src, stats: { ...stats, stopped: 'interpolation' } };
   const deadline = Date.now() + 1000;
   let M;
@@ -1366,8 +1664,8 @@ function xorDecoderPass(src, budget = cleanBudget()) {
   // A bare table use may alias the mutable builtin table (local s=string,
   // local b=bit32, _G.string, ...). Refuse rather than guess whether an alias
   // was changed before the three function values were captured.
-  if (xorHasBareBuiltinTable(M) || xorUnsafeEnvironment(M)
-    || xorUnsafeDynamicLoaders(M, src, budget)) return { text: src, stats };
+  if (xorHasBareBuiltinTable(M) || xorUnsafeDynamicLoaders(M, src, budget)) return { text: src, stats };
+  const envUnsafe = xorUnsafeEnvironment(M);
   const scopes = xorScopeInfo(M, null);
   if (scopes === null) return { text: src, stats };
   if (Date.now() > deadline) return { text: src, stats: { ...stats, stopped: 'budget' } };
@@ -1382,6 +1680,12 @@ function xorDecoderPass(src, budget = cleanBudget()) {
   for (const b of bindings) { names.add(b.char); names.add(b.byte); names.add(b.xor); }
   const barriers = xorAliasBarriers(M, names, scopes.shadows);
   if (Date.now() > deadline) return { text: src, stats: { ...stats, stopped: 'budget' } };
+  // Only the dispatcher path may relax the environment and same-block dominance
+  // proofs, and only when both narrower proofs below actually succeed.
+  const dispatcher = xorDispatcherInfo(M, scopes, bindings);
+  const dispatcherOk = !!(dispatcher && dispatcher.proven
+    && xorDispatcherEnvSafe(M, 0, M.length));
+  if (envUnsafe && !dispatcherOk) return { text: src, stats };
   const edits = [];
   let functionsSeen = 0;
   for (let i = 0; i < M.length; i++) {
@@ -1391,8 +1695,13 @@ function xorDecoderPass(src, budget = cleanBudget()) {
     if ((++functionsSeen & 31) === 0 && Date.now() > deadline) break;
     for (let n = bindings.length - 1; n >= 0; n--) {
       const aliases = bindings[n];
-      if (aliases.end > i || aliases.to <= i) continue;
-      if (!aliases.directLocal && (scopes.at[i] !== aliases.block || aliases.hasGoto)) continue;
+      const viaDispatcher = !!(dispatcherOk && dispatcher.binding === aliases);
+      if (aliases.end > i) continue;
+      // A dispatcher-proven binding stays live until the state machine exits, not
+      // merely until the next `elseif`; the decoder calls come after that exit.
+      if (viaDispatcher ? i < dispatcher.to : aliases.to <= i) continue;
+      if (!aliases.directLocal && (scopes.at[i] !== aliases.block || aliases.hasGoto)
+        && !viaDispatcher) continue;
       if (xorAliasRebound(barriers, aliases.char, aliases.end, i)
         || xorAliasRebound(barriers, aliases.byte, aliases.end, i)
         || xorAliasRebound(barriers, aliases.xor, aliases.end, i)) continue;
@@ -1411,6 +1720,7 @@ function xorDecoderPass(src, budget = cleanBudget()) {
       }
       addEdit(edits, { s: M[startIndex].s, e: M[hit.end - 1].e, text });
       stats.folded++;
+      if (viaDispatcher) stats.dispatcher_folds++;
       i = hit.end - 1;
       break;
     }
@@ -3214,7 +3524,7 @@ function aliasMap(src, opts = {}) {
 
 function clean(src, opts = {}) {
   const maxIterations = Math.max(1, opts.maxIterations || 8);
-  const stats = { folded: 0, simplified: 0, semicolons: 0, deadRemoved: 0, unwrapped: 0, arrays: 0, macroBlocks: 0, iterations: 0, changed: false, markers: [], stopped: null, bloatDropped: 0 };
+  const stats = { folded: 0, dispatcher_folds: 0, simplified: 0, semicolons: 0, deadRemoved: 0, unwrapped: 0, arrays: 0, macroBlocks: 0, iterations: 0, changed: false, markers: [], stopped: null, bloatDropped: 0 };
   const deadlineAt = opts.deadlineAt !== undefined ? opts.deadlineAt
     : opts.deadlineMs !== undefined ? Date.now() + Math.max(0, opts.deadlineMs) : 0;
   const budget = cleanBudget({ maxBytes: opts.maxBytes, maxTokens: opts.maxTokens,
@@ -3251,6 +3561,7 @@ function clean(src, opts = {}) {
       };
       let x = step((t) => xorDecoderPass(t, budget));
       stats.folded += x.stats.folded || 0;
+      stats.dispatcher_folds += x.stats.dispatcher_folds || 0;
       let c = step((t) => constCallPass(t, identityNames, budget, prelude));
       stats.folded += c.stats.folded || 0;
       const arr = step((t) => constantArrayPass(t, budget));

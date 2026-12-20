@@ -1776,3 +1776,17 @@ subprocess/socket/urllib/loadstring/exec/eval 全部 0 命中；我們的外層�
 
 **刻意留下的限制**：這一格只補了金鑰排程的靜態求值，沒有碰 ZERO 的 VM 指令集；
 凍結 ZERO 殼的 `folded`／`vmInlined`／`junkRemoved` 仍是 0，交付照樣封頂在部分還原。
+
+## 2026-12-20（p732）MoonVeil 1.2.2 的 dispatcher 別名常量傳播
+
+`src/astclean.js` 現在能把狀態機 `elseif` 分支裡指派的
+`string.char`／`string.byte`／`bit32.bxor` 別名，帶到狀態機退出之後的解密閉包。
+證明是有界的：字面表與算術常數在離線 token 上求值，最多模擬 64 步，必須證明
+別名分支在退出前被走到、其他分支沒有重綁，且沒有環境寫入或動態載入。
+117,525 B 的真實 v1.2.2 樣本實測：370 個解密閉包中 336 個折成字面值，
+剩下 34 個的呼叫參數是變數或巢狀函式，不是字面值，這一支不做全域常數傳播，
+所以保留原樣。
+
+**刻意留下的限制**：這是有界的狀態機證明，不是完整語意等價證明；
+靠這條路徑折出的字串會在交付檔頭的 `還原統計` 以 `dispatcher_folds` 如實揭露，
+交付狀態仍是 `PARTIALLY_RESOLVED`，`unproven_lift` 不摘，不宣稱 `FULLY_RESOLVED`。

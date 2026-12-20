@@ -1,5 +1,7 @@
 'use strict';
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const { clean, localPass, structuralPass, tokenize, aliasMap, numValue, xorDecoderPass, constCallPass, BudgetError } = require('../src/astclean');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok', name); };
 const c = (src, opts) => clean(src, opts).text;
@@ -229,6 +231,72 @@ t('MoonVeil XOR folding indexes rebinds and honours its work deadline', () => {
     Date.now = () => ticks++ === 0 ? 0 : 1001;
     assert.strictEqual(xorDecoderPass(src).text, src);
   } finally { Date.now = realNow; }
+});
+// --- dispatcher constant propagation (MoonVeil 1.2.2 state machine) ---
+// The aliases are assigned inside one `elseif` arm, but the decoder closures are
+// called only after the repeat/until dispatcher exits. The old same-block rule
+// refused every one of them; the state chain below is fully constant, so it is
+// safe to prove the arm is visited before the exit.
+const DISPATCH_PRE = String.raw`local da={[0]=11,[1]=7,[2]=13} local function j(I) return da[I+1] end local s=0 s=j(-1) repeat while true do if s==11 then Ha,V,ga=(string.char),(string.byte),(bit32.bxor); s=j(0) elseif s==7 then s=j(1) end end until s==13 `;
+const DISPATCH_CALL = XOR_CALL(String.raw`\181\148\191\144`, String.raw`\210\245`);
+const DISPATCH_SRC = DISPATCH_PRE + 'return ' + DISPATCH_CALL;
+
+t('dispatcher propagation folds aliases bound inside an elseif arm', () => {
+  const r = xorDecoderPass(DISPATCH_SRC);
+  assert.strictEqual(r.stats.folded, 1);
+  assert.strictEqual(r.stats.dispatcher_folds, 1);
+  assert.ok(r.text.includes('"game"'), r.text);
+  assert.strictEqual(xorDecoderPass(r.text).stats.folded, 0, 'second pass must be idempotent');
+  assert.ok(parses(r.text), 'dispatcher-folded output must still parse');
+});
+t('dispatcher propagation refuses an unreachable alias arm', () => {
+  const src = DISPATCH_PRE.replace('elseif s==7 then', 'elseif s==99 then') + 'return ' + DISPATCH_CALL;
+  assert.strictEqual(xorDecoderPass(src).text, src);
+});
+t('dispatcher propagation refuses a rebind after capture', () => {
+  const src = DISPATCH_PRE + 'Ha=string.byte;\nreturn ' + DISPATCH_CALL;
+  assert.strictEqual(xorDecoderPass(src).text, src);
+});
+t('dispatcher propagation refuses a goto that can skip the alias arm', () => {
+  const src = DISPATCH_PRE.replace('s=j(0) elseif', 's=j(0); goto skip elseif')
+    + '::skip:: return ' + DISPATCH_CALL;
+  assert.strictEqual(xorDecoderPass(src).text, src);
+});
+t('dispatcher propagation refuses environment mutation', () => {
+  for (const prefix of ['local e={}; setfenv(1,e); ', 'local Aa=(getfenv()); Aa.string=string; ']) {
+    const src = prefix + DISPATCH_SRC;
+    assert.strictEqual(xorDecoderPass(src).text, src);
+  }
+});
+t('dispatcher propagation refuses a state chain longer than its proof bound', () => {
+  const n = 70;
+  let table = '{';
+  for (let i = 0; i < n; i++) table += `[${i}]=${i + 1},`;
+  table += `[${n}]=${n + 1}}`;
+  let chain = 'if s==1 then Ha,V,ga=(string.char),(string.byte),(bit32.bxor); s=j(0) ';
+  for (let i = 1; i < n; i++) chain += `elseif s==${i + 1} then s=j(${i}) `;
+  chain += 'end';
+  const src = `local da=${table} local function j(I) return da[I+1] end local s=0 `
+    + `repeat while true do if s==0 then s=j(-1) ${chain} end end until s==${n + 1} `
+    + 'return ' + DISPATCH_CALL;
+  assert.strictEqual(xorDecoderPass(src).text, src);
+});
+t('MoonVeil 1.2.2 real sample folds the proven literal-argument closures', () => {
+  const sample = path.join(__dirname, '..', 'decompiler-tools', '2-deobfuscators',
+    'AxomMoonveilDeobfuscator', 'samples', 'moonveil-v1.2.2-sample.lua');
+  const src = fs.readFileSync(sample, 'latin1');
+  assert.strictEqual(src.length, 117525);
+  const before = (src.match(/function\(g,i\)/g) || []).length;
+  assert.strictEqual(before, 370);
+  const r = xorDecoderPass(src);
+  assert.ok(!r.stats.stopped, 'real sample must not hit a work budget');
+  assert.ok(r.stats.dispatcher_folds >= 336, 'dispatcher proof must fold the proven arm');
+  assert.ok((r.text.match(/function\(g,i\)/g) || []).length <= 34,
+    'only closures whose arguments are not literals may remain');
+  assert.ok(parses(r.text), 'folded real sample must pass the Luau parse gate');
+  const cleaned = clean(src);
+  assert.ok(cleaned.stats.dispatcher_folds >= 336);
+  assert.ok(parses(cleaned.text));
 });
 t('hex literals fold; unsafe integers are refused', () => {
   assert.strictEqual(c('return (0x10+1)'), 'return 17');
