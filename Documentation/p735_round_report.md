@@ -62,7 +62,26 @@ GitHub license API 對 11 個來源都是 `HTTP 404 (no detected license)`，但
 
 ## 6. 守門結果
 
-（待補）
+- `npm test`：43/43 套件全綠（26→27 Node、15→16 Python；`test_auto_decompile` 295 案、
+  `astclean` 136 案、新增 `banner_window` 8 案＋`test_luraph_banner_probe` 7 案）。
+  完整鏈因 `test_auto_decompile` 單套耗時 7 分多而被逐套跑法取代，逐套結果記在
+  `p735_suites*.log`；每一套都是同一條 npm test 指令、同一個工作樹。
+- `npm run regression`：10/10 PASS。
+- 八項體檢：第 1、2 圈 item7 如實報紅（舊邏輯不認「node_pipeline 純數字視窗改動」），
+  補上只讀量測證據分支後第 3 圈 **8/8 PASS**，放行記號 `p735_audit_pass.json` 綁最終 md5。
+- `verify_zip.py`：`_zipcheck_p735_final` **ZIP VERIFIED**（rc=0）。
+- `p180` MISMATCHES 0；`p179` 0；`p318` 未覆蓋 0；`p550` rc=0（OURS 全為既存引述字形）。
+- `p269`：ADDED 3（新工具＋兩套測試）／REMOVED 0／CHANGED 13。
+- `p729_shipproof`：INSTALLED 與 ZIP_TREE `SAME=YES`。
+- 最終桌面包 md5 `6a4f246cbbbedd122565513cb02027e5`（187,951,706 B／7,342 entries）；
+  GUI exe md5 `bf395efa63e731f38d7e6b4dbb6dca5c`（66,846,376 B）。
+  p734 的 `ce048c55` 已移入 `bak/desktop_superseded_zips/`，未刪除。
+- **署名對齊完成**：p269 的 CHANGED 13 包含 `LICENSE`／`NOTICE`／`THIRD_PARTY_LICENSES.md`／
+  `Revelune-GUI-v1.1.exe`，兌現上一輪「下一輪記得幫我改喔」的承諾。
+- 強度：`146,183.8 / 146,239.8`，比值 **1.0**（四捨五入；實際略低於昨日），**未達 1.20**，
+  如實記錄，未調權重、未縮分母、未換語料。帳本綁最終 md5。
+- 深度：17 軸 **Δ0**（`p735_depth.log`），與昨日逐軸相同；沒有把辨識率提升冒充還原深度。
+- GitHub：`09cb1ad`（`b6b8984..09cb1ad`），遠端 `main` 一致。
 
 ## 7. 誠實限制
 
