@@ -119,7 +119,7 @@ classify(cov, ir_equal, status, tier):
 
 ## 9. 今天同步到 GitHub
 
-[GH_LINE]
+已把今日源碼、文件、兩支新工具與本報告同步到 `max101318-code/Revelune` 的 `main`：commit `fca0daa`，訊息 `p731: freeze v15.1 paired benchmarks, add story and credits, remeasure README archive`，推送 rc=0（上一筆 `3122adf`）。README 的「開發緣起與故事／Story Behind Revelune／特別致謝」已在 GitHub 頁面可見。
 
 ## 10. 明日第一步
 
