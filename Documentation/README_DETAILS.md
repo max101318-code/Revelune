@@ -739,7 +739,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 24 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 25 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -748,7 +748,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`, `test_dualtrack_crosscheck`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`, `test_dualtrack_crosscheck`, `test_dualtrack_benchmark`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1181,8 +1181,8 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,451 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
-  (189.0 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
+- The archive is **7,453 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
+  (189.0 MB as the file you download)** (measured on the built zip, 2026-12-22; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   372.5 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
