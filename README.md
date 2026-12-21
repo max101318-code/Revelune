@@ -732,7 +732,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 22 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 23 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -741,7 +741,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1174,13 +1174,13 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,434 entries — 388.9 MB unpacked, 186.1 MB of compressed stream
-  (188.4 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
+- The archive is **7,445 entries — 390.5 MB unpacked, 186.6 MB of compressed stream
+  (188.9 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  370.9 MiB unpacked / 179.7 MiB for the file — that difference is units, not drift) — and most of
+  372.4 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
-  296.4 MB / 7,150 entries; the 106 native .exe/.dll/.jar files inside that folder are
-  177.4 MB) and the
+  297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
+  178.3 MB) and the
   real sample corpus (`sample/`, 14.3 MB / 41 files) that the regression run measures against. It is not
   going to shrink while those stay verifiable. Folders the tool rebuilds on your machine
   (`output/`, `deob_output/`, `inbox/`, `decompiler-tools/_downloaded/`, caches) and the
@@ -1311,6 +1311,22 @@ README/SECURITY.md 只說「源碼給你看、你自己重建」，沒有 LICENS
   `bin/luau-ast.exe` 解析 rc=0；`tools/moonveil_cs145.py` 是包裝器，缺 .NET 時如實回
   `unavailable`，輸出封頂 `PARTIALLY_RESOLVED`/`unproven_lift`。它不是派工主鏈的一環，
   是 opt-in 的比較讀法。
+
+### snapshot hook 離線規格與事件重放（2026-12-21, p740）
+
+設計表要求未來的動態追蹤、雙軌交叉驗證與可追溯還原共用一套事件格式。本輪先釘介面，
+不執行任何不明樣本，也不改既有判詞：
+
+- `Documentation/envlog_snapshot_hook_spec.md` 定義 `revelune.snapshot-hook/1`：
+  六種事件（`load`／`loadstring`／`string_decoded`／`env_read`／`env_write`／
+  `const_pool_read`），每筆帶邏輯序號與來源位置；`seq` 就是日後「每行對應 bytecode」的連結。
+- `tools/envlog_replay.py` 只讀 JSONL，不 `eval`、不執行事件內容；驗證、遮蔽、重放
+  三條路徑都 fail-closed。`--redact` 把值換成雜湊，保留長度與來源，方便安全散布事件檔。
+- 語法閘照設計裁決改成方言導向：Luau 用 `luau-ast`，純 Lua 5.1 用 `luac -p`，
+  LuaJIT 用 `luajit -bl`；只有主解析器失敗才判紅，其他解析器不同意只記警告。
+  這條會在下一刀接進結果層，本輪不改現有解析閘。
+- 信心分數只附註，不改 `FULL`／`PARTIAL`／`UNRESOLVED`；分數來源（雙軌一致比例、
+  未解析區段數、警告數）寫進狀態欄位，低分只加警告與熱圖標記。
 
 ## Frequently Asked Questions (FAQ)
 
