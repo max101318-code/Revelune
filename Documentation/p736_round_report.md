@@ -94,4 +94,4 @@ SHA256 `d9c438ce53aa68406565f4fb060019c54a3fa9e27165e78510aff6d9dc0c9c3e`（與 
 - 桌面包 `Revelune-20261221.zip`（187,969,502 B，7,346 entries）
   md5 `24876273106cfad2aff7822dc0499b99`；GUI exe `Revelune-GUI-v1.1.exe`
   md5 `88071dd1716f3345ae3cdfbcf553de8c`（66,847,297 B）。
-- GitHub commit：（待填）
+- GitHub commit：`eb14fa8`（兩個新工具＋測試＋文件＋輪次報告），遠端 main 一致。
