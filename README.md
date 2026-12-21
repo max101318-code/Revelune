@@ -732,7 +732,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 20 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 22 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -741,7 +741,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1174,12 +1174,12 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,361 entries — 387.7 MB unpacked, 185.8 MB of compressed stream
-  (188.1 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
+- The archive is **7,434 entries — 388.9 MB unpacked, 186.1 MB of compressed stream
+  (188.4 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  369.8 MiB unpacked / 179.4 MiB for the file — that difference is units, not drift) — and most of
+  370.9 MiB unpacked / 179.7 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
-  295.3 MB / 7,081 entries; the 106 native .exe/.dll/.jar files inside that folder are
+  296.4 MB / 7,150 entries; the 106 native .exe/.dll/.jar files inside that folder are
   177.4 MB) and the
   real sample corpus (`sample/`, 14.3 MB / 41 files) that the regression run measures against. It is not
   going to shrink while those stay verifiable. Folders the tool rebuilds on your machine
@@ -1284,6 +1284,33 @@ Obscura（vo3pal/obscura，MIT）level 1/2/3 的產物把明文常數放進 base
 一律封頂 `PARTIALLY_RESOLVED` / `unproven_lift`，永不蓋 `FULLY_RESOLVED`。簽名表
 認 obscura 的規則一個字都沒動——**偵測器沒有變瞎**。解密器認不出（例如
 level 4/paranoid 的 register VM）就不交檔，不假裝還原。
+
+### 解碼家族指紋表與 MoonVeil 1.4.5 第二讀法（2026-12-21, p739）
+
+使用者要「多找一些解碼表，不然有些變種沒見過很難處理」。我們沒有把網路上
+號稱能解 v15.1/.2 或 MoonVeil 新版的 repo 照單全收——逐源查授權後，那些要嘛
+已經在包裡（`ServerDeadd` v15.1、`yooohubyooodev-serverscript` v15.2、
+`axom0022`／`Nonition` MoonVeil 2.x，都是現有工具的同一份上游），要嘛沒有
+授權條款（`zxcintelXdjpiska` 自認「完整去虛擬化仍未完成」、`QuantumXternal`
+會抓真線上服務），要嘛源碼可讀但**沒有授予再散布權**（Aether Zero 的
+README/SECURITY.md 只說「源碼給你看、你自己重建」，沒有 LICENSE）。
+「公開可得」不是授權；把無授權源碼塞進這個公開倉是實質的 DMCA 下架風險。
+
+真正落地的是兩件東西：
+
+- `tools/cipher_family_probe.py`（我們自己寫的**解碼表**）：只統計混淆檔裡解密器
+  留下的運算形狀（`bit32.bxor`、`buffer.read*`、`string.char/byte`、base64、hex 常數
+  等），比對一張從**本樹真實語料量出來**的家族表（Luraph v15 buffer VM、MoonVeil
+  1.4.x、Obscura pool、IronBrew2 bytecode）。真樣本實測：170,950 B 的 Luraph v15
+  命中 `luraph_v15_buffer_vm`、93,317 B 的 MoonVeil 命中 `moonveil_14x`；沒見過的
+  組合如實回 `unrecognized`，不硬套家族名。不執行輸入、不還原常數、`tests/test_cipher_family_probe.py`
+  11 案逐項打紅。
+- `decompiler-tools/2-deobfuscators/MoonveilCSharp145/`（prostone4 的 C# 工具，
+  **MIT / LeakD**，SOURCE.txt 記來源）：真正新的第二讀法，只支援 MoonVeil 1.4.4/1.4.5，
+  **不是新版 2.x**。本機裝了 .NET 10 SDK 後實測：93,317 B 真樣本 → 16,053 B 可讀 Lua，
+  `bin/luau-ast.exe` 解析 rc=0；`tools/moonveil_cs145.py` 是包裝器，缺 .NET 時如實回
+  `unavailable`，輸出封頂 `PARTIALLY_RESOLVED`/`unproven_lift`。它不是派工主鏈的一環，
+  是 opt-in 的比較讀法。
 
 ## Frequently Asked Questions (FAQ)
 

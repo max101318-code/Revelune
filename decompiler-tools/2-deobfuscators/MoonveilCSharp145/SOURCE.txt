@@ -1,0 +1,26 @@
+MoonveilCSharp145 — 出處、授權、建置與能力邊界
+============================================================
+
+上游  : https://github.com/prostone4/Moonveil-1.4.5-Deobfuscator
+授權  : MIT — Copyright (c) 2026 LeakD (見本目錄 LICENSE，逐字拷自上游)
+收取  : 2026-12-21 (p739)，depth-1 clone；本目錄只放源碼與 LICENSE/README，
+        上游的 bin/ obj/ 編譯產物已移出到 scratch/bak/，不進交付包。
+建置  : 需要 .NET 10 SDK（本機 2026-12-21 以 winget 裝 Microsoft.DotNet.SDK.10 10.0.405）。
+        dotnet build MoonVeil/MoonVeil.csproj -c Release
+        執行還需要 luau 在 PATH（可用交付包根目錄 bin/luau.exe）：
+        dotnet MoonVeil/bin/Release/net10.0/MoonVeil.dll <input.lua> -o <out.lua>
+        每次從源重建，dll 不進 GitHub/zip（體積大且可重建）。
+
+能力（實測，別擴大）：
+  * 支援 MoonVeil 1.4.4 + 1.4.5（上游 README 自述；目標框架 net10.0）。
+  * 真實樣本 MoonVeilDeobfuscator/samples/raw-3.txt (93,317 B) 實測：
+    2026-12-21 產出 15,145 B 可讀 Lua（for i=1,10 do print(i) end 等），
+    bin/luau-ast.exe 解析 rc=0。
+  * roundtrip 自檢 bad=0。
+  * 自建模組：Bytecode/Decode/Eval/Flow/Naming/Passes/Source/Verify/Vm。
+  * 不是新版 2.x 工具：2.0.26 仍由 MoonveilProfileToolkit / AxomMoonveilDeobfuscator 處理。
+  * 沒有 .NET 的機器上這支工具跑不起來；派工主鏈不依賴它，它是可選的
+    「1.4.5 第二讀法」，由使用者自行 dotnet build 後啟用。
+
+第三方：本目錄源碼採上游 MIT；不覆蓋 decompiler-tools/ 其他工具各自原授權。
+本工具只讀取使用者提供的 Lua，不執行輸入 Lua 本身（解密走自己的 Luau AST/求值）。

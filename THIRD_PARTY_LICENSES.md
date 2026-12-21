@@ -621,3 +621,31 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   上游答案卡與凍結語料的實測限制見 `README_ENGINES.md` 的 2026-12-18 段。
   沒有等價證明器，交付封頂部分還原、opt-in，只有 `--order unprom_deobf`
   才會用到。MIT 非 copyleft，無額外散播義務。
+
+
+## 2026-12-21（p739）新增：MoonveilCSharp145（prostone4 C# 工具）
+
+- 上游：`prostone4/Moonveil-1.4.5-Deobfuscator`，**MIT** —
+  `Copyright (c) 2026 LeakD`（https://leakd.fr）。2026-12-21 以 `git clone --depth 1`
+  抓取，LICENSE（1,062 B）逐位元組保留在 `MoonveilCSharp145/LICENSE`。
+- 只收原始碼（`MoonVeil/` 下 60 餘個 `.cs`、`*.csproj`、`LICENSE`、`README.md`）；
+  上游 `bin/`、`obj/` 編譯產物已移出到 `scratch/bak/p739_moonveil_build/`，
+  **dll 不進 GitHub/zip**，每次用 `dotnet build -c Release` 從源重建。
+- `SOURCE.txt` 記來源、授權、建置方式與能力邊界；我們自己寫的外層包裝器
+  `tools/moonveil_cs145.py` 在 repo 根 `tools/`，不屬於上游。
+- 執行期依賴：`.NET 10 SDK`（本機 2026-12-21 以 winget 安裝
+  `Microsoft.DotNet.SDK.10` 10.0.405）+ `bin/luau.exe`（交付包自帶）。
+  缺任一個時包裝器如實回 `unavailable`，不假裝成功。
+- 能力與限制（如實）：只支援 MoonVeil **1.4.4/1.4.5**，不是新版 2.x。
+  本機實測 93,317 B 真樣本 → 16,053 B 可讀 Lua、`bin/luau-ast.exe` 解析 rc=0；
+  `roundtrip` 自檢 bad=0。luau-ast 解析通過只證明語法合法，不證明語義等價，
+  交付封頂 `PARTIALLY_RESOLVED` / `unproven_lift`，**opt-in**，不進派工主鏈。
+- MIT 非 copyleft，無額外散播義務；本工具只讀取使用者提供的 Lua，
+  解密走它自己的 Luau AST/求值，不執行使用者輸入 Lua 本身。
+
+## 2026-12-21（p739）新增：cipher_family_probe（我們自己寫，非第三方）
+
+- `tools/cipher_family_probe.py` 與 `tests/test_cipher_family_probe.py` 是我們自己在
+  p739 寫的純標準函式庫工具，不是 vendored 上游，無第三方授權義務。
+  它只統計解密器運算形狀 Token 並比對從本樹真實語料量出的家族表，
+  不執行輸入、不還原常數、不散布任何樣本本體。
