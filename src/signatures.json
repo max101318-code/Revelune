@@ -260,6 +260,7 @@
       "xhider": ["xhider", "main_launcher"],
       "fuscator77": ["fuscator77", "unluac_rs", "unluac", "main_launcher"],
       "luast": ["luast"],
+      "obscura": ["obscura_lift"],
       "luau_protect": ["luauprotect_unpack"],
       "shell:psu_obfuscator": ["psu_deobf", "unluac_rs", "main_launcher"]
     },

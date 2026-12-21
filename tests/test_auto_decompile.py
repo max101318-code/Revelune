@@ -6349,12 +6349,17 @@ def t_the_rows_that_cannot_prove_their_own_lift_are_exactly_the_marked_ones():
     # `unprom_deobf` joined 2026-12-18 (p723): static Prometheus AST deobfuscator (MIT); it
     # reproduces its own answer cards but returns less than the existing chain on the frozen
     # Prometheus shell, and has no equivalence prover on arbitrary files.
+    # `obscura_lift` joined 2026-12-21 (p738): recomputes the base64+xor string pool of an
+    # Obscura level 1/2/3 shell (15 constants on the frozen 5,414 B sample, parse gate clean),
+    # but CFF, opaque predicates, dead code and the VM layer are all still in the file, so there
+    # is no equivalence proof for arbitrary inputs and the cap keeps 主管線 from signing off
+    # 完全還原 over bytes this engine only partially lifted.
     # The list is deliberately hand-maintained: deriving it from the registry would make this
     # assertion vacuous and let a new engine silently drop its cap.
     want = [k for k in ("bacon_deobf", "fission_dec", "ironbrew", "ironbrew2_deob", "ironveil", "leakd_prom",
                         "luadejit", "luaobf_deobf", "luraph_buffer", "luraph_v151", "luraph_v152", "moonveil_axom",
                         "moonveil_deobf", "moonveil_profile", "multi_layered", "nexus_deobf",
-                        "obfio_deobf", "peel_lua", "prometheus_fixed", "pyluajit",
+                        "obfio_deobf", "obscura_lift", "peel_lua", "prometheus_fixed", "pyluajit",
                         "rusty_lua_dec", "universal_lua", "unprom_deobf", "unpromised", "voltfuscator", "yanto_v3",
                         "zionqyl_luau_dec")
             if any(t.key == k for t in tools)]

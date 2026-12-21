@@ -732,7 +732,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 19 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 20 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -741,7 +741,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1174,10 +1174,10 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,359 entries — 387.7 MB unpacked, 185.8 MB of compressed stream
+- The archive is **7,361 entries — 387.7 MB unpacked, 185.8 MB of compressed stream
   (188.1 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
+  369.8 MiB unpacked / 179.4 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   295.3 MB / 7,081 entries; the 106 native .exe/.dll/.jar files inside that folder are
   177.4 MB) and the
@@ -1267,6 +1267,23 @@ literal 要能在 offset 附近找到；引擎自報的 `recovered_unverified` �
 並用 manifest 鎖住 3 份 MoonVeil／3 份 IronBrew2 基準語料與 vendored 原件逐位元組相同。
 這是「報告可信度」的提升，不是還原深度的提升：17 軸深度、`unproven_lift` 與
 `PARTIALLY_RESOLVED` 沒有放寬。工具不執行 Lua、不上網、不改寫輸入檔。
+
+### Obscura 字串池靜態還原（2026-12-21）
+
+Obscura（vo3pal/obscura，MIT）level 1/2/3 的產物把明文常數放進 base64 + xor 的
+字串池，用一支自包含的純函式解密。`tools/obscura_lift.py` 把那支解密函式**當資料
+重算**——從殼裡抽種子常數與密文表，用 Python 重算同一套算術，把
+`decode(pool[k], n, k)` 呼叫換回明文全程不執行輸入、不上網。凍結語料那支 5,414 B
+的 level-3 殼實測解出 15 個常數（`sum=`、` fib10=`、` idx=`、`unreachable`、
+`shadow`、`nil` 等），luau-ast 解析閘 rc=0；`tests/test_obscura_lift.py` 27 案逐項
+打紅，包含「不執行輸入」的副作用檢查（解密是重算，不是 eval）。
+
+它進了 `tool_order.by_verdict.obscura`，這是**真實還原動作**而不是改判定措辭：
+原來 obscura 殼一個字串都沒解，交付檔頭寫 `UNRESOLVED`；現在字串確實回到檔體裡。
+但控制流平坦化、不透明謂詞、死碼與 VM 層都還在檔裡，證明不了完整等價，所以交付
+一律封頂 `PARTIALLY_RESOLVED` / `unproven_lift`，永不蓋 `FULLY_RESOLVED`。簽名表
+認 obscura 的規則一個字都沒動——**偵測器沒有變瞎**。解密器認不出（例如
+level 4/paranoid 的 register VM）就不交檔，不假裝還原。
 
 ## Frequently Asked Questions (FAQ)
 

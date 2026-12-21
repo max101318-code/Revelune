@@ -1970,6 +1970,28 @@ def discover_tools() -> list[Tool]:
                           cwd=BASE, produces="source",
                           timeout=600, unproven_lift=True))
 
+    # Obscura 字串層靜態還原器（p738，我們自己寫的純標準函式庫工具）。Obscura 的
+    # level 1/2/3 產物把明文放進 base64+xor 字串池，用一支自包含的純函式解密。
+    # tools/obscura_lift.py 把那支函式**當資料重算**（不是 eval、不執行輸入），把
+    # decode(pool[k],n,k) 呼叫替換回明文，加 PARTIALLY_RESOLVED/unproven_lift 檔頭。
+    # 2026-12-21 凍結語料那支 5,414 B level-3 殼實測解出 15 個常數（sum=、fib10=、
+    # idx=、unreachable、shadow、nil…），luau-ast 解析閘 rc=0。CFF、不透明謂詞、
+    # 死碼與 VM 層都還在檔裡，prove 不了完整等價 -> 封頂 PARTIAL/unproven_lift。
+    # 解密器認不出（例如 level 4/paranoid 的 register VM）就不交檔，不假裝還原。
+    # 進 by_verdict.obscura 是因為這台有真實還原動作；訊號判據（signatures.obscura）
+    # 完全沒動，檢測能力不變。
+    ol_wrap = _first(BASE / "tools" / "obscura_lift.py")
+    if ol_wrap and py:
+        tools.append(Tool("obscura_lift",
+                          "Obscura 字串池靜態還原器 (p738, 我們自己寫; 純標準函式庫, "
+                          "把 base64+xor 解密函式當資料重算, 不執行輸入、不上網; "
+                          "level 1/2/3 解出明文常數, 2026-12-21 凍結 5,414 B 樣本 15 個常數, "
+                          "luau-ast 解析 rc=0; CFF/謂詞/VM 層未動, 證明不了完整等價, "
+                          "交付封頂部分還原 PARTIAL/unproven_lift)",
+                          [py, str(ol_wrap), "{input}", "{output}"],
+                          cwd=BASE, needs="source", produces="source",
+                          timeout=120, unproven_lift=True))
+
     # tonybolivar/luraph-deobfuscator-updated v0.2.0 (MIT, pinned 150772ed), vendored
     # 2026-12-15 under 2-deobfuscators/LuraphBufferDeobfuscator/ (SOURCE.txt written first).
     # It is the first static reader for the fingerprinted Luraph buffer-v1 VM (ASCII85/lzma
