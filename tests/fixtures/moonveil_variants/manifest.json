@@ -1,0 +1,47 @@
+{
+  "fixtures": [
+    {
+      "name": "rideafish-2.0.26.lua",
+      "version": "2.0.26",
+      "bytes": 83078,
+      "sha256": "f235e3843beba872fb69bc2fcc1bc66651ebfeba8a37fd58f366dbb04ed12a4c",
+      "source": "vendored sample (read-only copy)"
+    },
+    {
+      "name": "mv-1.2.2.lua",
+      "version": "1.2.2",
+      "bytes": 117525,
+      "sha256": "5b071c1d5e60a6f81c56924b38bb5b8bac344fd733769115e64a263bfc32b72d",
+      "source": "vendored sample (read-only copy)"
+    },
+    {
+      "name": "mv-1.4.5.lua",
+      "version": "1.4.5",
+      "bytes": 69155,
+      "sha256": "b698874e933182488a3c83637c54fed4adb26a395c27b67566aaa368f75e10e9",
+      "source": "vendored sample (read-only copy)"
+    }
+  ],
+  "analysis": {
+    "name": "rideafish_analysis",
+    "source": "vendored MoonveilProfileToolkit analyze output (report/constants/dispatch CFG only; no recovered source)",
+    "note": "只保留交叉驗證所需的 report.json、constants.json 與含 selector 的 cfg/A.json，不攜帶 recovered.unverified.lua / decoded.partial.lua。",
+    "files": [
+      {
+        "path": "report.json",
+        "bytes": 573,
+        "sha256": "33aba4623abfd0693fa1981309407d81e180f3f10913c07f40d8987506825309"
+      },
+      {
+        "path": "constants.json",
+        "bytes": 125301,
+        "sha256": "23d2bdea8bc0642107434a4db613fda1fe157ce90d6ffef1991f44b7439b70cb"
+      },
+      {
+        "path": "cfg/A.json",
+        "bytes": 17145,
+        "sha256": "6becf89a530767e397b6722ebb365d9547626e80ec6515f2ccbafa006a4c1081"
+      }
+    ]
+  }
+}

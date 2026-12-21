@@ -732,7 +732,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 18 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 19 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -741,7 +741,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1174,8 +1174,8 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,346 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
-  (188.0 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
+- The archive is **7,359 entries — 387.7 MB unpacked, 185.8 MB of compressed stream
+  (188.1 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
@@ -1247,6 +1247,26 @@ fail-closed 條件由 `test_opcode_map_infer` 逐項打紅。
 4 個使用者名稱白名單值。`suggested_fake` 只是 Concolic 注入候選，未經重跑驗證；
 這套掃描是啟發式，不是「這支腳本一定有反沙盒」的判定——兩句都寫在每份報告裡，
 `test_anti_sandbox_probe` 鎖住它不會被拿掉。兩支工具都不執行輸入、不改寫原件。
+
+### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
+
+vendored 的 MoonVeilProfileToolkit `analyze` 會把 2.0.26 的 table-dispatch VM 匯出成
+`report.json`（187 個 state、929 個常數、`payload_executed=false`、
+`status=recovered_unverified`）、`cfg/*.json`（dispatch selector 與 state 節點）與
+`constants.json`（offset/key/method/literal）。那是**純靜態直譯**，不是執行期快照。
+`tools/vm_profile_crosscheck.py` 只做一件窄事：證明這些匯出**與原始混淆檔自洽**——
+`input_sha256` 必須等於原始檔的 SHA-256；我們自己用 `opcode_map_infer` 推出來的
+selector 必須出現在引擎的 CFG `var` 集合裡；常數池每一筆的 offset 必須在檔內，
+literal 要能在 offset 附近找到；引擎自報的 `recovered_unverified` 不能被升級成
+「已完整還原」。任一項不符就 `REJECT`、非零結束、不寫半份報告。
+
+真實 `rideafish-input.obfuscated.lua` 配上隨包出貨的精簡分析夾具（只帶
+`report.json`、`constants.json` 與含 selector 的單一 `cfg/A.json`，**不帶** recovered
+原始碼）實測 `ACCEPT`，四道檢查全 `proven`。`tests/test_vm_profile_crosscheck.py` 11 案
+逐項打紅：換 SHA、改 selector、offset 越界、缺報告、格式破損、狀態升級都被擋下；
+並用 manifest 鎖住 3 份 MoonVeil／3 份 IronBrew2 基準語料與 vendored 原件逐位元組相同。
+這是「報告可信度」的提升，不是還原深度的提升：17 軸深度、`unproven_lift` 與
+`PARTIALLY_RESOLVED` 沒有放寬。工具不執行 Lua、不上網、不改寫輸入檔。
 
 ## Frequently Asked Questions (FAQ)
 

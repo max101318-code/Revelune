@@ -1,0 +1,7434 @@
+[
+  {
+    "offset": 2428,
+    "end": 2492,
+    "cache": "na",
+    "key": "-25129",
+    "method": "oa",
+    "literal": "\"RebirthState\""
+  },
+  {
+    "offset": 2523,
+    "end": 2570,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 2577,
+    "end": 2626,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 2657,
+    "end": 2709,
+    "cache": "na",
+    "key": "10527",
+    "method": "oa",
+    "literal": "\"Rebirth\""
+  },
+  {
+    "offset": 2795,
+    "end": 2830,
+    "cache": "ua",
+    "key": "-17792",
+    "method": "wa",
+    "literal": "153"
+  },
+  {
+    "offset": 2908,
+    "end": 2943,
+    "cache": "ua",
+    "key": "-32262",
+    "method": "wa",
+    "literal": "170"
+  },
+  {
+    "offset": 2964,
+    "end": 3028,
+    "cache": "ua",
+    "key": "-9621",
+    "method": "va",
+    "literal": "\"HoldDuration\""
+  },
+  {
+    "offset": 3073,
+    "end": 3120,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 3127,
+    "end": 3174,
+    "cache": "ia",
+    "key": "18333",
+    "method": "ja",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 3339,
+    "end": 3403,
+    "cache": "ia",
+    "key": "-13965",
+    "method": "ja",
+    "literal": "\"HoldDuration\""
+  },
+  {
+    "offset": 3421,
+    "end": 3472,
+    "cache": "ia",
+    "key": "-12361",
+    "method": "ma",
+    "literal": "190"
+  },
+  {
+    "offset": 3476,
+    "end": 3512,
+    "cache": "na",
+    "key": "32651",
+    "method": "pa",
+    "literal": "170"
+  },
+  {
+    "offset": 3634,
+    "end": 3688,
+    "cache": "ia",
+    "key": "9351",
+    "method": "ja",
+    "literal": "\"QuoteAll\""
+  },
+  {
+    "offset": 4795,
+    "end": 4833,
+    "cache": "na",
+    "key": "5920",
+    "method": "pa",
+    "literal": "237"
+  },
+  {
+    "offset": 4914,
+    "end": 4970,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 5016,
+    "end": 5072,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 5105,
+    "end": 5157,
+    "cache": "na",
+    "key": "17581",
+    "method": "oa",
+    "literal": "\"Changed\""
+  },
+  {
+    "offset": 5191,
+    "end": 5242,
+    "cache": "ia",
+    "key": "11997",
+    "method": "ra",
+    "literal": "198"
+  },
+  {
+    "offset": 5271,
+    "end": 5322,
+    "cache": "ia",
+    "key": "11997",
+    "method": "ra",
+    "literal": "198"
+  },
+  {
+    "offset": 5376,
+    "end": 5440,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 5446,
+    "end": 5495,
+    "cache": "na",
+    "key": "-23558",
+    "method": "oa",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 5500,
+    "end": 5564,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 5569,
+    "end": 5620,
+    "cache": "na",
+    "key": "-13929",
+    "method": "oa",
+    "literal": "\"Touch\""
+  },
+  {
+    "offset": 5689,
+    "end": 5738,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 5751,
+    "end": 5817,
+    "cache": "na",
+    "key": "-14103",
+    "method": "oa",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 5822,
+    "end": 5888,
+    "cache": "na",
+    "key": "-14103",
+    "method": "oa",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 5893,
+    "end": 5955,
+    "cache": "ia",
+    "key": "13101",
+    "method": "ja",
+    "literal": "\"MouseButton1\""
+  },
+  {
+    "offset": 5971,
+    "end": 6003,
+    "cache": "na",
+    "key": "-3907",
+    "method": "qa",
+    "literal": "160"
+  },
+  {
+    "offset": 6007,
+    "end": 6043,
+    "cache": "ia",
+    "key": "2487",
+    "method": "ka",
+    "literal": "210"
+  },
+  {
+    "offset": 6104,
+    "end": 6207,
+    "cache": "ia",
+    "key": "-23359",
+    "method": "ja",
+    "literal": "\"https://pastebin.com/raw/3Yk4R5xS\""
+  },
+  {
+    "offset": 6212,
+    "end": 6259,
+    "cache": "na",
+    "key": "13460",
+    "method": "oa",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 6360,
+    "end": 6409,
+    "cache": "ia",
+    "key": "15860",
+    "method": "ma",
+    "literal": "186"
+  },
+  {
+    "offset": 6480,
+    "end": 6533,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 6547,
+    "end": 6599,
+    "cache": "na",
+    "key": "13147",
+    "method": "oa",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 6622,
+    "end": 6691,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 6771,
+    "end": 6804,
+    "cache": "ia",
+    "key": "-17769",
+    "method": "la",
+    "literal": "126"
+  },
+  {
+    "offset": 6808,
+    "end": 6841,
+    "cache": "ia",
+    "key": "-7215",
+    "method": "la",
+    "literal": "236"
+  },
+  {
+    "offset": 6901,
+    "end": 6952,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 6966,
+    "end": 7018,
+    "cache": "na",
+    "key": "13147",
+    "method": "oa",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 7033,
+    "end": 7072,
+    "cache": "ia",
+    "key": "-12479",
+    "method": "ka",
+    "literal": "241"
+  },
+  {
+    "offset": 7083,
+    "end": 7154,
+    "cache": "na",
+    "key": "-14389",
+    "method": "oa",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 8037,
+    "end": 8091,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 8096,
+    "end": 8147,
+    "cache": "na",
+    "key": "-8559",
+    "method": "oa",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 8150,
+    "end": 8195,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 8208,
+    "end": 8257,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 8273,
+    "end": 8318,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 8341,
+    "end": 8388,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 8398,
+    "end": 8479,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 8485,
+    "end": 8545,
+    "cache": "ia",
+    "key": "31084",
+    "method": "ja",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 8569,
+    "end": 8620,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 8630,
+    "end": 8684,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 8689,
+    "end": 8745,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 8748,
+    "end": 8793,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 8806,
+    "end": 8855,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 8866,
+    "end": 8911,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 8940,
+    "end": 8987,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 8997,
+    "end": 9046,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 9057,
+    "end": 9102,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 9128,
+    "end": 9184,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 9194,
+    "end": 9275,
+    "cache": "na",
+    "key": "28742",
+    "method": "oa",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 9281,
+    "end": 9328,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 9338,
+    "end": 9391,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 9402,
+    "end": 9456,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 9477,
+    "end": 9530,
+    "cache": "na",
+    "key": "28",
+    "method": "oa",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 9541,
+    "end": 9597,
+    "cache": "na",
+    "key": "-9355",
+    "method": "oa",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 9607,
+    "end": 9656,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 9661,
+    "end": 9708,
+    "cache": "na",
+    "key": "4713",
+    "method": "oa",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 9713,
+    "end": 9775,
+    "cache": "na",
+    "key": "-27314",
+    "method": "oa",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 9778,
+    "end": 9825,
+    "cache": "na",
+    "key": "4713",
+    "method": "oa",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 9833,
+    "end": 9899,
+    "cache": "na",
+    "key": "16208",
+    "method": "oa",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 9904,
+    "end": 9953,
+    "cache": "ia",
+    "key": "-10313",
+    "method": "ja",
+    "literal": "\"Left\""
+  },
+  {
+    "offset": 9956,
+    "end": 10022,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 10028,
+    "end": 10079,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 10089,
+    "end": 10145,
+    "cache": "na",
+    "key": "-14725",
+    "method": "oa",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 10152,
+    "end": 10197,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 10199,
+    "end": 10260,
+    "cache": "na",
+    "key": "-29411",
+    "method": "oa",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 10294,
+    "end": 10343,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 10354,
+    "end": 10399,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 10438,
+    "end": 10485,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 10495,
+    "end": 10544,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 10565,
+    "end": 10610,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 10637,
+    "end": 10693,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 10703,
+    "end": 10756,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 10769,
+    "end": 10821,
+    "cache": "na",
+    "key": "13147",
+    "method": "oa",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 10851,
+    "end": 10922,
+    "cache": "na",
+    "key": "-14389",
+    "method": "oa",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 10941,
+    "end": 11010,
+    "cache": "na",
+    "key": "-9510",
+    "method": "oa",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 11029,
+    "end": 11076,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 11091,
+    "end": 11142,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 11152,
+    "end": 11206,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 11213,
+    "end": 11258,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 11260,
+    "end": 11314,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 11326,
+    "end": 11375,
+    "cache": "ia",
+    "key": "-20051",
+    "method": "ja",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 11388,
+    "end": 11433,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 11444,
+    "end": 11506,
+    "cache": "na",
+    "key": "6304",
+    "method": "oa",
+    "literal": "\"CornerRadius\""
+  },
+  {
+    "offset": 11512,
+    "end": 11563,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 11629,
+    "end": 11700,
+    "cache": "na",
+    "key": "16482",
+    "method": "oa",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 11801,
+    "end": 11835,
+    "cache": "na",
+    "key": "-30533",
+    "method": "qa",
+    "literal": "225"
+  },
+  {
+    "offset": 11861,
+    "end": 11928,
+    "cache": "ia",
+    "key": "13660",
+    "method": "ja",
+    "literal": "\"FishSellRemotes\""
+  },
+  {
+    "offset": 11982,
+    "end": 12036,
+    "cache": "ia",
+    "key": "-9035",
+    "method": "ja",
+    "literal": "\"Request\""
+  },
+  {
+    "offset": 12082,
+    "end": 12116,
+    "cache": "ia",
+    "key": "24509",
+    "method": "ka",
+    "literal": "36"
+  },
+  {
+    "offset": 12160,
+    "end": 12211,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 12237,
+    "end": 12284,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 12291,
+    "end": 12340,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 12359,
+    "end": 12406,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 12425,
+    "end": 12474,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 12892,
+    "end": 12936,
+    "cache": "ia",
+    "key": "-4879",
+    "method": "ka",
+    "literal": "240"
+  },
+  {
+    "offset": 12995,
+    "end": 13059,
+    "cache": "ia",
+    "key": "-19724",
+    "method": "ja",
+    "literal": "\"setclipboard\""
+  },
+  {
+    "offset": 13061,
+    "end": 13158,
+    "cache": "ia",
+    "key": "24878",
+    "method": "ja",
+    "literal": "\"https://lootdest.org/s?LqaMr3vF\""
+  },
+  {
+    "offset": 13183,
+    "end": 13247,
+    "cache": "ia",
+    "key": "-24913",
+    "method": "ja",
+    "literal": "\"Link Copied!\""
+  },
+  {
+    "offset": 13249,
+    "end": 13298,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 13327,
+    "end": 13374,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 13383,
+    "end": 13432,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 13441,
+    "end": 13503,
+    "cache": "ia",
+    "key": "9430",
+    "method": "ja",
+    "literal": "\"Get Key Link\""
+  },
+  {
+    "offset": 13522,
+    "end": 13571,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 13608,
+    "end": 13690,
+    "cache": "na",
+    "key": "25033",
+    "method": "oa",
+    "literal": "\"Clipboard not supported\""
+  },
+  {
+    "offset": 13694,
+    "end": 13743,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 13768,
+    "end": 13832,
+    "cache": "na",
+    "key": "-20780",
+    "method": "oa",
+    "literal": "\"setclipboard\""
+  },
+  {
+    "offset": 13841,
+    "end": 13890,
+    "cache": "ia",
+    "key": "22614",
+    "method": "ma",
+    "literal": "209"
+  },
+  {
+    "offset": 13894,
+    "end": 13926,
+    "cache": "na",
+    "key": "25358",
+    "method": "qa",
+    "literal": "238"
+  },
+  {
+    "offset": 14472,
+    "end": 14526,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 14533,
+    "end": 14578,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 14580,
+    "end": 14638,
+    "cache": "ia",
+    "key": "-19487",
+    "method": "ja",
+    "literal": "\"ScreenGui\""
+  },
+  {
+    "offset": 14664,
+    "end": 14715,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 14946,
+    "end": 14976,
+    "cache": "ia",
+    "key": "12851",
+    "method": "la",
+    "literal": "70"
+  },
+  {
+    "offset": 15040,
+    "end": 15089,
+    "cache": "na",
+    "key": "-23558",
+    "method": "oa",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 15093,
+    "end": 15157,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 15162,
+    "end": 15226,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 15231,
+    "end": 15297,
+    "cache": "ia",
+    "key": "-28166",
+    "method": "ja",
+    "literal": "\"MouseMovement\""
+  },
+  {
+    "offset": 15374,
+    "end": 15405,
+    "cache": "ia",
+    "key": "18601",
+    "method": "la",
+    "literal": "193"
+  },
+  {
+    "offset": 15451,
+    "end": 15490,
+    "cache": "ia",
+    "key": "28422",
+    "method": "ka",
+    "literal": "162"
+  },
+  {
+    "offset": 15494,
+    "end": 15543,
+    "cache": "ia",
+    "key": "18676",
+    "method": "ma",
+    "literal": "151"
+  },
+  {
+    "offset": 15568,
+    "end": 15624,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 15656,
+    "end": 15705,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 15729,
+    "end": 15774,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 15806,
+    "end": 15855,
+    "cache": "na",
+    "key": "20031",
+    "method": "oa",
+    "literal": "\"Scale\""
+  },
+  {
+    "offset": 15868,
+    "end": 15921,
+    "cache": "ia",
+    "key": "-32547",
+    "method": "ja",
+    "literal": "\"Offset\""
+  },
+  {
+    "offset": 15947,
+    "end": 15996,
+    "cache": "na",
+    "key": "20031",
+    "method": "oa",
+    "literal": "\"Scale\""
+  },
+  {
+    "offset": 16001,
+    "end": 16039,
+    "cache": "ia",
+    "key": "18601",
+    "method": "ka",
+    "literal": "193"
+  },
+  {
+    "offset": 16050,
+    "end": 16101,
+    "cache": "na",
+    "key": "-1213",
+    "method": "oa",
+    "literal": "\"Offset\""
+  },
+  {
+    "offset": 16127,
+    "end": 16183,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 16200,
+    "end": 16264,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 16266,
+    "end": 16299,
+    "cache": "na",
+    "key": "-30374",
+    "method": "qa",
+    "literal": "151"
+  },
+  {
+    "offset": 16304,
+    "end": 16353,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 16358,
+    "end": 16422,
+    "cache": "ia",
+    "key": "5955",
+    "method": "ja",
+    "literal": "\"UserInputType\""
+  },
+  {
+    "offset": 16427,
+    "end": 16476,
+    "cache": "ia",
+    "key": "21806",
+    "method": "ja",
+    "literal": "\"Touch\""
+  },
+  {
+    "offset": 16807,
+    "end": 16837,
+    "cache": "na",
+    "key": "298",
+    "method": "pa",
+    "literal": "133"
+  },
+  {
+    "offset": 16949,
+    "end": 16998,
+    "cache": "na",
+    "key": "-23558",
+    "method": "oa",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 17002,
+    "end": 17070,
+    "cache": "na",
+    "key": "-30674",
+    "method": "oa",
+    "literal": "\"UserInputState\""
+  },
+  {
+    "offset": 17075,
+    "end": 17143,
+    "cache": "ia",
+    "key": "-10930",
+    "method": "ja",
+    "literal": "\"UserInputState\""
+  },
+  {
+    "offset": 17148,
+    "end": 17193,
+    "cache": "ia",
+    "key": "31512",
+    "method": "ja",
+    "literal": "\"End\""
+  },
+  {
+    "offset": 17205,
+    "end": 17241,
+    "cache": "na",
+    "key": "29265",
+    "method": "pa",
+    "literal": "97"
+  },
+  {
+    "offset": 17245,
+    "end": 17298,
+    "cache": "ia",
+    "key": "-26453",
+    "method": "ra",
+    "literal": "180"
+  },
+  {
+    "offset": 17389,
+    "end": 17428,
+    "cache": "na",
+    "key": "-6828",
+    "method": "pa",
+    "literal": "24"
+  },
+  {
+    "offset": 17538,
+    "end": 17592,
+    "cache": "ia",
+    "key": "-6937",
+    "method": "ja",
+    "literal": "\"EggGame\""
+  },
+  {
+    "offset": 17661,
+    "end": 17715,
+    "cache": "ia",
+    "key": "19147",
+    "method": "ja",
+    "literal": "\"Requests\""
+  },
+  {
+    "offset": 17745,
+    "end": 17778,
+    "cache": "na",
+    "key": "-7280",
+    "method": "qa",
+    "literal": "233"
+  },
+  {
+    "offset": 17788,
+    "end": 17819,
+    "cache": "na",
+    "key": "18443",
+    "method": "qa",
+    "literal": "183"
+  },
+  {
+    "offset": 17866,
+    "end": 17899,
+    "cache": "na",
+    "key": "-24044",
+    "method": "qa",
+    "literal": "208"
+  },
+  {
+    "offset": 17964,
+    "end": 17996,
+    "cache": "na",
+    "key": "7380",
+    "method": "qa",
+    "literal": "176"
+  },
+  {
+    "offset": 18019,
+    "end": 18053,
+    "cache": "ia",
+    "key": "-16027",
+    "method": "la",
+    "literal": "82"
+  },
+  {
+    "offset": 18113,
+    "end": 18164,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 18175,
+    "end": 18222,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 18229,
+    "end": 18276,
+    "cache": "ia",
+    "key": "18333",
+    "method": "ja",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 18332,
+    "end": 18381,
+    "cache": "na",
+    "key": "32051",
+    "method": "oa",
+    "literal": "\"pairs\""
+  },
+  {
+    "offset": 18464,
+    "end": 18494,
+    "cache": "na",
+    "key": "2850",
+    "method": "qa",
+    "literal": "62"
+  },
+  {
+    "offset": 18533,
+    "end": 18584,
+    "cache": "ia",
+    "key": "-22951",
+    "method": "ja",
+    "literal": "\"pairs\""
+  },
+  {
+    "offset": 18638,
+    "end": 18689,
+    "cache": "ia",
+    "key": "4127",
+    "method": "ra",
+    "literal": "176"
+  },
+  {
+    "offset": 18776,
+    "end": 18825,
+    "cache": "ia",
+    "key": "-1910",
+    "method": "ma",
+    "literal": "62"
+  },
+  {
+    "offset": 18837,
+    "end": 18884,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 18891,
+    "end": 18926,
+    "cache": "ia",
+    "key": "9932",
+    "method": "ka",
+    "literal": "233"
+  },
+  {
+    "offset": 18929,
+    "end": 18978,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 19012,
+    "end": 19061,
+    "cache": "ia",
+    "key": "29044",
+    "method": "ma",
+    "literal": "183"
+  },
+  {
+    "offset": 19525,
+    "end": 19557,
+    "cache": "ia",
+    "key": "18884",
+    "method": "la",
+    "literal": "113"
+  },
+  {
+    "offset": 19611,
+    "end": 19662,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 19671,
+    "end": 19725,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 19754,
+    "end": 19823,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 19825,
+    "end": 19876,
+    "cache": "ia",
+    "key": "-26625",
+    "method": "ma",
+    "literal": "9"
+  },
+  {
+    "offset": 20011,
+    "end": 20060,
+    "cache": "ia",
+    "key": "23836",
+    "method": "ma",
+    "literal": "177"
+  },
+  {
+    "offset": 20064,
+    "end": 20102,
+    "cache": "na",
+    "key": "-25548",
+    "method": "pa",
+    "literal": "130"
+  },
+  {
+    "offset": 20118,
+    "end": 20171,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 20173,
+    "end": 20202,
+    "cache": "na",
+    "key": "7470",
+    "method": "qa",
+    "literal": "9"
+  },
+  {
+    "offset": 20227,
+    "end": 20281,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 20308,
+    "end": 20379,
+    "cache": "na",
+    "key": "-14389",
+    "method": "oa",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 20740,
+    "end": 20793,
+    "cache": "ia",
+    "key": "-12361",
+    "method": "ra",
+    "literal": "190"
+  },
+  {
+    "offset": 20844,
+    "end": 20889,
+    "cache": "na",
+    "key": "24262",
+    "method": "oa",
+    "literal": "\"\\226\\150\\178\""
+  },
+  {
+    "offset": 20896,
+    "end": 20945,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 21011,
+    "end": 21042,
+    "cache": "na",
+    "key": "17319",
+    "method": "qa",
+    "literal": "179"
+  },
+  {
+    "offset": 21060,
+    "end": 21105,
+    "cache": "ia",
+    "key": "29045",
+    "method": "ja",
+    "literal": "\"\\226\\150\\188\""
+  },
+  {
+    "offset": 21197,
+    "end": 21249,
+    "cache": "ia",
+    "key": "21431",
+    "method": "ja",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 21279,
+    "end": 21312,
+    "cache": "ia",
+    "key": "-349",
+    "method": "ka",
+    "literal": "83"
+  },
+  {
+    "offset": 21316,
+    "end": 21349,
+    "cache": "na",
+    "key": "-31510",
+    "method": "qa",
+    "literal": "182"
+  },
+  {
+    "offset": 21412,
+    "end": 21452,
+    "cache": "ia",
+    "key": "-13082",
+    "method": "ka",
+    "literal": "250"
+  },
+  {
+    "offset": 21494,
+    "end": 21541,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 21559,
+    "end": 21606,
+    "cache": "ia",
+    "key": "18333",
+    "method": "ja",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 21652,
+    "end": 21692,
+    "cache": "ia",
+    "key": "-2895",
+    "method": "ka",
+    "literal": "220"
+  },
+  {
+    "offset": 21736,
+    "end": 21787,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 21805,
+    "end": 21852,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 21859,
+    "end": 21908,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 21936,
+    "end": 21988,
+    "cache": "na",
+    "key": "20723",
+    "method": "oa",
+    "literal": "\"EggGame\""
+  },
+  {
+    "offset": 22030,
+    "end": 22077,
+    "cache": "ia",
+    "key": "18884",
+    "method": "ma",
+    "literal": "113"
+  },
+  {
+    "offset": 22090,
+    "end": 22144,
+    "cache": "ia",
+    "key": "19147",
+    "method": "ja",
+    "literal": "\"Requests\""
+  },
+  {
+    "offset": 22317,
+    "end": 22349,
+    "cache": "na",
+    "key": "9048",
+    "method": "qa",
+    "literal": "146"
+  },
+  {
+    "offset": 22415,
+    "end": 22486,
+    "cache": "ia",
+    "key": "11828",
+    "method": "ja",
+    "literal": "\"GamingSpiritOnTop\""
+  },
+  {
+    "offset": 22581,
+    "end": 22630,
+    "cache": "ia",
+    "key": "26693",
+    "method": "ma",
+    "literal": "75"
+  },
+  {
+    "offset": 22634,
+    "end": 22667,
+    "cache": "na",
+    "key": "-21626",
+    "method": "qa",
+    "literal": "110"
+  },
+  {
+    "offset": 22691,
+    "end": 22738,
+    "cache": "na",
+    "key": "-5045",
+    "method": "oa",
+    "literal": "\"%s+\""
+  },
+  {
+    "offset": 22745,
+    "end": 22776,
+    "cache": "na",
+    "key": "29841",
+    "method": "qa",
+    "literal": "115"
+  },
+  {
+    "offset": 22821,
+    "end": 22870,
+    "cache": "ia",
+    "key": "21292",
+    "method": "ja",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 22891,
+    "end": 22923,
+    "cache": "na",
+    "key": "25315",
+    "method": "qa",
+    "literal": "139"
+  },
+  {
+    "offset": 22927,
+    "end": 22978,
+    "cache": "ia",
+    "key": "-18820",
+    "method": "ma",
+    "literal": "45"
+  },
+  {
+    "offset": 22988,
+    "end": 23020,
+    "cache": "ia",
+    "key": "-18820",
+    "method": "la",
+    "literal": "45"
+  },
+  {
+    "offset": 23181,
+    "end": 23252,
+    "cache": "ia",
+    "key": "-7639",
+    "method": "ja",
+    "literal": "\"UserInputService\""
+  },
+  {
+    "offset": 23257,
+    "end": 23306,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 23439,
+    "end": 23500,
+    "cache": "na",
+    "key": "-5370",
+    "method": "oa",
+    "literal": "\"InputBegan\""
+  },
+  {
+    "offset": 23542,
+    "end": 23606,
+    "cache": "na",
+    "key": "-24213",
+    "method": "oa",
+    "literal": "\"InputChanged\""
+  },
+  {
+    "offset": 23703,
+    "end": 23737,
+    "cache": "ua",
+    "key": "7781",
+    "method": "wa",
+    "literal": "207"
+  },
+  {
+    "offset": 23792,
+    "end": 23848,
+    "cache": "ua",
+    "key": "-31874",
+    "method": "va",
+    "literal": "\"BasePart\""
+  },
+  {
+    "offset": 23904,
+    "end": 23955,
+    "cache": "ia",
+    "key": "-25384",
+    "method": "ma",
+    "literal": "66"
+  },
+  {
+    "offset": 24016,
+    "end": 24067,
+    "cache": "ia",
+    "key": "-25384",
+    "method": "ma",
+    "literal": "66"
+  },
+  {
+    "offset": 24133,
+    "end": 24184,
+    "cache": "ua",
+    "key": "-17513",
+    "method": "va",
+    "literal": "\"Model\""
+  },
+  {
+    "offset": 24212,
+    "end": 24245,
+    "cache": "ua",
+    "key": "-21124",
+    "method": "wa",
+    "literal": "7"
+  },
+  {
+    "offset": 24249,
+    "end": 24285,
+    "cache": "ia",
+    "key": "-24380",
+    "method": "ka",
+    "literal": "15"
+  },
+  {
+    "offset": 24313,
+    "end": 24366,
+    "cache": "na",
+    "key": "-6954",
+    "method": "oa",
+    "literal": "\"CFrame\""
+  },
+  {
+    "offset": 24386,
+    "end": 24418,
+    "cache": "ua",
+    "key": "28984",
+    "method": "wa",
+    "literal": "66"
+  },
+  {
+    "offset": 24514,
+    "end": 24563,
+    "cache": "ia",
+    "key": "29495",
+    "method": "ma",
+    "literal": "205"
+  },
+  {
+    "offset": 24692,
+    "end": 24746,
+    "cache": "ia",
+    "key": "-19150",
+    "method": "ja",
+    "literal": "\"CoreGui\""
+  },
+  {
+    "offset": 24751,
+    "end": 24800,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 24858,
+    "end": 24907,
+    "cache": "ia",
+    "key": "21292",
+    "method": "ja",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 25005,
+    "end": 25054,
+    "cache": "ia",
+    "key": "3881",
+    "method": "ja",
+    "literal": "\"isfile\""
+  },
+  {
+    "offset": 25063,
+    "end": 25103,
+    "cache": "ia",
+    "key": "-18064",
+    "method": "ka",
+    "literal": "216"
+  },
+  {
+    "offset": 25107,
+    "end": 25139,
+    "cache": "ia",
+    "key": "23527",
+    "method": "la",
+    "literal": "146"
+  },
+  {
+    "offset": 25149,
+    "end": 25180,
+    "cache": "ia",
+    "key": "23527",
+    "method": "la",
+    "literal": "146"
+  },
+  {
+    "offset": 25185,
+    "end": 25239,
+    "cache": "ia",
+    "key": "-2660",
+    "method": "ja",
+    "literal": "\"readfile\""
+  },
+  {
+    "offset": 25299,
+    "end": 25333,
+    "cache": "ia",
+    "key": "-11045",
+    "method": "la",
+    "literal": "42"
+  },
+  {
+    "offset": 25371,
+    "end": 25405,
+    "cache": "ia",
+    "key": "-22847",
+    "method": "la",
+    "literal": "168"
+  },
+  {
+    "offset": 25433,
+    "end": 25520,
+    "cache": "ia",
+    "key": "745",
+    "method": "ja",
+    "literal": "\"GamingSpirit_KeySystem.txt\""
+  },
+  {
+    "offset": 25525,
+    "end": 25574,
+    "cache": "ia",
+    "key": "3881",
+    "method": "ja",
+    "literal": "\"isfile\""
+  },
+  {
+    "offset": 25579,
+    "end": 25619,
+    "cache": "ia",
+    "key": "-22847",
+    "method": "ka",
+    "literal": "168"
+  },
+  {
+    "offset": 25633,
+    "end": 25685,
+    "cache": "ia",
+    "key": "20702",
+    "method": "ja",
+    "literal": "\"Players\""
+  },
+  {
+    "offset": 25690,
+    "end": 25739,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 25773,
+    "end": 25833,
+    "cache": "ia",
+    "key": "12020",
+    "method": "ja",
+    "literal": "\"LocalPlayer\""
+  },
+  {
+    "offset": 25835,
+    "end": 25893,
+    "cache": "ia",
+    "key": "-10056",
+    "method": "ja",
+    "literal": "\"PlayerGui\""
+  },
+  {
+    "offset": 25914,
+    "end": 25946,
+    "cache": "ia",
+    "key": "-18820",
+    "method": "la",
+    "literal": "45"
+  },
+  {
+    "offset": 25999,
+    "end": 26043,
+    "cache": "ia",
+    "key": "-3104",
+    "method": "ja",
+    "literal": "\"os\""
+  },
+  {
+    "offset": 26048,
+    "end": 26097,
+    "cache": "ia",
+    "key": "-8133",
+    "method": "ja",
+    "literal": "\"time\""
+  },
+  {
+    "offset": 26117,
+    "end": 26161,
+    "cache": "ia",
+    "key": "-5196",
+    "method": "ka",
+    "literal": "255"
+  },
+  {
+    "offset": 26242,
+    "end": 26296,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 26305,
+    "end": 26350,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 26363,
+    "end": 26421,
+    "cache": "ia",
+    "key": "-19487",
+    "method": "ja",
+    "literal": "\"ScreenGui\""
+  },
+  {
+    "offset": 26457,
+    "end": 26511,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 26518,
+    "end": 26569,
+    "cache": "ia",
+    "key": "-22181",
+    "method": "ja",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 26583,
+    "end": 26628,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 26643,
+    "end": 26692,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 26701,
+    "end": 26746,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 26778,
+    "end": 26825,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 26835,
+    "end": 26884,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 26903,
+    "end": 26948,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 26973,
+    "end": 27029,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 27039,
+    "end": 27090,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 27097,
+    "end": 27151,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 27178,
+    "end": 27247,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 27260,
+    "end": 27313,
+    "cache": "ia",
+    "key": "-31730",
+    "method": "ja",
+    "literal": "\"Active\""
+  },
+  {
+    "offset": 27323,
+    "end": 27377,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 27386,
+    "end": 27440,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 27443,
+    "end": 27488,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 27513,
+    "end": 27567,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 27576,
+    "end": 27621,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 27625,
+    "end": 27681,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 27695,
+    "end": 27744,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 27753,
+    "end": 27798,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 27827,
+    "end": 27874,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 27880,
+    "end": 27951,
+    "cache": "ia",
+    "key": "24267",
+    "method": "ja",
+    "literal": "\"Gaming Spirit Key\""
+  },
+  {
+    "offset": 27953,
+    "end": 28000,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 28010,
+    "end": 28061,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 28070,
+    "end": 28115,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 28136,
+    "end": 28195,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 28205,
+    "end": 28286,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 28296,
+    "end": 28345,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 28350,
+    "end": 28397,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 28402,
+    "end": 28462,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 28465,
+    "end": 28512,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 28523,
+    "end": 28577,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 28587,
+    "end": 28641,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 28648,
+    "end": 28702,
+    "cache": "ia",
+    "key": "-11234",
+    "method": "ja",
+    "literal": "\"TextBox\""
+  },
+  {
+    "offset": 28707,
+    "end": 28752,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 28789,
+    "end": 28838,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 28853,
+    "end": 28898,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 28931,
+    "end": 28978,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 28988,
+    "end": 29037,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 29058,
+    "end": 29103,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 29136,
+    "end": 29192,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 29198,
+    "end": 29262,
+    "cache": "ia",
+    "key": "-31724",
+    "method": "ja",
+    "literal": "\"Enter Key...\""
+  },
+  {
+    "offset": 29273,
+    "end": 29342,
+    "cache": "ia",
+    "key": "-9775",
+    "method": "ja",
+    "literal": "\"PlaceholderText\""
+  },
+  {
+    "offset": 29352,
+    "end": 29403,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 29410,
+    "end": 29464,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 29500,
+    "end": 29569,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 29579,
+    "end": 29630,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 29639,
+    "end": 29684,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 29714,
+    "end": 29773,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 29783,
+    "end": 29832,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 29837,
+    "end": 29884,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 29889,
+    "end": 29949,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 29961,
+    "end": 30008,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 30028,
+    "end": 30082,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 30092,
+    "end": 30146,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 30164,
+    "end": 30218,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 30221,
+    "end": 30266,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 30279,
+    "end": 30333,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 30342,
+    "end": 30387,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 30389,
+    "end": 30450,
+    "cache": "ia",
+    "key": "-31116",
+    "method": "ja",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 30467,
+    "end": 30516,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 30531,
+    "end": 30576,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 30602,
+    "end": 30649,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 30659,
+    "end": 30708,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 30723,
+    "end": 30768,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 30799,
+    "end": 30855,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 30861,
+    "end": 30914,
+    "cache": "ia",
+    "key": "-16385",
+    "method": "ja",
+    "literal": "\"Verify\""
+  },
+  {
+    "offset": 30916,
+    "end": 30963,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 30973,
+    "end": 31024,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 31038,
+    "end": 31092,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 31115,
+    "end": 31184,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 31194,
+    "end": 31245,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 31254,
+    "end": 31299,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 31320,
+    "end": 31379,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 31389,
+    "end": 31438,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 31443,
+    "end": 31490,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 31495,
+    "end": 31555,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 31558,
+    "end": 31605,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 31616,
+    "end": 31670,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 31680,
+    "end": 31734,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 31741,
+    "end": 31795,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 31800,
+    "end": 31845,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 31858,
+    "end": 31912,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 31921,
+    "end": 31966,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 31968,
+    "end": 32029,
+    "cache": "ia",
+    "key": "-31116",
+    "method": "ja",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 32068,
+    "end": 32117,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 32128,
+    "end": 32173,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 32214,
+    "end": 32261,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 32271,
+    "end": 32320,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 32333,
+    "end": 32378,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 32420,
+    "end": 32476,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 32482,
+    "end": 32544,
+    "cache": "ia",
+    "key": "9430",
+    "method": "ja",
+    "literal": "\"Get Key Link\""
+  },
+  {
+    "offset": 32555,
+    "end": 32602,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 32612,
+    "end": 32663,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 32674,
+    "end": 32728,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 32764,
+    "end": 32833,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 32843,
+    "end": 32894,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 32903,
+    "end": 32948,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 32978,
+    "end": 33037,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 33047,
+    "end": 33096,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 33101,
+    "end": 33148,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 33153,
+    "end": 33213,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 33225,
+    "end": 33272,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 33292,
+    "end": 33346,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 33356,
+    "end": 33410,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 33428,
+    "end": 33482,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 33485,
+    "end": 33530,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 33559,
+    "end": 33628,
+    "cache": "ia",
+    "key": "3956",
+    "method": "ja",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 33657,
+    "end": 33726,
+    "cache": "ia",
+    "key": "3956",
+    "method": "ja",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 33784,
+    "end": 33838,
+    "cache": "ia",
+    "key": "24876",
+    "method": "ja",
+    "literal": "\"tonumber\""
+  },
+  {
+    "offset": 33844,
+    "end": 33898,
+    "cache": "ia",
+    "key": "-2660",
+    "method": "ja",
+    "literal": "\"readfile\""
+  },
+  {
+    "offset": 33900,
+    "end": 33987,
+    "cache": "ia",
+    "key": "745",
+    "method": "ja",
+    "literal": "\"GamingSpirit_KeySystem.txt\""
+  },
+  {
+    "offset": 34133,
+    "end": 34162,
+    "cache": "na",
+    "key": "-3039",
+    "method": "qa",
+    "literal": "2"
+  },
+  {
+    "offset": 34239,
+    "end": 34295,
+    "cache": "na",
+    "key": "6084",
+    "method": "oa",
+    "literal": "\"writefile\""
+  },
+  {
+    "offset": 34313,
+    "end": 34362,
+    "cache": "ia",
+    "key": "17715",
+    "method": "ma",
+    "literal": "78"
+  },
+  {
+    "offset": 34384,
+    "end": 34440,
+    "cache": "na",
+    "key": "6084",
+    "method": "oa",
+    "literal": "\"writefile\""
+  },
+  {
+    "offset": 34446,
+    "end": 34500,
+    "cache": "na",
+    "key": "-1885",
+    "method": "oa",
+    "literal": "\"tostring\""
+  },
+  {
+    "offset": 34506,
+    "end": 34550,
+    "cache": "ia",
+    "key": "-3104",
+    "method": "ja",
+    "literal": "\"os\""
+  },
+  {
+    "offset": 34552,
+    "end": 34643,
+    "cache": "na",
+    "key": "-16056",
+    "method": "oa",
+    "literal": "\"GamingSpirit_KeySystem.txt\""
+  },
+  {
+    "offset": 34647,
+    "end": 34694,
+    "cache": "na",
+    "key": "21070",
+    "method": "oa",
+    "literal": "\"time\""
+  },
+  {
+    "offset": 34723,
+    "end": 34772,
+    "cache": "ia",
+    "key": "17715",
+    "method": "ma",
+    "literal": "78"
+  },
+  {
+    "offset": 34922,
+    "end": 34969,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 34971,
+    "end": 35003,
+    "cache": "ia",
+    "key": "28770",
+    "method": "la",
+    "literal": "249"
+  },
+  {
+    "offset": 35008,
+    "end": 35067,
+    "cache": "na",
+    "key": "30249",
+    "method": "oa",
+    "literal": "\"WRONG KEY!\""
+  },
+  {
+    "offset": 35069,
+    "end": 35138,
+    "cache": "na",
+    "key": "-31842",
+    "method": "oa",
+    "literal": "\"PlaceholderText\""
+  },
+  {
+    "offset": 35192,
+    "end": 35241,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 35258,
+    "end": 35294,
+    "cache": "na",
+    "key": "16927",
+    "method": "pa",
+    "literal": "192"
+  },
+  {
+    "offset": 35298,
+    "end": 35349,
+    "cache": "ia",
+    "key": "-9056",
+    "method": "ma",
+    "literal": "63"
+  },
+  {
+    "offset": 35436,
+    "end": 35468,
+    "cache": "ia",
+    "key": "-4793",
+    "method": "la",
+    "literal": "95"
+  },
+  {
+    "offset": 35605,
+    "end": 35656,
+    "cache": "na",
+    "key": "-6057",
+    "method": "ta",
+    "literal": "17"
+  },
+  {
+    "offset": 35660,
+    "end": 35696,
+    "cache": "na",
+    "key": "22380",
+    "method": "pa",
+    "literal": "91"
+  },
+  {
+    "offset": 35715,
+    "end": 35766,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 35828,
+    "end": 35877,
+    "cache": "ia",
+    "key": "24629",
+    "method": "ma",
+    "literal": "246"
+  },
+  {
+    "offset": 35908,
+    "end": 35975,
+    "cache": "na",
+    "key": "-2885",
+    "method": "oa",
+    "literal": "\"KrakenGlory Egg\""
+  },
+  {
+    "offset": 35986,
+    "end": 36022,
+    "cache": "ia",
+    "key": "23836",
+    "method": "ka",
+    "literal": "177"
+  },
+  {
+    "offset": 36026,
+    "end": 36065,
+    "cache": "na",
+    "key": "-19235",
+    "method": "pa",
+    "literal": "144"
+  },
+  {
+    "offset": 36126,
+    "end": 36177,
+    "cache": "na",
+    "key": "-22815",
+    "method": "oa",
+    "literal": "\"Model\""
+  },
+  {
+    "offset": 36205,
+    "end": 36234,
+    "cache": "na",
+    "key": "3520",
+    "method": "qa",
+    "literal": "132"
+  },
+  {
+    "offset": 36363,
+    "end": 36416,
+    "cache": "ia",
+    "key": "-17769",
+    "method": "ra",
+    "literal": "126"
+  },
+  {
+    "offset": 36485,
+    "end": 36551,
+    "cache": "ia",
+    "key": "4132",
+    "method": "ja",
+    "literal": "\"CharacterAdded\""
+  },
+  {
+    "offset": 36643,
+    "end": 36694,
+    "cache": "ua",
+    "key": "-4438",
+    "method": "va",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 36739,
+    "end": 36795,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 36839,
+    "end": 36896,
+    "cache": "ia",
+    "key": "3732",
+    "method": "ja",
+    "literal": "\"Seraph Egg\""
+  },
+  {
+    "offset": 36923,
+    "end": 36967,
+    "cache": "ia",
+    "key": "-27025",
+    "method": "ka",
+    "literal": "23"
+  },
+  {
+    "offset": 37050,
+    "end": 37109,
+    "cache": "ia",
+    "key": "12781",
+    "method": "ja",
+    "literal": "\"EggRuntime\""
+  },
+  {
+    "offset": 37112,
+    "end": 37161,
+    "cache": "na",
+    "key": "-27842",
+    "method": "oa",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 37185,
+    "end": 37234,
+    "cache": "na",
+    "key": "-14529",
+    "method": "ta",
+    "literal": "0"
+  },
+  {
+    "offset": 37290,
+    "end": 37351,
+    "cache": "na",
+    "key": "-26908",
+    "method": "oa",
+    "literal": "\"Seraph Egg\""
+  },
+  {
+    "offset": 37407,
+    "end": 37458,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 37465,
+    "end": 37516,
+    "cache": "na",
+    "key": "-27560",
+    "method": "oa",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 37520,
+    "end": 37569,
+    "cache": "na",
+    "key": "-27842",
+    "method": "oa",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 37582,
+    "end": 37633,
+    "cache": "na",
+    "key": "10780",
+    "method": "oa",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 37642,
+    "end": 37711,
+    "cache": "na",
+    "key": "16348",
+    "method": "oa",
+    "literal": "\"adminabuseseraph\""
+  },
+  {
+    "offset": 37714,
+    "end": 37763,
+    "cache": "ia",
+    "key": "-15988",
+    "method": "ja",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 37780,
+    "end": 37833,
+    "cache": "ia",
+    "key": "-18064",
+    "method": "ra",
+    "literal": "216"
+  },
+  {
+    "offset": 37837,
+    "end": 37882,
+    "cache": "na",
+    "key": "298",
+    "method": "ta",
+    "literal": "133"
+  },
+  {
+    "offset": 37912,
+    "end": 37959,
+    "cache": "na",
+    "key": "6443",
+    "method": "ta",
+    "literal": "105"
+  },
+  {
+    "offset": 37963,
+    "end": 38003,
+    "cache": "ia",
+    "key": "-24356",
+    "method": "ka",
+    "literal": "234"
+  },
+  {
+    "offset": 38081,
+    "end": 38111,
+    "cache": "na",
+    "key": "5777",
+    "method": "qa",
+    "literal": "68"
+  },
+  {
+    "offset": 38201,
+    "end": 38250,
+    "cache": "ia",
+    "key": "-3517",
+    "method": "ma",
+    "literal": "238"
+  },
+  {
+    "offset": 38297,
+    "end": 38348,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 38457,
+    "end": 38517,
+    "cache": "na",
+    "key": "14700",
+    "method": "sa",
+    "literal": "106"
+  },
+  {
+    "offset": 38527,
+    "end": 38583,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 38596,
+    "end": 38654,
+    "cache": "ua",
+    "key": "-24811",
+    "method": "va",
+    "literal": "\"Magnitude\""
+  },
+  {
+    "offset": 38748,
+    "end": 38799,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 38809,
+    "end": 38870,
+    "cache": "na",
+    "key": "-26908",
+    "method": "oa",
+    "literal": "\"Seraph Egg\""
+  },
+  {
+    "offset": 38910,
+    "end": 38946,
+    "cache": "na",
+    "key": "22380",
+    "method": "pa",
+    "literal": "91"
+  },
+  {
+    "offset": 38962,
+    "end": 39013,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 39022,
+    "end": 39071,
+    "cache": "ia",
+    "key": "-15988",
+    "method": "ja",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 39078,
+    "end": 39125,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 39129,
+    "end": 39180,
+    "cache": "na",
+    "key": "-27560",
+    "method": "oa",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 39189,
+    "end": 39251,
+    "cache": "ia",
+    "key": "-23017",
+    "method": "ja",
+    "literal": "\"krakenglory\""
+  },
+  {
+    "offset": 39370,
+    "end": 39421,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 39476,
+    "end": 39535,
+    "cache": "ia",
+    "key": "12781",
+    "method": "ja",
+    "literal": "\"EggRuntime\""
+  },
+  {
+    "offset": 39574,
+    "end": 39625,
+    "cache": "ia",
+    "key": "-1910",
+    "method": "ra",
+    "literal": "62"
+  },
+  {
+    "offset": 39629,
+    "end": 39662,
+    "cache": "na",
+    "key": "-6958",
+    "method": "qa",
+    "literal": "156"
+  },
+  {
+    "offset": 39678,
+    "end": 39732,
+    "cache": "ia",
+    "key": "10829",
+    "method": "ja",
+    "literal": "\"BasePart\""
+  },
+  {
+    "offset": 39757,
+    "end": 39793,
+    "cache": "na",
+    "key": "-1565",
+    "method": "pa",
+    "literal": "15"
+  },
+  {
+    "offset": 39797,
+    "end": 39833,
+    "cache": "na",
+    "key": "26067",
+    "method": "pa",
+    "literal": "113"
+  },
+  {
+    "offset": 39898,
+    "end": 39952,
+    "cache": "ua",
+    "key": "27735",
+    "method": "va",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 39962,
+    "end": 40031,
+    "cache": "ia",
+    "key": "-28901",
+    "method": "ja",
+    "literal": "\"KrakenGlory Egg\""
+  },
+  {
+    "offset": 40067,
+    "end": 40101,
+    "cache": "na",
+    "key": "-25480",
+    "method": "qa",
+    "literal": "180"
+  },
+  {
+    "offset": 40117,
+    "end": 40164,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 40171,
+    "end": 40220,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 40236,
+    "end": 40289,
+    "cache": "na",
+    "key": "-6954",
+    "method": "oa",
+    "literal": "\"CFrame\""
+  },
+  {
+    "offset": 40307,
+    "end": 40352,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 40392,
+    "end": 40425,
+    "cache": "na",
+    "key": "-23458",
+    "method": "qa",
+    "literal": "120"
+  },
+  {
+    "offset": 40442,
+    "end": 40489,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 40498,
+    "end": 40545,
+    "cache": "ia",
+    "key": "18333",
+    "method": "ja",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 40554,
+    "end": 40610,
+    "cache": "na",
+    "key": "-13336",
+    "method": "oa",
+    "literal": "\"StoreEgg\""
+  },
+  {
+    "offset": 40669,
+    "end": 40720,
+    "cache": "ia",
+    "key": "18040",
+    "method": "ja",
+    "literal": "\"ipairs\""
+  },
+  {
+    "offset": 40830,
+    "end": 40862,
+    "cache": "na",
+    "key": "5777",
+    "method": "qa",
+    "literal": "68"
+  },
+  {
+    "offset": 40866,
+    "end": 40917,
+    "cache": "ia",
+    "key": "-15308",
+    "method": "ma",
+    "literal": "179"
+  },
+  {
+    "offset": 41032,
+    "end": 41088,
+    "cache": "ia",
+    "key": "-30471",
+    "method": "ja",
+    "literal": "\"WildEggs\""
+  },
+  {
+    "offset": 41104,
+    "end": 41136,
+    "cache": "ia",
+    "key": "-21345",
+    "method": "la",
+    "literal": "79"
+  },
+  {
+    "offset": 41140,
+    "end": 41173,
+    "cache": "ia",
+    "key": "-28127",
+    "method": "la",
+    "literal": "156"
+  },
+  {
+    "offset": 41204,
+    "end": 41243,
+    "cache": "ia",
+    "key": "8358",
+    "method": "ka",
+    "literal": "142"
+  },
+  {
+    "offset": 41273,
+    "end": 41327,
+    "cache": "na",
+    "key": "11717",
+    "method": "oa",
+    "literal": "\"BasePart\""
+  },
+  {
+    "offset": 41407,
+    "end": 41458,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 41465,
+    "end": 41514,
+    "cache": "na",
+    "key": "-26471",
+    "method": "oa",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 41524,
+    "end": 41573,
+    "cache": "ia",
+    "key": "23354",
+    "method": "ja",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 41577,
+    "end": 41626,
+    "cache": "na",
+    "key": "-27842",
+    "method": "oa",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 41635,
+    "end": 41697,
+    "cache": "ia",
+    "key": "-23017",
+    "method": "ja",
+    "literal": "\"krakenglory\""
+  },
+  {
+    "offset": 41743,
+    "end": 41794,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 41801,
+    "end": 41850,
+    "cache": "na",
+    "key": "-27842",
+    "method": "oa",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 41854,
+    "end": 41905,
+    "cache": "na",
+    "key": "-27560",
+    "method": "oa",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 41918,
+    "end": 41969,
+    "cache": "na",
+    "key": "10780",
+    "method": "oa",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 41978,
+    "end": 42027,
+    "cache": "na",
+    "key": "-26471",
+    "method": "oa",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 42029,
+    "end": 42098,
+    "cache": "ia",
+    "key": "-3920",
+    "method": "ja",
+    "literal": "\"adminabuseseraph\""
+  },
+  {
+    "offset": 42117,
+    "end": 42168,
+    "cache": "ia",
+    "key": "-21904",
+    "method": "ma",
+    "literal": "243"
+  },
+  {
+    "offset": 42204,
+    "end": 42258,
+    "cache": "na",
+    "key": "-23230",
+    "method": "oa",
+    "literal": "\"Vector3\""
+  },
+  {
+    "offset": 42269,
+    "end": 42314,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 42375,
+    "end": 42422,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 42429,
+    "end": 42476,
+    "cache": "ia",
+    "key": "18333",
+    "method": "ja",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 42511,
+    "end": 42562,
+    "cache": "ia",
+    "key": "18040",
+    "method": "ja",
+    "literal": "\"ipairs\""
+  },
+  {
+    "offset": 42666,
+    "end": 42705,
+    "cache": "na",
+    "key": "14700",
+    "method": "pa",
+    "literal": "106"
+  },
+  {
+    "offset": 42824,
+    "end": 42891,
+    "cache": "ia",
+    "key": "22615",
+    "method": "ja",
+    "literal": "\"ProximityPrompt\""
+  },
+  {
+    "offset": 42907,
+    "end": 42938,
+    "cache": "na",
+    "key": "32044",
+    "method": "qa",
+    "literal": "240"
+  },
+  {
+    "offset": 42989,
+    "end": 43045,
+    "cache": "na",
+    "key": "5305",
+    "method": "oa",
+    "literal": "\"Character\""
+  },
+  {
+    "offset": 43054,
+    "end": 43103,
+    "cache": "ia",
+    "key": "18908",
+    "method": "ma",
+    "literal": "104"
+  },
+  {
+    "offset": 43107,
+    "end": 43158,
+    "cache": "ia",
+    "key": "-3582",
+    "method": "ra",
+    "literal": "214"
+  },
+  {
+    "offset": 43198,
+    "end": 43267,
+    "cache": "ia",
+    "key": "-28901",
+    "method": "ja",
+    "literal": "\"KrakenGlory Egg\""
+  },
+  {
+    "offset": 43330,
+    "end": 43393,
+    "cache": "na",
+    "key": "-66",
+    "method": "oa",
+    "literal": "\"HumanoidRootPart\""
+  },
+  {
+    "offset": 43419,
+    "end": 43452,
+    "cache": "na",
+    "key": "-32006",
+    "method": "qa",
+    "literal": "137"
+  },
+  {
+    "offset": 43456,
+    "end": 43516,
+    "cache": "na",
+    "key": "9056",
+    "method": "sa",
+    "literal": "5"
+  },
+  {
+    "offset": 43579,
+    "end": 43632,
+    "cache": "ia",
+    "key": "-32265",
+    "method": "ra",
+    "literal": "68"
+  },
+  {
+    "offset": 43636,
+    "end": 43672,
+    "cache": "na",
+    "key": "17319",
+    "method": "pa",
+    "literal": "179"
+  },
+  {
+    "offset": 43684,
+    "end": 43735,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 43742,
+    "end": 43793,
+    "cache": "na",
+    "key": "12889",
+    "method": "oa",
+    "literal": "\"seraph\""
+  },
+  {
+    "offset": 43796,
+    "end": 43845,
+    "cache": "ia",
+    "key": "-15988",
+    "method": "ja",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 43853,
+    "end": 43887,
+    "cache": "ia",
+    "key": "-21904",
+    "method": "la",
+    "literal": "243"
+  },
+  {
+    "offset": 43915,
+    "end": 43966,
+    "cache": "ia",
+    "key": "18040",
+    "method": "ja",
+    "literal": "\"ipairs\""
+  },
+  {
+    "offset": 44120,
+    "end": 44171,
+    "cache": "na",
+    "key": "-6958",
+    "method": "ta",
+    "literal": "156"
+  },
+  {
+    "offset": 44217,
+    "end": 44277,
+    "cache": "na",
+    "key": "11582",
+    "method": "sa",
+    "literal": "211"
+  },
+  {
+    "offset": 44297,
+    "end": 44332,
+    "cache": "na",
+    "key": "2634",
+    "method": "pa",
+    "literal": "30"
+  },
+  {
+    "offset": 44354,
+    "end": 44403,
+    "cache": "ia",
+    "key": "-32265",
+    "method": "ma",
+    "literal": "68"
+  },
+  {
+    "offset": 44489,
+    "end": 44540,
+    "cache": "na",
+    "key": "10780",
+    "method": "oa",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 44549,
+    "end": 44584,
+    "cache": "ua",
+    "key": "-9832",
+    "method": "wa",
+    "literal": "216"
+  },
+  {
+    "offset": 44585,
+    "end": 44638,
+    "cache": "ia",
+    "key": "-27789",
+    "method": "ja",
+    "literal": "\"seraph\""
+  },
+  {
+    "offset": 44643,
+    "end": 44692,
+    "cache": "ia",
+    "key": "-15988",
+    "method": "ja",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 44712,
+    "end": 44763,
+    "cache": "na",
+    "key": "10780",
+    "method": "oa",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 44772,
+    "end": 44821,
+    "cache": "na",
+    "key": "-26471",
+    "method": "oa",
+    "literal": "\"find\""
+  },
+  {
+    "offset": 44828,
+    "end": 44877,
+    "cache": "na",
+    "key": "-27842",
+    "method": "oa",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 44881,
+    "end": 44932,
+    "cache": "na",
+    "key": "-27560",
+    "method": "oa",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 44945,
+    "end": 44996,
+    "cache": "ia",
+    "key": "22773",
+    "method": "ja",
+    "literal": "\"string\""
+  },
+  {
+    "offset": 45003,
+    "end": 45052,
+    "cache": "ia",
+    "key": "23354",
+    "method": "ja",
+    "literal": "\"lower\""
+  },
+  {
+    "offset": 45102,
+    "end": 45153,
+    "cache": "ia",
+    "key": "-28988",
+    "method": "ma",
+    "literal": "158"
+  },
+  {
+    "offset": 45241,
+    "end": 45275,
+    "cache": "na",
+    "key": "3520",
+    "method": "pa",
+    "literal": "132"
+  },
+  {
+    "offset": 45357,
+    "end": 45388,
+    "cache": "na",
+    "key": "11416",
+    "method": "qa",
+    "literal": "229"
+  },
+  {
+    "offset": 45425,
+    "end": 45456,
+    "cache": "na",
+    "key": "11416",
+    "method": "qa",
+    "literal": "229"
+  },
+  {
+    "offset": 45465,
+    "end": 45521,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 45567,
+    "end": 45626,
+    "cache": "na",
+    "key": "22105",
+    "method": "sa",
+    "literal": "194"
+  },
+  {
+    "offset": 45629,
+    "end": 45695,
+    "cache": "na",
+    "key": "-2424",
+    "method": "oa",
+    "literal": "\"CharacterAdded\""
+  },
+  {
+    "offset": 45734,
+    "end": 45790,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 45856,
+    "end": 45910,
+    "cache": "na",
+    "key": "11717",
+    "method": "oa",
+    "literal": "\"BasePart\""
+  },
+  {
+    "offset": 45929,
+    "end": 45980,
+    "cache": "ia",
+    "key": "4272",
+    "method": "ra",
+    "literal": "25"
+  },
+  {
+    "offset": 45984,
+    "end": 46018,
+    "cache": "ia",
+    "key": "-9717",
+    "method": "la",
+    "literal": "239"
+  },
+  {
+    "offset": 46030,
+    "end": 46077,
+    "cache": "na",
+    "key": "16282",
+    "method": "oa",
+    "literal": "\"math\""
+  },
+  {
+    "offset": 46089,
+    "end": 46140,
+    "cache": "na",
+    "key": "16332",
+    "method": "oa",
+    "literal": "\"random\""
+  },
+  {
+    "offset": 46162,
+    "end": 46213,
+    "cache": "na",
+    "key": "-22815",
+    "method": "oa",
+    "literal": "\"Model\""
+  },
+  {
+    "offset": 46246,
+    "end": 46284,
+    "cache": "ia",
+    "key": "-25313",
+    "method": "ka",
+    "literal": "197"
+  },
+  {
+    "offset": 46288,
+    "end": 46337,
+    "cache": "ia",
+    "key": "6985",
+    "method": "ra",
+    "literal": "103"
+  },
+  {
+    "offset": 46359,
+    "end": 46421,
+    "cache": "ia",
+    "key": "-26909",
+    "method": "ja",
+    "literal": "\"PrimaryPart\""
+  },
+  {
+    "offset": 46426,
+    "end": 46482,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 46514,
+    "end": 46570,
+    "cache": "na",
+    "key": "5305",
+    "method": "oa",
+    "literal": "\"Character\""
+  },
+  {
+    "offset": 46579,
+    "end": 46630,
+    "cache": "ia",
+    "key": "-29618",
+    "method": "ma",
+    "literal": "194"
+  },
+  {
+    "offset": 46634,
+    "end": 46669,
+    "cache": "ia",
+    "key": "1669",
+    "method": "ka",
+    "literal": "54"
+  },
+  {
+    "offset": 46728,
+    "end": 46781,
+    "cache": "na",
+    "key": "-6954",
+    "method": "oa",
+    "literal": "\"CFrame\""
+  },
+  {
+    "offset": 46788,
+    "end": 46833,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 46839,
+    "end": 46891,
+    "cache": "ia",
+    "key": "22477",
+    "method": "ja",
+    "literal": "\"Vector3\""
+  },
+  {
+    "offset": 46902,
+    "end": 46947,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 46981,
+    "end": 47034,
+    "cache": "na",
+    "key": "-6954",
+    "method": "oa",
+    "literal": "\"CFrame\""
+  },
+  {
+    "offset": 47036,
+    "end": 47098,
+    "cache": "na",
+    "key": "-26831",
+    "method": "sa",
+    "literal": "172"
+  },
+  {
+    "offset": 47125,
+    "end": 47178,
+    "cache": "ia",
+    "key": "21451",
+    "method": "ra",
+    "literal": "172"
+  },
+  {
+    "offset": 47207,
+    "end": 47239,
+    "cache": "na",
+    "key": "11403",
+    "method": "qa",
+    "literal": "239"
+  },
+  {
+    "offset": 47303,
+    "end": 47365,
+    "cache": "ia",
+    "key": "-26909",
+    "method": "ja",
+    "literal": "\"PrimaryPart\""
+  },
+  {
+    "offset": 47427,
+    "end": 47492,
+    "cache": "na",
+    "key": "-66",
+    "method": "oa",
+    "literal": "\"HumanoidRootPart\""
+  },
+  {
+    "offset": 47506,
+    "end": 47570,
+    "cache": "ia",
+    "key": "-15357",
+    "method": "ja",
+    "literal": "\"ActiveTokens\""
+  },
+  {
+    "offset": 47681,
+    "end": 47739,
+    "cache": "na",
+    "key": "2310",
+    "method": "sa",
+    "literal": "162"
+  },
+  {
+    "offset": 47743,
+    "end": 47776,
+    "cache": "na",
+    "key": "-26831",
+    "method": "qa",
+    "literal": "172"
+  },
+  {
+    "offset": 47842,
+    "end": 47893,
+    "cache": "ia",
+    "key": "-19074",
+    "method": "ma",
+    "literal": "130"
+  },
+  {
+    "offset": 49017,
+    "end": 49049,
+    "cache": "na",
+    "key": "-14550",
+    "method": "qa",
+    "literal": "54"
+  },
+  {
+    "offset": 49139,
+    "end": 49191,
+    "cache": "ia",
+    "key": "21431",
+    "method": "ja",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 49215,
+    "end": 49265,
+    "cache": "na",
+    "key": "3551",
+    "method": "oa",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 49287,
+    "end": 49336,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 49364,
+    "end": 49409,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 49441,
+    "end": 49488,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 49518,
+    "end": 49567,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 49663,
+    "end": 49704,
+    "cache": "na",
+    "key": "-30635",
+    "method": "pa",
+    "literal": "178"
+  },
+  {
+    "offset": 49708,
+    "end": 49747,
+    "cache": "na",
+    "key": "11403",
+    "method": "pa",
+    "literal": "239"
+  },
+  {
+    "offset": 49785,
+    "end": 49837,
+    "cache": "ia",
+    "key": "21431",
+    "method": "ja",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 49861,
+    "end": 49911,
+    "cache": "na",
+    "key": "3551",
+    "method": "oa",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 49923,
+    "end": 49972,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 50002,
+    "end": 50047,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 50075,
+    "end": 50122,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 50154,
+    "end": 50203,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 50205,
+    "end": 50237,
+    "cache": "ia",
+    "key": "11399",
+    "method": "la",
+    "literal": "232"
+  },
+  {
+    "offset": 50497,
+    "end": 50533,
+    "cache": "ia",
+    "key": "23528",
+    "method": "ka",
+    "literal": "154"
+  },
+  {
+    "offset": 50625,
+    "end": 50672,
+    "cache": "ia",
+    "key": "-502",
+    "method": "ra",
+    "literal": "253"
+  },
+  {
+    "offset": 50712,
+    "end": 50763,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 50782,
+    "end": 50829,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 50836,
+    "end": 50885,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 50906,
+    "end": 50947,
+    "cache": "ia",
+    "key": "-8521",
+    "method": "ka",
+    "literal": "155"
+  },
+  {
+    "offset": 50962,
+    "end": 51009,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 51028,
+    "end": 51077,
+    "cache": "na",
+    "key": "-30556",
+    "method": "oa",
+    "literal": "\"wait\""
+  },
+  {
+    "offset": 51173,
+    "end": 51222,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 51233,
+    "end": 51278,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 51308,
+    "end": 51383,
+    "cache": "ia",
+    "key": "20302",
+    "method": "ja",
+    "literal": "\"AbsoluteContentSize\""
+  },
+  {
+    "offset": 51404,
+    "end": 51451,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 51565,
+    "end": 51598,
+    "cache": "na",
+    "key": "-24252",
+    "method": "qa",
+    "literal": "243"
+  },
+  {
+    "offset": 51705,
+    "end": 51756,
+    "cache": "na",
+    "key": "-25753",
+    "method": "oa",
+    "literal": "\"pcall\""
+  },
+  {
+    "offset": 51777,
+    "end": 51809,
+    "cache": "na",
+    "key": "26067",
+    "method": "qa",
+    "literal": "113"
+  },
+  {
+    "offset": 51813,
+    "end": 51848,
+    "cache": "ia",
+    "key": "28880",
+    "method": "ka",
+    "literal": "33"
+  },
+  {
+    "offset": 51871,
+    "end": 51915,
+    "cache": "ia",
+    "key": "29765",
+    "method": "ja",
+    "literal": "\"ok\""
+  },
+  {
+    "offset": 51949,
+    "end": 51996,
+    "cache": "na",
+    "key": "19130",
+    "method": "oa",
+    "literal": "\"type\""
+  },
+  {
+    "offset": 52005,
+    "end": 52056,
+    "cache": "na",
+    "key": "-9853",
+    "method": "oa",
+    "literal": "\"table\""
+  },
+  {
+    "offset": 52101,
+    "end": 52152,
+    "cache": "ia",
+    "key": "11519",
+    "method": "ra",
+    "literal": "67"
+  },
+  {
+    "offset": 52173,
+    "end": 52224,
+    "cache": "na",
+    "key": "-4865",
+    "method": "oa",
+    "literal": "\"count\""
+  },
+  {
+    "offset": 52314,
+    "end": 52351,
+    "cache": "ia",
+    "key": "-15798",
+    "method": "ka",
+    "literal": "89"
+  },
+  {
+    "offset": 52361,
+    "end": 52412,
+    "cache": "ia",
+    "key": "-25080",
+    "method": "ja",
+    "literal": "\"count\""
+  },
+  {
+    "offset": 52421,
+    "end": 52452,
+    "cache": "na",
+    "key": "7388",
+    "method": "qa",
+    "literal": "141"
+  },
+  {
+    "offset": 52456,
+    "end": 52497,
+    "cache": "na",
+    "key": "-11318",
+    "method": "pa",
+    "literal": "93"
+  },
+  {
+    "offset": 52515,
+    "end": 52564,
+    "cache": "na",
+    "key": "27255",
+    "method": "oa",
+    "literal": "\"token\""
+  },
+  {
+    "offset": 52583,
+    "end": 52635,
+    "cache": "na",
+    "key": "22406",
+    "method": "oa",
+    "literal": "\"SellAll\""
+  },
+  {
+    "offset": 52658,
+    "end": 52707,
+    "cache": "ia",
+    "key": "4182",
+    "method": "ma",
+    "literal": "251"
+  },
+  {
+    "offset": 52755,
+    "end": 52806,
+    "cache": "ia",
+    "key": "20818",
+    "method": "ra",
+    "literal": "124"
+  },
+  {
+    "offset": 52809,
+    "end": 52858,
+    "cache": "ia",
+    "key": "25627",
+    "method": "ja",
+    "literal": "\"token\""
+  },
+  {
+    "offset": 52872,
+    "end": 52925,
+    "cache": "ia",
+    "key": "-27025",
+    "method": "ra",
+    "literal": "23"
+  },
+  {
+    "offset": 52966,
+    "end": 53002,
+    "cache": "na",
+    "key": "-3046",
+    "method": "pa",
+    "literal": "124"
+  },
+  {
+    "offset": 54090,
+    "end": 54131,
+    "cache": "na",
+    "key": "-13902",
+    "method": "pa",
+    "literal": "165"
+  },
+  {
+    "offset": 54180,
+    "end": 54234,
+    "cache": "ia",
+    "key": "-19150",
+    "method": "ja",
+    "literal": "\"CoreGui\""
+  },
+  {
+    "offset": 54239,
+    "end": 54288,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 54320,
+    "end": 54372,
+    "cache": "ia",
+    "key": "20702",
+    "method": "ja",
+    "literal": "\"Players\""
+  },
+  {
+    "offset": 54377,
+    "end": 54426,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 54462,
+    "end": 54511,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 54513,
+    "end": 54571,
+    "cache": "ia",
+    "key": "-11047",
+    "method": "ja",
+    "literal": "\"Workspace\""
+  },
+  {
+    "offset": 54624,
+    "end": 54693,
+    "cache": "ia",
+    "key": "1428",
+    "method": "ja",
+    "literal": "\"ReplicatedStorage\""
+  },
+  {
+    "offset": 54698,
+    "end": 54747,
+    "cache": "ia",
+    "key": "-15283",
+    "method": "ja",
+    "literal": "\"game\""
+  },
+  {
+    "offset": 54801,
+    "end": 54861,
+    "cache": "ia",
+    "key": "12020",
+    "method": "ja",
+    "literal": "\"LocalPlayer\""
+  },
+  {
+    "offset": 54907,
+    "end": 54986,
+    "cache": "ia",
+    "key": "23489",
+    "method": "ja",
+    "literal": "\"GamingSpiritScriptHub\""
+  },
+  {
+    "offset": 55005,
+    "end": 55037,
+    "cache": "ia",
+    "key": "4445",
+    "method": "la",
+    "literal": "254"
+  },
+  {
+    "offset": 55041,
+    "end": 55074,
+    "cache": "ia",
+    "key": "-25321",
+    "method": "la",
+    "literal": "131"
+  },
+  {
+    "offset": 55098,
+    "end": 55177,
+    "cache": "ia",
+    "key": "23489",
+    "method": "ja",
+    "literal": "\"GamingSpiritScriptHub\""
+  },
+  {
+    "offset": 55272,
+    "end": 55328,
+    "cache": "na",
+    "key": "-14725",
+    "method": "oa",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 55335,
+    "end": 55380,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 55382,
+    "end": 55433,
+    "cache": "na",
+    "key": "-8559",
+    "method": "oa",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 55445,
+    "end": 55494,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 55512,
+    "end": 55557,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 55578,
+    "end": 55625,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 55635,
+    "end": 55716,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 55722,
+    "end": 55782,
+    "cache": "ia",
+    "key": "31084",
+    "method": "ja",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 55788,
+    "end": 55839,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 55857,
+    "end": 55913,
+    "cache": "na",
+    "key": "-14725",
+    "method": "oa",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 55918,
+    "end": 55974,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 55977,
+    "end": 56022,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 56035,
+    "end": 56084,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 56097,
+    "end": 56142,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 56169,
+    "end": 56216,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 56226,
+    "end": 56275,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 56289,
+    "end": 56334,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 56357,
+    "end": 56413,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 56423,
+    "end": 56504,
+    "cache": "na",
+    "key": "28742",
+    "method": "oa",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 56510,
+    "end": 56559,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 56577,
+    "end": 56630,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 56641,
+    "end": 56693,
+    "cache": "na",
+    "key": "13147",
+    "method": "oa",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 56714,
+    "end": 56769,
+    "cache": "na",
+    "key": "28",
+    "method": "oa",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 56780,
+    "end": 56834,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 56844,
+    "end": 56893,
+    "cache": "na",
+    "key": "-23558",
+    "method": "oa",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 56898,
+    "end": 56945,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 56950,
+    "end": 57010,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 57013,
+    "end": 57060,
+    "cache": "na",
+    "key": "4713",
+    "method": "oa",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 57068,
+    "end": 57134,
+    "cache": "na",
+    "key": "16208",
+    "method": "oa",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 57139,
+    "end": 57188,
+    "cache": "na",
+    "key": "-27606",
+    "method": "oa",
+    "literal": "\"Left\""
+  },
+  {
+    "offset": 57191,
+    "end": 57257,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 57263,
+    "end": 57314,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 57324,
+    "end": 57378,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 57385,
+    "end": 57430,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 57432,
+    "end": 57493,
+    "cache": "na",
+    "key": "-29411",
+    "method": "oa",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 57525,
+    "end": 57557,
+    "cache": "ia",
+    "key": "11519",
+    "method": "la",
+    "literal": "67"
+  },
+  {
+    "offset": 57562,
+    "end": 57611,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 57620,
+    "end": 57665,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 57708,
+    "end": 57755,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 57765,
+    "end": 57814,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 57829,
+    "end": 57874,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 57907,
+    "end": 57963,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 57973,
+    "end": 58026,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 58040,
+    "end": 58094,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 58124,
+    "end": 58195,
+    "cache": "na",
+    "key": "-14389",
+    "method": "oa",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 58214,
+    "end": 58283,
+    "cache": "na",
+    "key": "-9510",
+    "method": "oa",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 58302,
+    "end": 58351,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 58366,
+    "end": 58417,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 58427,
+    "end": 58483,
+    "cache": "na",
+    "key": "-14725",
+    "method": "oa",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 58488,
+    "end": 58542,
+    "cache": "na",
+    "key": "28460",
+    "method": "oa",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 58545,
+    "end": 58590,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 58603,
+    "end": 58652,
+    "cache": "na",
+    "key": "-25940",
+    "method": "oa",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 58661,
+    "end": 58706,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 58722,
+    "end": 58784,
+    "cache": "na",
+    "key": "6304",
+    "method": "oa",
+    "literal": "\"CornerRadius\""
+  },
+  {
+    "offset": 58790,
+    "end": 58841,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 58879,
+    "end": 58950,
+    "cache": "na",
+    "key": "16482",
+    "method": "oa",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 59014,
+    "end": 59068,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 59073,
+    "end": 59131,
+    "cache": "ia",
+    "key": "-19487",
+    "method": "ja",
+    "literal": "\"ScreenGui\""
+  },
+  {
+    "offset": 59134,
+    "end": 59179,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 59188,
+    "end": 59267,
+    "cache": "ia",
+    "key": "23489",
+    "method": "ja",
+    "literal": "\"GamingSpiritScriptHub\""
+  },
+  {
+    "offset": 59269,
+    "end": 59316,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 59330,
+    "end": 59394,
+    "cache": "ia",
+    "key": "-13427",
+    "method": "ja",
+    "literal": "\"ResetOnSpawn\""
+  },
+  {
+    "offset": 59400,
+    "end": 59451,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 59461,
+    "end": 59515,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 59522,
+    "end": 59567,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 59569,
+    "end": 59620,
+    "cache": "ia",
+    "key": "-22181",
+    "method": "ja",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 59650,
+    "end": 59706,
+    "cache": "ia",
+    "key": "9165",
+    "method": "ja",
+    "literal": "\"MainFrame\""
+  },
+  {
+    "offset": 59717,
+    "end": 59764,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 59774,
+    "end": 59823,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 59834,
+    "end": 59879,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 59920,
+    "end": 59967,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 59977,
+    "end": 60026,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 60048,
+    "end": 60093,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 60127,
+    "end": 60183,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 60193,
+    "end": 60244,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 60256,
+    "end": 60310,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 60340,
+    "end": 60409,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 60428,
+    "end": 60495,
+    "cache": "ia",
+    "key": "13496",
+    "method": "ja",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 60517,
+    "end": 60570,
+    "cache": "ia",
+    "key": "-31730",
+    "method": "ja",
+    "literal": "\"Active\""
+  },
+  {
+    "offset": 60585,
+    "end": 60641,
+    "cache": "ia",
+    "key": "29787",
+    "method": "ja",
+    "literal": "\"Draggable\""
+  },
+  {
+    "offset": 60656,
+    "end": 60707,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 60717,
+    "end": 60771,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 60776,
+    "end": 60830,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 60833,
+    "end": 60878,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 60891,
+    "end": 60940,
+    "cache": "ia",
+    "key": "-20051",
+    "method": "ja",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 60951,
+    "end": 60996,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 61010,
+    "end": 61074,
+    "cache": "ia",
+    "key": "-29564",
+    "method": "ja",
+    "literal": "\"CornerRadius\""
+  },
+  {
+    "offset": 61080,
+    "end": 61131,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 61149,
+    "end": 61203,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 61208,
+    "end": 61264,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 61267,
+    "end": 61312,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 61321,
+    "end": 61380,
+    "cache": "ia",
+    "key": "26253",
+    "method": "ja",
+    "literal": "\"TitleLabel\""
+  },
+  {
+    "offset": 61382,
+    "end": 61429,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 61439,
+    "end": 61488,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 61497,
+    "end": 61542,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 61574,
+    "end": 61621,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 61631,
+    "end": 61680,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 61689,
+    "end": 61734,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 61762,
+    "end": 61818,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 61828,
+    "end": 61909,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 61915,
+    "end": 61975,
+    "cache": "ia",
+    "key": "-2576",
+    "method": "ja",
+    "literal": "\"RIDE A FISH\""
+  },
+  {
+    "offset": 61977,
+    "end": 62024,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 62034,
+    "end": 62085,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 62092,
+    "end": 62146,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 62172,
+    "end": 62231,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 62242,
+    "end": 62296,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 62306,
+    "end": 62355,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 62360,
+    "end": 62407,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 62412,
+    "end": 62472,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 62475,
+    "end": 62522,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 62530,
+    "end": 62596,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 62601,
+    "end": 62650,
+    "cache": "ia",
+    "key": "-10313",
+    "method": "ja",
+    "literal": "\"Left\""
+  },
+  {
+    "offset": 62653,
+    "end": 62719,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 62725,
+    "end": 62776,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 62794,
+    "end": 62848,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 62855,
+    "end": 62900,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 62902,
+    "end": 62963,
+    "cache": "ia",
+    "key": "-31116",
+    "method": "ja",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 62993,
+    "end": 63055,
+    "cache": "ia",
+    "key": "-10867",
+    "method": "ja",
+    "literal": "\"MinimizeBtn\""
+  },
+  {
+    "offset": 63066,
+    "end": 63113,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 63123,
+    "end": 63172,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 63183,
+    "end": 63228,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 63264,
+    "end": 63311,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 63321,
+    "end": 63370,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 63387,
+    "end": 63432,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 63465,
+    "end": 63521,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 63531,
+    "end": 63582,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 63589,
+    "end": 63643,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 63679,
+    "end": 63748,
+    "cache": "ia",
+    "key": "5319",
+    "method": "ja",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 63767,
+    "end": 63834,
+    "cache": "ia",
+    "key": "13496",
+    "method": "ja",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 63854,
+    "end": 63901,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 63911,
+    "end": 63962,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 63973,
+    "end": 64027,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 64057,
+    "end": 64116,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 64136,
+    "end": 64190,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 64200,
+    "end": 64249,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 64254,
+    "end": 64301,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 64306,
+    "end": 64366,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 64378,
+    "end": 64425,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 64440,
+    "end": 64491,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 64509,
+    "end": 64563,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 64570,
+    "end": 64615,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 64617,
+    "end": 64671,
+    "cache": "ia",
+    "key": "17523",
+    "method": "ja",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 64683,
+    "end": 64732,
+    "cache": "ia",
+    "key": "-20051",
+    "method": "ja",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 64743,
+    "end": 64788,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 64802,
+    "end": 64866,
+    "cache": "ia",
+    "key": "-29564",
+    "method": "ja",
+    "literal": "\"CornerRadius\""
+  },
+  {
+    "offset": 64872,
+    "end": 64923,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 64941,
+    "end": 64995,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 65000,
+    "end": 65068,
+    "cache": "ia",
+    "key": "-30335",
+    "method": "ja",
+    "literal": "\"ScrollingFrame\""
+  },
+  {
+    "offset": 65071,
+    "end": 65116,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 65147,
+    "end": 65214,
+    "cache": "ia",
+    "key": "-2351",
+    "method": "ja",
+    "literal": "\"ScrollContainer\""
+  },
+  {
+    "offset": 65225,
+    "end": 65272,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 65282,
+    "end": 65331,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 65356,
+    "end": 65401,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 65425,
+    "end": 65472,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 65482,
+    "end": 65531,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 65544,
+    "end": 65589,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 65624,
+    "end": 65680,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 65699,
+    "end": 65780,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 65799,
+    "end": 65866,
+    "cache": "ia",
+    "key": "13496",
+    "method": "ja",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 65885,
+    "end": 65959,
+    "cache": "ia",
+    "key": "31065",
+    "method": "ja",
+    "literal": "\"ScrollBarThickness\""
+  },
+  {
+    "offset": 65969,
+    "end": 66018,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 66023,
+    "end": 66087,
+    "cache": "ia",
+    "key": "5195",
+    "method": "ja",
+    "literal": "\"AutomaticSize\""
+  },
+  {
+    "offset": 66105,
+    "end": 66180,
+    "cache": "ia",
+    "key": "16282",
+    "method": "ja",
+    "literal": "\"AutomaticCanvasSize\""
+  },
+  {
+    "offset": 66190,
+    "end": 66239,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 66248,
+    "end": 66293,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 66329,
+    "end": 66386,
+    "cache": "ia",
+    "key": "1832",
+    "method": "ja",
+    "literal": "\"CanvasSize\""
+  },
+  {
+    "offset": 66401,
+    "end": 66452,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 66470,
+    "end": 66524,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 66531,
+    "end": 66576,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 66578,
+    "end": 66640,
+    "cache": "ia",
+    "key": "25305",
+    "method": "ja",
+    "literal": "\"UIListLayout\""
+  },
+  {
+    "offset": 66648,
+    "end": 66699,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 66717,
+    "end": 66766,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 66771,
+    "end": 66829,
+    "cache": "ia",
+    "key": "-31011",
+    "method": "ja",
+    "literal": "\"SortOrder\""
+  },
+  {
+    "offset": 66834,
+    "end": 66894,
+    "cache": "ia",
+    "key": "31084",
+    "method": "ja",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 66897,
+    "end": 66955,
+    "cache": "ia",
+    "key": "-31011",
+    "method": "ja",
+    "literal": "\"SortOrder\""
+  },
+  {
+    "offset": 66965,
+    "end": 67014,
+    "cache": "ia",
+    "key": "-20051",
+    "method": "ja",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 67027,
+    "end": 67072,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 67083,
+    "end": 67129,
+    "cache": "ia",
+    "key": "160",
+    "method": "ja",
+    "literal": "\"Padding\""
+  },
+  {
+    "offset": 67139,
+    "end": 67193,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 67198,
+    "end": 67254,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 67257,
+    "end": 67302,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 67333,
+    "end": 67395,
+    "cache": "ia",
+    "key": "-5513",
+    "method": "ja",
+    "literal": "\"FooterLabel\""
+  },
+  {
+    "offset": 67406,
+    "end": 67453,
+    "cache": "ia",
+    "key": "7227",
+    "method": "ja",
+    "literal": "\"Name\""
+  },
+  {
+    "offset": 67463,
+    "end": 67512,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 67525,
+    "end": 67570,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 67603,
+    "end": 67650,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 67660,
+    "end": 67709,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 67716,
+    "end": 67761,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 67802,
+    "end": 67858,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 67877,
+    "end": 67958,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 67964,
+    "end": 68052,
+    "cache": "ia",
+    "key": "-20417",
+    "method": "ja",
+    "literal": "\"YOUTUBE: SPIRITUAL GAMING\""
+  },
+  {
+    "offset": 68063,
+    "end": 68110,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 68120,
+    "end": 68171,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 68183,
+    "end": 68237,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 68267,
+    "end": 68326,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 68346,
+    "end": 68400,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 68410,
+    "end": 68459,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 68464,
+    "end": 68511,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 68516,
+    "end": 68576,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 68588,
+    "end": 68635,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 68650,
+    "end": 68701,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 68766,
+    "end": 68835,
+    "cache": "ia",
+    "key": "3956",
+    "method": "ja",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 68879,
+    "end": 68933,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 68938,
+    "end": 68989,
+    "cache": "ia",
+    "key": "-22181",
+    "method": "ja",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 68992,
+    "end": 69037,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 69050,
+    "end": 69099,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 69117,
+    "end": 69162,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 69183,
+    "end": 69230,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 69240,
+    "end": 69321,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 69327,
+    "end": 69387,
+    "cache": "ia",
+    "key": "31084",
+    "method": "ja",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 69393,
+    "end": 69444,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 69462,
+    "end": 69516,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 69523,
+    "end": 69568,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 69570,
+    "end": 69626,
+    "cache": "ia",
+    "key": "19954",
+    "method": "ja",
+    "literal": "\"TextLabel\""
+  },
+  {
+    "offset": 69638,
+    "end": 69687,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 69700,
+    "end": 69745,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 69772,
+    "end": 69819,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 69829,
+    "end": 69878,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 69887,
+    "end": 69932,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 69960,
+    "end": 70016,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 70026,
+    "end": 70107,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 70113,
+    "end": 70174,
+    "cache": "ia",
+    "key": "-9877",
+    "method": "ja",
+    "literal": "\"AUTO STEAL\""
+  },
+  {
+    "offset": 70176,
+    "end": 70223,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 70233,
+    "end": 70284,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 70295,
+    "end": 70349,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 70370,
+    "end": 70429,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 70440,
+    "end": 70494,
+    "cache": "ia",
+    "key": "-845",
+    "method": "ja",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 70504,
+    "end": 70553,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 70558,
+    "end": 70605,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 70610,
+    "end": 70670,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 70673,
+    "end": 70720,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 70728,
+    "end": 70794,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 70799,
+    "end": 70848,
+    "cache": "ia",
+    "key": "-10313",
+    "method": "ja",
+    "literal": "\"Left\""
+  },
+  {
+    "offset": 70851,
+    "end": 70917,
+    "cache": "ia",
+    "key": "14329",
+    "method": "ja",
+    "literal": "\"TextXAlignment\""
+  },
+  {
+    "offset": 70923,
+    "end": 70974,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 70984,
+    "end": 71038,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 71043,
+    "end": 71104,
+    "cache": "ia",
+    "key": "-31116",
+    "method": "ja",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 71107,
+    "end": 71152,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 71187,
+    "end": 71236,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 71245,
+    "end": 71290,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 71333,
+    "end": 71380,
+    "cache": "ia",
+    "key": "-2334",
+    "method": "ja",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 71390,
+    "end": 71439,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 71454,
+    "end": 71499,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 71534,
+    "end": 71590,
+    "cache": "na",
+    "key": "-16016",
+    "method": "oa",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 71600,
+    "end": 71653,
+    "cache": "na",
+    "key": "-6029",
+    "method": "oa",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 71660,
+    "end": 71714,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 71748,
+    "end": 71819,
+    "cache": "na",
+    "key": "-14389",
+    "method": "oa",
+    "literal": "\"BackgroundColor3\""
+  },
+  {
+    "offset": 71838,
+    "end": 71907,
+    "cache": "na",
+    "key": "-9510",
+    "method": "oa",
+    "literal": "\"BorderSizePixel\""
+  },
+  {
+    "offset": 71913,
+    "end": 71958,
+    "cache": "na",
+    "key": "14964",
+    "method": "oa",
+    "literal": "\"\\226\\150\\188\""
+  },
+  {
+    "offset": 71969,
+    "end": 72018,
+    "cache": "na",
+    "key": "-30928",
+    "method": "oa",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 72028,
+    "end": 72079,
+    "cache": "ia",
+    "key": "28799",
+    "method": "ja",
+    "literal": "\"Color3\""
+  },
+  {
+    "offset": 72086,
+    "end": 72140,
+    "cache": "ia",
+    "key": "-11405",
+    "method": "ja",
+    "literal": "\"fromRGB\""
+  },
+  {
+    "offset": 72175,
+    "end": 72234,
+    "cache": "ia",
+    "key": "23866",
+    "method": "ja",
+    "literal": "\"TextColor3\""
+  },
+  {
+    "offset": 72254,
+    "end": 72310,
+    "cache": "na",
+    "key": "-9355",
+    "method": "oa",
+    "literal": "\"TextSize\""
+  },
+  {
+    "offset": 72320,
+    "end": 72369,
+    "cache": "ia",
+    "key": "-15126",
+    "method": "ja",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 72374,
+    "end": 72421,
+    "cache": "na",
+    "key": "4713",
+    "method": "oa",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 72426,
+    "end": 72486,
+    "cache": "ia",
+    "key": "4333",
+    "method": "ja",
+    "literal": "\"LuckiestGuy\""
+  },
+  {
+    "offset": 72498,
+    "end": 72545,
+    "cache": "ia",
+    "key": "19415",
+    "method": "ja",
+    "literal": "\"Font\""
+  },
+  {
+    "offset": 72560,
+    "end": 72611,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 72621,
+    "end": 72677,
+    "cache": "na",
+    "key": "-14725",
+    "method": "oa",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 72682,
+    "end": 72736,
+    "cache": "na",
+    "key": "28460",
+    "method": "oa",
+    "literal": "\"UICorner\""
+  },
+  {
+    "offset": 72739,
+    "end": 72784,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 72797,
+    "end": 72846,
+    "cache": "na",
+    "key": "-25940",
+    "method": "oa",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 72859,
+    "end": 72904,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 72915,
+    "end": 72979,
+    "cache": "ia",
+    "key": "-29564",
+    "method": "ja",
+    "literal": "\"CornerRadius\""
+  },
+  {
+    "offset": 72985,
+    "end": 73036,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 73054,
+    "end": 73108,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 73115,
+    "end": 73160,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 73162,
+    "end": 73213,
+    "cache": "na",
+    "key": "-8559",
+    "method": "oa",
+    "literal": "\"Frame\""
+  },
+  {
+    "offset": 73247,
+    "end": 73296,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 73309,
+    "end": 73354,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 73386,
+    "end": 73433,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 73452,
+    "end": 73533,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 73556,
+    "end": 73606,
+    "cache": "na",
+    "key": "3551",
+    "method": "oa",
+    "literal": "\"Visible\""
+  },
+  {
+    "offset": 73625,
+    "end": 73685,
+    "cache": "ia",
+    "key": "31084",
+    "method": "ja",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 73700,
+    "end": 73751,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 73769,
+    "end": 73823,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 73830,
+    "end": 73875,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 73877,
+    "end": 73939,
+    "cache": "na",
+    "key": "27437",
+    "method": "oa",
+    "literal": "\"UIListLayout\""
+  },
+  {
+    "offset": 73978,
+    "end": 74029,
+    "cache": "ia",
+    "key": "17854",
+    "method": "ja",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 74047,
+    "end": 74096,
+    "cache": "na",
+    "key": "-23558",
+    "method": "oa",
+    "literal": "\"Enum\""
+  },
+  {
+    "offset": 74101,
+    "end": 74159,
+    "cache": "na",
+    "key": "-17957",
+    "method": "oa",
+    "literal": "\"SortOrder\""
+  },
+  {
+    "offset": 74164,
+    "end": 74224,
+    "cache": "na",
+    "key": "-524",
+    "method": "oa",
+    "literal": "\"LayoutOrder\""
+  },
+  {
+    "offset": 74236,
+    "end": 74294,
+    "cache": "ia",
+    "key": "-31011",
+    "method": "ja",
+    "literal": "\"SortOrder\""
+  },
+  {
+    "offset": 74304,
+    "end": 74353,
+    "cache": "ia",
+    "key": "-20051",
+    "method": "ja",
+    "literal": "\"UDim\""
+  },
+  {
+    "offset": 74362,
+    "end": 74407,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 74432,
+    "end": 74486,
+    "cache": "na",
+    "key": "-7694",
+    "method": "oa",
+    "literal": "\"Padding\""
+  },
+  {
+    "offset": 74543,
+    "end": 74620,
+    "cache": "na",
+    "key": "-28034",
+    "method": "oa",
+    "literal": "\"AbsoluteContentSize\""
+  },
+  {
+    "offset": 74694,
+    "end": 74755,
+    "cache": "na",
+    "key": "-7161",
+    "method": "oa",
+    "literal": "\"Trench Egg\""
+  },
+  {
+    "offset": 74759,
+    "end": 74825,
+    "cache": "na",
+    "key": "32712",
+    "method": "oa",
+    "literal": "\"AzureCrown Egg\""
+  },
+  {
+    "offset": 74826,
+    "end": 74882,
+    "cache": "na",
+    "key": "-22337",
+    "method": "oa",
+    "literal": "\"Deep Egg\""
+  },
+  {
+    "offset": 74883,
+    "end": 74937,
+    "cache": "na",
+    "key": "3555",
+    "method": "oa",
+    "literal": "\"Abyss Egg\""
+  },
+  {
+    "offset": 74938,
+    "end": 75014,
+    "cache": "na",
+    "key": "-30112",
+    "method": "oa",
+    "literal": "\"AmethystSpiral Egg\""
+  },
+  {
+    "offset": 75015,
+    "end": 75077,
+    "cache": "na",
+    "key": "-29241",
+    "method": "oa",
+    "literal": "\"Eternal Egg\""
+  },
+  {
+    "offset": 75078,
+    "end": 75144,
+    "cache": "ia",
+    "key": "6727",
+    "method": "ja",
+    "literal": "\"SolarOrbit Egg\""
+  },
+  {
+    "offset": 75145,
+    "end": 75211,
+    "cache": "ia",
+    "key": "-26986",
+    "method": "ja",
+    "literal": "\"Sovereign Egg\""
+  },
+  {
+    "offset": 75212,
+    "end": 75278,
+    "cache": "na",
+    "key": "-18150",
+    "method": "oa",
+    "literal": "\"Celestial Egg\""
+  },
+  {
+    "offset": 75279,
+    "end": 75335,
+    "cache": "ia",
+    "key": "24644",
+    "method": "ja",
+    "literal": "\"Coral Egg\""
+  },
+  {
+    "offset": 75336,
+    "end": 75395,
+    "cache": "ia",
+    "key": "32675",
+    "method": "ja",
+    "literal": "\"Spikey Egg\""
+  },
+  {
+    "offset": 75396,
+    "end": 75450,
+    "cache": "na",
+    "key": "-3382",
+    "method": "oa",
+    "literal": "\"Reef Egg\""
+  },
+  {
+    "offset": 75451,
+    "end": 75512,
+    "cache": "na",
+    "key": "-11579",
+    "method": "oa",
+    "literal": "\"Common Egg\""
+  },
+  {
+    "offset": 75513,
+    "end": 75586,
+    "cache": "na",
+    "key": "-14788",
+    "method": "oa",
+    "literal": "\"GlacialSpiral Egg\""
+  },
+  {
+    "offset": 75587,
+    "end": 75651,
+    "cache": "na",
+    "key": "28766",
+    "method": "oa",
+    "literal": "\"CoralReef Egg\""
+  },
+  {
+    "offset": 75652,
+    "end": 75710,
+    "cache": "na",
+    "key": "-12548",
+    "method": "oa",
+    "literal": "\"Tidal Egg\""
+  },
+  {
+    "offset": 75837,
+    "end": 75904,
+    "cache": "na",
+    "key": "-2885",
+    "method": "oa",
+    "literal": "\"KrakenGlory Egg\""
+  },
+  {
+    "offset": 75905,
+    "end": 75965,
+    "cache": "na",
+    "key": "32585",
+    "method": "oa",
+    "literal": "\"Inferno Egg\""
+  },
+  {
+    "offset": 75966,
+    "end": 76027,
+    "cache": "na",
+    "key": "-26908",
+    "method": "oa",
+    "literal": "\"Seraph Egg\""
+  },
+  {
+    "offset": 76028,
+    "end": 76086,
+    "cache": "ia",
+    "key": "-26091",
+    "method": "ja",
+    "literal": "\"Mamba Egg\""
+  },
+  {
+    "offset": 76168,
+    "end": 76221,
+    "cache": "na",
+    "key": "-12607",
+    "method": "oa",
+    "literal": "\"ipairs\""
+  },
+  {
+    "offset": 76275,
+    "end": 76314,
+    "cache": "na",
+    "key": "23074",
+    "method": "pa",
+    "literal": "36"
+  },
+  {
+    "offset": 76318,
+    "end": 76350,
+    "cache": "na",
+    "key": "-3327",
+    "method": "qa",
+    "literal": "255"
+  },
+  {
+    "offset": 76465,
+    "end": 76536,
+    "cache": "na",
+    "key": "16482",
+    "method": "oa",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 76569,
+    "end": 76623,
+    "cache": "ia",
+    "key": "25066",
+    "method": "ja",
+    "literal": "\"Instance\""
+  },
+  {
+    "offset": 76628,
+    "end": 76689,
+    "cache": "ia",
+    "key": "-31116",
+    "method": "ja",
+    "literal": "\"TextButton\""
+  },
+  {
+    "offset": 76692,
+    "end": 76737,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 76750,
+    "end": 76799,
+    "cache": "na",
+    "key": "6280",
+    "method": "oa",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 76810,
+    "end": 76855,
+    "cache": "na",
+    "key": "7649",
+    "method": "oa",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 76883,
+    "end": 76930,
+    "cache": "na",
+    "key": "24715",
+    "method": "oa",
+    "literal": "\"Size\""
+  },
+  {
+    "offset": 76940,
+    "end": 76989,
+    "cache": "ia",
+    "key": "8102",
+    "method": "ja",
+    "literal": "\"UDim2\""
+  },
+  {
+    "offset": 76996,
+    "end": 77041,
+    "cache": "ia",
+    "key": "17038",
+    "method": "ja",
+    "literal": "\"new\""
+  },
+  {
+    "offset": 77071,
+    "end": 77127,
+    "cache": "ia",
+    "key": "-17251",
+    "method": "ja",
+    "literal": "\"Position\""
+  },
+  {
+    "offset": 77137,
+    "end": 77218,
+    "cache": "ia",
+    "key": "8580",
+    "method": "ja",
+    "literal": "\"BackgroundTransparency\""
+  },
+  {
+    "offset": 77228,
+    "end": 77275,
+    "cache": "ia",
+    "key": "15482",
+    "method": "ja",
+    "literal": "\"Text\""
+  },
+  {
+    "offset": 77281,
+    "end": 77332,
+    "cache": "na",
+    "key": "23192",
+    "method": "oa",
+    "literal": "\"Parent\""
+  },
+  {
+    "offset": 77342,
+    "end": 77413,
+    "cache": "na",
+    "key": "16482",
+    "method": "oa",
+    "literal": "\"MouseButton1Click\""
+  },
+  {
+    "offset": 77445,
+    "end": 77492,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 77512,
+    "end": 77563,
+    "cache": "ia",
+    "key": "-12959",
+    "method": "ja",
+    "literal": "\"spawn\""
+  },
+  {
+    "offset": 77576,
+    "end": 77642,
+    "cache": "ia",
+    "key": "19185",
+    "method": "ja",
+    "literal": "\"COLLECT TOKENS\""
+  },
+  {
+    "offset": 77683,
+    "end": 77730,
+    "cache": "ia",
+    "key": "11735",
+    "method": "ja",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 77737,
+    "end": 77788,
+    "cache": "ia",
+    "key": "-12959",
+    "method": "ja",
+    "literal": "\"spawn\""
+  },
+  {
+    "offset": 77812,
+    "end": 77870,
+    "cache": "ia",
+    "key": "510",
+    "method": "ja",
+    "literal": "\"AUTO REBIRTH\""
+  },
+  {
+    "offset": 77911,
+    "end": 77958,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 77965,
+    "end": 78014,
+    "cache": "na",
+    "key": "-3341",
+    "method": "oa",
+    "literal": "\"spawn\""
+  },
+  {
+    "offset": 78034,
+    "end": 78088,
+    "cache": "ia",
+    "key": "20437",
+    "method": "ja",
+    "literal": "\"SELL ALL\""
+  },
+  {
+    "offset": 78131,
+    "end": 78178,
+    "cache": "na",
+    "key": "14780",
+    "method": "oa",
+    "literal": "\"task\""
+  },
+  {
+    "offset": 78194,
+    "end": 78243,
+    "cache": "na",
+    "key": "-3341",
+    "method": "oa",
+    "literal": "\"spawn\""
+  }
+]

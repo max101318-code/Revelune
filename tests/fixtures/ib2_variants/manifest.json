@@ -1,0 +1,25 @@
+{
+  "fixtures": [
+    {
+      "name": "classic-test.lua",
+      "bytes": 5017,
+      "sha256": "305edaeea09ae4fe892e6f51c807cbed97006c00d819b845f8c6e427d90f2861",
+      "answer_path_in_vendor": "decompiler-tools/2-deobfuscators/IronbrewDeobfuscator/src/Samples/Classic/deob_output/test.out.lua",
+      "answer_sha256": "58b85281341cf45d0b796a3ae2a72bcaa9bc37ebbaa05467b5035e0f98cfa45d"
+    },
+    {
+      "name": "nonmin-test.lua",
+      "bytes": 11492,
+      "sha256": "f81285584a4688ddd2e7ea14d2b9908ec774891917a57f3f30d28f42bb09d1b8",
+      "answer_path_in_vendor": "decompiler-tools/2-deobfuscators/IronbrewDeobfuscator/src/Samples/NonMinified/deob_output/test.out.lua",
+      "answer_sha256": null
+    },
+    {
+      "name": "nonmin-cflow.lua",
+      "bytes": 14153,
+      "sha256": "5f875ae29b9db9127211ef2597ec7089319d2ae379e8a6026af1cb7d80471e81",
+      "answer_path_in_vendor": "decompiler-tools/2-deobfuscators/IronbrewDeobfuscator/src/Samples/NonMinified/deob_output/cflow.out.lua",
+      "answer_sha256": "848ed6a5698ae37bf2c498663df0a38bbae8133bc7776d11596d92f19a29d12e"
+    }
+  ]
+}

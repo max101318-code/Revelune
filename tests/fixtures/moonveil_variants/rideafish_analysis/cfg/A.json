@@ -1,0 +1,711 @@
+{
+  "var": "i",
+  "start": 113,
+  "prefix": [
+    {
+      "type": "LocalStatement",
+      "variables": [
+        {
+          "type": "Identifier",
+          "name": "d"
+        },
+        {
+          "type": "Identifier",
+          "name": "b"
+        },
+        {
+          "type": "Identifier",
+          "name": "e"
+        },
+        {
+          "type": "Identifier",
+          "name": "h"
+        },
+        {
+          "type": "Identifier",
+          "name": "f"
+        },
+        {
+          "type": "Identifier",
+          "name": "j"
+        }
+      ],
+      "init": []
+    }
+  ],
+  "nodes": {
+    "113": {
+      "stmts": [
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            },
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 3,
+                    "raw": "3"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 2,
+                  "raw": "2"
+                }
+              },
+              "index": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 3,
+                    "raw": "3"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 3,
+                  "raw": "3"
+                }
+              }
+            },
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 1,
+                    "raw": "1"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 2,
+                  "raw": "2"
+                }
+              },
+              "index": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 1,
+                    "raw": "1"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 3,
+                  "raw": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "e"
+            },
+            {
+              "type": "Identifier",
+              "name": "j"
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            },
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "h"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "j"
+              },
+              "index": {
+                "type": "Identifier",
+                "name": "e"
+              }
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "f"
+            }
+          ],
+          "init": [
+            {
+              "type": "UnaryExpression",
+              "operator": "not",
+              "argument": {
+                "type": "Identifier",
+                "name": "h"
+              }
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "b"
+              },
+              "index": {
+                "type": "Identifier",
+                "name": "d"
+              }
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "f"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "f"
+            },
+            {
+              "type": "Identifier",
+              "name": "d"
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "e"
+            },
+            {
+              "type": "Identifier",
+              "name": "j"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "d"
+              },
+              "index": {
+                "type": "Identifier",
+                "name": "f"
+              }
+            }
+          ]
+        },
+        {
+          "type": "LocalStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "__mv_branch_113"
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ]
+        }
+      ],
+      "term": {
+        "cond": {
+          "type": "Identifier",
+          "name": "__mv_branch_113"
+        },
+        "yes": {
+          "goto": 177
+        },
+        "no": {
+          "goto": 130
+        }
+      }
+    },
+    "130": {
+      "stmts": [
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "f"
+            },
+            {
+              "type": "Identifier",
+              "name": "b"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "MemberExpression",
+                "indexer": ".",
+                "identifier": {
+                  "type": "Identifier",
+                  "name": "_"
+                },
+                "base": {
+                  "type": "Identifier",
+                  "name": "c"
+                }
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "Color3",
+                "raw": "\"Color3\"",
+                "inParens": true
+              }
+            },
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 2,
+                    "raw": "2"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 2,
+                  "raw": "2"
+                }
+              },
+              "index": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 2,
+                    "raw": "2"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 3,
+                  "raw": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            },
+            {
+              "type": "Identifier",
+              "name": "f"
+            },
+            {
+              "type": "Identifier",
+              "name": "h"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "f"
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "fromRGB",
+                "raw": "\"fromRGB\"",
+                "inParens": true
+              }
+            },
+            {
+              "type": "NumericLiteral",
+              "value": 200,
+              "raw": "200"
+            },
+            {
+              "type": "NumericLiteral",
+              "value": 50,
+              "raw": "0x32"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "j"
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "h"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            }
+          ],
+          "init": [
+            {
+              "type": "CallExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "d"
+              },
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "f"
+                },
+                {
+                  "type": "Identifier",
+                  "name": "h"
+                },
+                {
+                  "type": "Identifier",
+                  "name": "j"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "b"
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "BackgroundColor3",
+                "raw": "\"BackgroundColor3\"",
+                "inParens": true
+              }
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            }
+          ]
+        }
+      ],
+      "term": {
+        "goto": 9
+      }
+    },
+    "9": {
+      "stmts": [
+        {
+          "type": "ReturnStatement",
+          "arguments": []
+        }
+      ],
+      "term": {
+        "return": true
+      }
+    },
+    "177": {
+      "stmts": [
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "b"
+            },
+            {
+              "type": "Identifier",
+              "name": "f"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 2,
+                    "raw": "2"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 2,
+                  "raw": "2"
+                }
+              },
+              "index": {
+                "type": "IndexExpression",
+                "base": {
+                  "type": "IndexExpression",
+                  "base": {
+                    "type": "Identifier",
+                    "name": "g"
+                  },
+                  "index": {
+                    "type": "NumericLiteral",
+                    "value": 2,
+                    "raw": "2"
+                  }
+                },
+                "index": {
+                  "type": "NumericLiteral",
+                  "value": 3,
+                  "raw": "3"
+                }
+              }
+            },
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "MemberExpression",
+                "indexer": ".",
+                "identifier": {
+                  "type": "Identifier",
+                  "name": "_"
+                },
+                "base": {
+                  "type": "Identifier",
+                  "name": "c"
+                }
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "Color3",
+                "raw": "\"Color3\"",
+                "inParens": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            },
+            {
+              "type": "Identifier",
+              "name": "f"
+            },
+            {
+              "type": "Identifier",
+              "name": "h"
+            }
+          ],
+          "init": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "f"
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "fromRGB",
+                "raw": "\"fromRGB\"",
+                "inParens": true
+              }
+            },
+            {
+              "type": "NumericLiteral",
+              "value": 50,
+              "raw": "0x32"
+            },
+            {
+              "type": "NumericLiteral",
+              "value": 200,
+              "raw": "200"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "j"
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "f"
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            }
+          ],
+          "init": [
+            {
+              "type": "CallExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "d"
+              },
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "f"
+                },
+                {
+                  "type": "Identifier",
+                  "name": "h"
+                },
+                {
+                  "type": "Identifier",
+                  "name": "j"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "AssignmentStatement",
+          "variables": [
+            {
+              "type": "IndexExpression",
+              "base": {
+                "type": "Identifier",
+                "name": "b"
+              },
+              "index": {
+                "type": "StringLiteral",
+                "value": "BackgroundColor3",
+                "raw": "\"BackgroundColor3\"",
+                "inParens": true
+              }
+            }
+          ],
+          "init": [
+            {
+              "type": "Identifier",
+              "name": "d"
+            }
+          ]
+        }
+      ],
+      "term": {
+        "goto": 9
+      }
+    }
+  },
+  "suffix": []
+}
