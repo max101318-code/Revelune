@@ -6,7 +6,7 @@ zip md5：`0a52ab7d8e4e435af7f86476fccdc8ca`
 zip 位元組：188,095,841 B；7,359 entries；解開 387.7 MB；壓縮流 185.8 MB；下載檔 188.1 MB
 圖形 exe：`Revelune-GUI-v1.1.exe`，md5 `cadbaacd5a45561dac21945a5270d393`，66,847,888 B
 GitHub 第一部分 commit：`373811e7d2054b182ca764c09b19769c122b10f1`（交叉驗證器、測試、語料、文件）
-GitHub 第二部分 commit：見本報告同步後的那筆（本報告）
+GitHub 第二部分 commit：`d8dfab64065994576d02e2dfd446f789408109e3`（本輪次報告）
 
 ## 本輪做了甚麼
 
