@@ -732,7 +732,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 16 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 18 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -740,7 +740,8 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `luraph_lua51_output`, `test_self_running_suites` (it executes every Python suite once), `test_portable`,
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
-> `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`. Each suite ends by printing its own case count
+> `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1173,8 +1174,8 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,342 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
-  (188.0 MB as the file you download)** (measured on the built zip, 2026-12-20; **1 MB here is
+- The archive is **7,346 entries — 387.2 MB unpacked, 185.7 MB of compressed stream
+  (188.0 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   369.2 MiB unpacked / 179.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
@@ -1227,6 +1228,25 @@ exe 內嵌 Node、可攜 Python 與 `luau-ast` 解析閘門，並會就地找到
 500–2048 之間沒有任何非 Luraph 檔出現 Luraph 橫幅（**誤報 0**）。
 這是「辨識率」的提升，不是還原能力提升：17 軸深度、FULLY_RESOLVED 標記與
 `unproven_lift` 規範都沒有因此放寬。
+
+### 靜態 opcode 區間推導與反沙盒探針（2026-12-21，階段二／四前置）
+
+`tools/opcode_map_infer.py` 補上我們自己從混淆檔推導 opcode 映射的那一層（先前只引用
+上游工具自報的 `identified opcodes`）。它讀 text、不執行 Lua、不上網，從 dispatch 迴圈
+（`while true do` / `repeat`）裡同一個 selector 的 `if/elseif e<=N then` 比較推出
+selector 把整數空間切成哪些區間；邊界全部來自**這個檔自己的比較**，不是內建表。
+實測一份 1.6 MB v15 檔推出 0–16 的完整區間，與該檔的二分判定樹吻合。
+它**不**辨識 opcode 語義、**不**宣稱還原；證據不夠（單一閾值／selector 沒被反覆指派／
+比較方向混用／超出 range）就交 `unproven`／`partial`，不猜。`--assert` 等價的
+fail-closed 條件由 `test_opcode_map_infer` 逐項打紅。
+
+`tools/anti_sandbox_probe.py` 是階段四 Concolic 路徑探索的前置層。它靜態列出
+`game.PlaceId`、`LocalPlayer.Name/UserId`、`Character.Name` 的讀取與比較值（白名單）、
+`table.create(-1,…)` 負數陷阱、`debug.getinfo`／`os.clock`／`getfenv().script` 檢查，
+輸出可供注入的環境候選值。實測 `sample/BloxFruit.lua`：抓到 6 個 PlaceId 白名單值、
+4 個使用者名稱白名單值。`suggested_fake` 只是 Concolic 注入候選，未經重跑驗證；
+這套掃描是啟發式，不是「這支腳本一定有反沙盒」的判定——兩句都寫在每份報告裡，
+`test_anti_sandbox_probe` 鎖住它不會被拿掉。兩支工具都不執行輸入、不改寫原件。
 
 ## Frequently Asked Questions (FAQ)
 
