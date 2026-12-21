@@ -2,7 +2,7 @@
 
 > 這份是 2026-12-21 首頁縮版之前的完整 README，逐字保留，方便查閱歷史論述與舊章節。
 > **Clone 網址請以根目錄 `README.md` 為準**：`https://github.com/max101318-code/Revelune.git`。
-> 本檔除 Quick Start 的 clone 網址已一併校正外，其餘逐字封存；現行安裝指令以根目錄 `README.md` 為準。
+> 本檔除 Quick Start 的 clone 網址、封存數字與套件清單已隨新一輪更新外，其餘逐字封存；現行安裝指令以根目錄 `README.md` 為準。
 > 逐源授權與可驗證覆蓋範圍見 `tool_research_p741.md` 與 `coverage_matrix.md`。
 
 # Revelune — Lua / Luraph 反混淆器
@@ -739,7 +739,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 23 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 24 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -748,7 +748,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`, `test_dualtrack_crosscheck`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite
@@ -1181,10 +1181,10 @@ honest partial one:
   in. `--keep-inbox` (or `DEOB_WATCH_MOVE=0`) is the non-destructive mode: the original
   stays exactly where it is, only the ledger `.deob-processed.json` remembers it, and the
   run says which mode it used.
-- The archive is **7,448 entries — 390.5 MB unpacked, 186.7 MB of compressed stream
+- The archive is **7,451 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
   (189.0 MB as the file you download)** (measured on the built zip, 2026-12-21; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  372.4 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
+  372.5 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
   178.3 MB) and the

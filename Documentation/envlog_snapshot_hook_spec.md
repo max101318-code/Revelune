@@ -63,6 +63,7 @@
 ## 下游契約
 
 1. 雙軌交叉驗證：靜態引擎結果與本事件流比對，一致才標高信心，不一致標紅但不改判詞。
+   第一個實作見 `tools/dualtrack_crosscheck.py` 與 `Documentation/stage2_dualtrack_design.md`（p742）。
 2. 可追溯還原：每行輸出附 `seq`；`manifest.json` 記事件數與各 `kind` 計數。
 3. 信心分數：只附註，來源包含雙軌一致比例、未解析區段數、警告數；
    `FULL`／`PARTIAL`／`UNRESOLVED` 仍只由 parser 與 `equivcheck` 決定。
