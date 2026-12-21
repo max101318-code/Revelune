@@ -65,4 +65,6 @@
   7,445-entry 包後重跑：ADDED 3／REMOVED 0／CHANGED 5（README、細節備份、exe、SBOM、SHA256SUMS）。
 - 強度 `145,047.6 / 146,241.2 = 0.992` 未達 1.20（如實）：本輪只改文件與封存數字，
   沒有新增提升能力；`py_tests=295` 這輪沒有 timeout。深度 17 軸 Δ 全 0。
-- GitHub：`max101318-code/Revelune` 的 `main`，commit 與遠端 HEAD 核對結果見本檔末尾補記。
+- GitHub：`max101318-code/Revelune` 的 `main` commit `2df4871`，`git ls-remote` 的遠端 HEAD
+  與本地 HEAD 同為 `2df4871d1861209bee0d389d472507fa3a155c7f`；桌面只留
+  `Revelune-20261221.zip` 與 `Revelune-GUI-v1.1.exe`。
