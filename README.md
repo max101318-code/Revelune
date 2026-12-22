@@ -1,35 +1,44 @@
-# Revelune — Lua / Luraph 反混淆器
+# Revelune — Lua / Luraph v15 Deobfuscator
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Windows- GUI%20%2B%20CLI-green.svg)](https://github.com/max101318-code/Revelune/releases)
 [![Target](https://img.shields.io/badge/Target-Luraph%20v15-red.svg)](https://lura.ph/)
+[![Tests](https://img.shields.io/badge/tests-27%20Node%20%2B%2028%20Python-brightgreen.svg)](#testing)
 
-本地、透明、不改原始檔的 Lua／Luau 反混淆整合工具。圖形介面拖檔即可用；命令列可做批次與 watch。
+> **[⬇ Download Revelune v1.1 — full portable bundle (189 MB)](https://github.com/max101318-code/Revelune/releases/download/v1.1/Revelune-v1.1.zip)**
+> Unzip, double-click `Revelune-GUI-v1.1.exe`, drag a `.lua` file into the window. No Python / Node / Java setup.
+> [Verify the download (SHA-256 & VirusTotal self-scan)](#verify-the-download) · [中文說明](#繁體中文說明) · [STORY.md](STORY.md)
 
-## 核心主線：Luraph v15
+![Revelune Before vs After — synthetic illustration](assets/before-after.png)
 
-**Revelune's core engine targets Luraph v15 with AST hooking, offline VM simulation, live REPL decryption, CFG/SSA lifting, and verifiable outputs.** 其他引擎在第二層「擴充路由」；主線不被多引擎清單分散。
+*Before / After (synthetic illustration): Luraph v15 VM dispatcher & encoded constant pool → structured Luau with named locals and restored control flow. No real obfuscated sample is shipped; verdicts are parser/equivcheck-gated, not semantic-equivalence proofs.*
 
-| 階段 | 核心動作 | 本樹落點 |
+Revelune is a **local, transparent, non-destructive** Lua / Luau deobfuscator. Its core engine targets **Luraph v15** with AST hooking, offline VM simulation, live REPL constant decryption, CFG/SSA lifting, and verifiable three-state outputs. It never modifies your original file, and the GUI runs fully offline after unzip.
+
+## Why Revelune
+
+- **One-click GUI, zero runtime setup** — the bundled `Revelune-GUI-v1.1.exe` embeds Node, a portable Python, and `luau-ast`; it finds the full core next to itself. Drag-and-drop works offline.
+- **Honest verdicts** — `FULL` / `PARTIAL` / `UNRESOLVED` are decided only by the parser and the equivalence gate (`src/verify.js`, `src/equivcheck.js`). `AGREE`, `CONSERVED`, and confidence scores are annotations and never upgrade a verdict.
+- **Non-destructive & reproducible** — every run writes `<name>_反混淆.lua` (result) and `<name>_原始混淆.lua` (byte-identical backup) beside the input. Every release is checked by 8 audit laps, an independent zip inventory gate, and a real A/B regression on both new and legacy formats.
+- **Auditable breadth** — 22 obfuscator families, 5 bytecode formats, 5 Luraph versions, with every number and its source recorded in [`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md).
+
+## Core pipeline: Luraph v15
+
+| Stage | What it does | Where |
 | --- | --- | --- |
-| 1. AST hooking | 認出 VM dispatcher 與 closure maker；v15.2 的兩層 maker 先正規化成 v15.0 形狀 | `core/obfuscators/luraph_v15/vmmap.py`、`normalize152.py` |
-| 2. 離線 VM 模擬 | 在隔離的 Luau 執行環境跑 VM、隔離反篡改路徑，不碰外界 | `runtime/envlog.luau`、`core/harness.py` |
-| 3. REPL 解密 | 對執行期字串池逐項要求惰性常數，拿回的東西才寫進提升結果 | `src/devirt_bridge.py`、`core/obfuscators/luraph_v15/devirt.py` |
-| 4. CFG／SSA lifting | 追蹤虛擬暫存器、還原控制流與作用域，並把未探索區塊明確標出 | `core/obfuscators/luraph_v15/{devirt,structure,loops,backend,names}.py` |
-| 5. 結果驗證 | 解析閘、token 守恆、獨立 zip 盤點與三態檔頭；信心附註不升級判詞 | `src/verify.js`、`src/equivcheck.js`、`tools/release_zip_audit.py` |
+| 1. AST hooking | Identify the VM dispatcher and closure makers; normalize v15.2 two-level makers to v15.0 shape | `core/obfuscators/luraph_v15/vmmap.py`, `normalize152.py` |
+| 2. Offline VM simulation | Run the VM in an isolated Luau environment, quarantining anti-tamper paths | `runtime/envlog.luau`, `core/harness.py` |
+| 3. REPL decryption | Request lazy constants from the runtime string pool; only retrieved values enter the lifted result | `src/devirt_bridge.py`, `core/obfuscators/luraph_v15/devirt.py` |
+| 4. CFG / SSA lifting | Track virtual registers, restore control flow and scope, explicitly flag unexplored blocks | `core/obfuscators/luraph_v15/{devirt,structure,loops,backend,names}.py` |
+| 5. Verification | Parse gate, token conservation, independent zip inventory, three-state header; confidence annotations do not upgrade verdicts | `src/verify.js`, `src/equivcheck.js`, `tools/release_zip_audit.py` |
 
-`FULL`／`PARTIAL`／`UNRESOLVED` 只由解析器與等價閘決定；`AGREE`／`CONSERVED`／信心分數都只是附註。
+Other engines (MoonVeil, Obscura, LuaAST, bytecode, and third-party decompilers) sit in a second-layer **extended routing** table dispatched by `src/signatures.json` (`by_verdict`). They are additive capabilities, not a replacement for the Luraph v15 mainline, and share the same three-state header and verification gate.
 
-## 擴充路由（第二層）
+## Benchmarks (measured 2026-12-22)
 
-MoonVeil、Obscura、LuaAST、位元組碼與其他第三方引擎經 `src/signatures.json` 的 `by_verdict` 分派：
-它們是附加能力，不是 Luraph v15 主線的取代品。每一條路由沿用同一套三態檔頭與驗證閘。
+Same bundled samples, same `deob.js`; reproducible with `tools/luraph_perf_table.py` (Node 22.23.4 / Python 3.13.14, Windows):
 
-## 性能對照（2026-12-22 實測）
-
-同一批隨附樣本、同一個 `deob.js`，可重跑工具 `tools/luraph_perf_table.py`（Node 22.23.4／Python 3.13.14，Windows 本機）：
-
-| 樣本 | 大小 | 函數數量 | Revelune 時間 | 結果狀態 | 常數覆蓋率 |
+| Sample | Size | Functions | Revelune time | Verdict | Constant coverage |
 | --- | -: | ---: | ---: | ---- | ----: |
 | `Blox Fruit.lua` | 646 KB | 520 | 55.5s | PARTIALLY_RESOLVED | 100.0% |
 | `+1 Speed Keyboard Escape.lua` | 544 KB | 316 | 32.5s | PARTIALLY_RESOLVED | 100.0% |
@@ -38,8 +47,152 @@ MoonVeil、Obscura、LuaAST、位元組碼與其他第三方引擎經 `src/signa
 | `9eccab05cff67267.lua` | 222 KB | 1 | 15.7s | TRACE_ONLY | — |
 | `5ae248d6527b5c01.lua` | 171 KB | 1 | 4.6s | PARTIALLY_RESOLVED | — |
 
-「函數數量」是最後一輪 devirt 實際走訪的函式數；「常數覆蓋率」是**已取回常數／新常數請求**，不是還原正確率。狀態直接讀交付檔頭三態，信心附註不升級判詞。完整逐欄定義與原始輸出見
-[`Documentation/p745_perf_report.json`](Documentation/p745_perf_report.json)。
+"Functions" is the number of functions actually visited in the final devirt round; "constant coverage" is **retrieved constants / new constant requests**, not a correctness rate. Verdicts come straight from the delivered header. Full column definitions and raw output: [`Documentation/p745_perf_report.json`](Documentation/p745_perf_report.json).
+
+![Revelune GUI flow — schematic animation](assets/showcase-schematic.gif)
+
+*GUI flow (schematic animation, not a screen capture).*
+
+## Quick Start (CLI)
+
+```bash
+git clone https://github.com/max101318-code/Revelune.git
+cd Revelune
+npm install          # zero runtime dependencies; only verifies the tree, downloads nothing
+pip install -r requirements.txt   # optional: pytest / rich; core uses stdlib only
+copy config.example.json config.json   # optional: external tool paths, caps, pass switches
+```
+
+`npm install` deliberately installs nothing: this is a security tool that opens malicious files, so the supply-chain surface is kept minimal. Lua formatting is done by the bundled `luafmt` / `astclean`; every test is self-running.
+
+```bash
+node deob.js input.lua                       # single file, result in ./output/
+node deob.js input.lua -o output.lua         # explicit output
+node deob.js ./my_scripts_folder/            # batch a folder
+node deob.js file1.lua file2.lua file3.lua   # multiple files
+node deob.js input.lua --no-devirt           # behavior tracing only, always PARTIAL
+node deob.js input.lua --detect              # identify the obfuscator only, no execution
+```
+
+When the Python interpreter is not `python`, set `PYTHON_BIN` (`set PYTHON_BIN=py` on Windows, `export PYTHON_BIN=python3` on Unix).
+`auto-decompile.bat` 只收檔案或資料夾路徑，不會把字串當成 Lua 原始碼解析。
+
+### Testing
+
+`npm test` runs **27 Node suites and 28 Python suites**:
+`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`、`test_dialect_syntax_gate`。
+Each suite prints its own case count; this file does not copy those numbers, because copying them drifted twice as suites grew.
+`npm run regression` re-runs every file in `sample/`; `npm run equivalence` re-checks layout equivalence (token conservation, not a semantic proof).
+
+## Verify the download
+
+The SHA-256 of the release archive (and of the GUI exe) is published in the
+[v1.1 Release notes](https://github.com/max101318-code/Revelune/releases/tag/v1.1). After
+downloading, check it locally in PowerShell:
+
+```powershell
+Get-FileHash .\Revelune-v1.1.zip -Algorithm SHA256
+```
+
+**Scan the exe itself on [VirusTotal](https://www.virustotal.com/gui/home/upload).** What
+matters most is the file you double-click — `Revelune-GUI-v1.1.exe` (66 MB). Upload that single
+exe rather than the whole 189 MB archive: a deeply nested zip containing `node.exe`, a portable
+`python.exe` and 100+ third-party reverse-engineering tools makes many AV engines skip deep
+scanning or raise false positives on the bundled tools, which only makes users more suspicious.
+VirusTotal's free web upload allows single files up to 650 MB, so the archive can be scanned too,
+but scanning the exe alone is the cleaner signal. No pre-run VirusTotal result is claimed in this
+README — a green badge pasted without a real scan would be misleading; run the scan yourself and
+compare the SHA-256.
+
+**Prefer zero binaries?** Clone the repo and run the plain-text JS/Python sources directly
+([Quick Start](#quick-start-cli)) — no opaque executables, fully auditable under AGPL-3.0.
+
+## Verifiable breadth
+
+"Breadth" is not an adjective. Every count and its source are written in
+[`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md):
+
+- **22** obfuscator families (union of 21 signature keys and the `shell:psu_obfuscator` dispatch key)
+- **5** bytecode formats (`by_kind` rows); **3** source-dialect parser rulings, **1** landed in the unified gate
+- **5** Luraph versions (v11 / v14 / v15 / v15.1 / v15.2, with v15.2 an opt-in engine)
+
+License provenance for comparison tools and public corpora is in
+[`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md).
+disrobe is source-available proprietary and Luactopus has no whole-repo license; both are listed as prior art only, never vendored or redistributed. The Hugging Face Lua Obfuscator Corpus is CC BY-SA 4.0, gated and research-only; nothing is downloaded or redistributed, and real sample bodies never enter the public package.
+
+## Archive contents & limits
+
+The archive's `Revelune-GUI-v1.1.exe` is a real graphical window: unzip and double-click, and it embeds Node, a portable Python and `luau-ast`, then finds the full core in the same folder. Static mode does not execute scripts; deep lifting and the "safety audit" each have their own boundary: the safety audit is a purely static heuristic hint, not a security guarantee, and `PARTIALLY_RESOLVED` / `unproven_lift` are kept honestly.
+
+- The archive is **7,465 entries — 391.0 MB unpacked, 187.0 MB of compressed stream
+  (189.3 MB as the file you download)** (measured on the built zip, 2026-12-22; **1 MB here is
+  1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
+  372.9 MiB unpacked / 180.5 MiB for the file — that difference is units, not drift) — and most of
+  that is third-party decompilers (`decompiler-tools/`,
+  297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
+  178.3 MB) and the
+  real sample corpus (`sample/`, 14.3 MB / 41 files) that the regression run measures against. It is not
+  going to shrink while those stay verifiable. Folders the tool rebuilds on your machine
+  (`output/`, `deob_output/`, `inbox/`, `decompiler-tools/_downloaded/`, caches) and the
+  sponsor / payment-QR images some upstream tool folders ship for their own authors are
+  deliberately not in the archive, so what you unzip is a clean tree.
+
+## Documentation
+
+- Home (this file): Luraph v15 mainline, benchmarks, install, CLI, verifiable breadth, license.
+- [`STORY.md`](STORY.md): the developer story and special thanks (also kept below).
+- [`Documentation/README_DETAILS.md`](Documentation/README_DETAILS.md): the pre-2026-12-21 full README with updated clone URL, sealed numbers and suite list.
+- [`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md): the three counts and coverage matrix.
+- [`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md): disrobe / Luactopus / Hugging Face license provenance.
+- [`Documentation/envlog_snapshot_hook_spec.md`](Documentation/envlog_snapshot_hook_spec.md): offline snapshot hook event format.
+- [`Documentation/stage2_dualtrack_design.md`](Documentation/stage2_dualtrack_design.md): stage-2 dual-track cross-validation; repeatable benchmark in `tools/dualtrack_benchmark.py`.
+- [`Documentation/stage3_ir_design.md`](Documentation/stage3_ir_design.md): stage-3 IR and Pass pipeline; IR core in `tools/ir_pipeline.py`.
+- [`Documentation/自動化腳本說明.md`](Documentation/自動化腳本說明.md): automation and tool scripts.
+- [`TECHNICAL.md`](TECHNICAL.md): reverse-engineering methods, SCCP, opcode mapping, SSA renaming.
+- [`README_ENGINES.md`](README_ENGINES.md): each engine's origin, license and measured limits.
+- [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md): third-party license list.
+
+---
+
+## 繁體中文說明
+
+### 給直接拖檔的使用者（不用懂程式）
+
+- **要做什麼**：解壓縮後雙擊 `Revelune-GUI-v1.1.exe`，把 `.lua` 檔拖進視窗。不用安裝 Python／Node／Java，也不會抓工具。
+- **跑完會拿到什麼**：原檔旁邊多出 `你的檔名_反混淆.lua`（還原結果）和 `你的檔名_原始混淆.lua`（逐位元組留底）。**原始檔一個字都不會被改**，每次發布前都當場驗一次。
+- **怎麼判斷成功**：看結果檔最前面幾行的狀態。`完全還原` 只表示通過本樹的解析與常數覆蓋閘；`部分還原` 表示只交付已恢復的一部分；`UNRESOLVED`／行為追蹤不是可用的還原結果。未知不是通過。
+- **不想讓工具執行腳本**：雙擊 `PUBLIC_MODE.bat`，預設純靜態、不複製到桌面、不下載工具。
+- **重複拖同一支檔不會覆蓋舊結果**：會另存 `你的檔名 (2)_反混淆.lua`，舊的一對一個字都不動。
+
+### 核心主線：Luraph v15
+
+**Revelune's core engine targets Luraph v15 with AST hooking, offline VM simulation, live REPL decryption, CFG/SSA lifting, and verifiable outputs.** 其他引擎在第二層「擴充路由」；主線不被多引擎清單分散。五階段對照表見上方 [Core pipeline](#core-pipeline-luraph-v15)。
+
+`FULL`／`PARTIAL`／`UNRESOLVED` 只由解析器與等價閘決定；`AGREE`／`CONSERVED`／信心分數都只是附註。
+
+### 性能對照（2026-12-22 實測）
+
+表格見上方 [Benchmarks](#benchmarks-measured-2026-12-22)。「函數數量」是最後一輪 devirt 實際走訪的函式數；「常數覆蓋率」是**已取回常數／新常數請求**，不是還原正確率。狀態直接讀交付檔頭三態，信心附註不升級判詞。
+
+### 交付與限制
+
+壓縮包內的 `Revelune-GUI-v1.1.exe` 是真正的圖形視窗：解壓後直接雙擊，內嵌 Node、可攜 Python 與 `luau-ast`，並就地找到同資料夾的完整核心。靜態模式不執行腳本；深度還原與「安全體檢」各有自己的界線：`安全體檢` 是純靜態啟發式提示，不是安全保證；`PARTIALLY_RESOLVED`／`unproven_lift` 如實保留。
+
+### 文件導覽
+
+- [`STORY.md`](STORY.md)：開發緣起與故事、特別致謝（亦保留於本檔下方）。
+- [`Documentation/README_DETAILS.md`](Documentation/README_DETAILS.md)：2026-12-21 以前的完整 README，clone 網址、封存數字與套件清單已同步更新，查歷史論述用。
+- [`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md)：三項數字與覆蓋矩陣。
+- [`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md)：disrobe／Luactopus／Hugging Face 逐源授權查證。
+- [`Documentation/envlog_snapshot_hook_spec.md`](Documentation/envlog_snapshot_hook_spec.md)：離線 snapshot hook 事件格式。
+- [`Documentation/stage2_dualtrack_design.md`](Documentation/stage2_dualtrack_design.md)：階段二雙軌交叉驗證的盤點、裁決與邊界。
+- [`Documentation/stage3_ir_design.md`](Documentation/stage3_ir_design.md)：階段三 IR 與 Pass 管線的盤點、裁決與邊界。
+- [`Documentation/自動化腳本說明.md`](Documentation/自動化腳本說明.md)：自動化與工具腳本說明。
+- [`TECHNICAL.md`](TECHNICAL.md)：逆向方法、SCCP、opcode 映射、SSA 重新命名。
+- [`README_ENGINES.md`](README_ENGINES.md)：每台引擎的來源、授權與實測邊界。
+- [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)：第三方授權清單。
+
+---
 
 ## 開發緣起與故事（Story & Credits）
 
@@ -64,99 +217,6 @@ After watching the scripting community shift from open-source sharing toward hea
 - **作者／維護者**：ezez.ez（Discord：`ezez.ez`）。本專案採 AGPL-3.0-only；
   重散布、改作或透過網路提供本專案時，請保留作者標示與授權原文（見 `LICENSE` 與 `NOTICE`）。
 - **協助者**：caomod2077（舊授權檔保留了這個名字，經確認為協助者，不是作者）。
-
-## 給直接拖檔的使用者（繁體中文，不用懂程式）
-
-- **要做什麼**：解壓縮後雙擊 `Revelune-GUI-v1.1.exe`，把 `.lua` 檔拖進視窗。不用安裝 Python／Node／Java，也不會抓工具。
-- **跑完會拿到什麼**：原檔旁邊多出 `你的檔名_反混淆.lua`（還原結果）和 `你的檔名_原始混淆.lua`（逐位元組留底）。**原始檔一個字都不會被改**，每次發布前都當場驗一次。
-- **怎麼判斷成功**：看結果檔最前面幾行的狀態。`完全還原` 只表示通過本樹的解析與常數覆蓋閘；`部分還原` 表示只交付已恢復的一部分；`UNRESOLVED`／行為追蹤不是可用的還原結果。未知不是通過。
-- **不想讓工具執行腳本**：雙擊 `PUBLIC_MODE.bat`，預設純靜態、不複製到桌面、不下載工具。
-- **重複拖同一支檔不會覆蓋舊結果**：會另存 `你的檔名 (2)_反混淆.lua`，舊的一對一個字都不動。
-
-## Quick Start
-
-### Prerequisites
-
-- **Node.js**：v18.0.0 以上（命令列用；圖形 exe 已內建）
-- **Python**：3.10 以上（後端工具用；圖形 exe 已內建可攜 Python）
-
-### Installation
-
-```bash
-git clone https://github.com/max101318-code/Revelune.git
-cd Revelune
-npm install          # 零執行期依賴，只驗證樹；不下載任何套件
-pip install -r requirements.txt   # 選用：pytest／rich；核心只用標準函式庫
-copy config.example.json config.json   # 選用：外部工具路徑、上限、Pass 開關
-```
-
-`npm install` 不裝任何東西，這是刻意的：這是一套會打開惡意檔案的安全工具，供應鏈表面越小越好。
-Lua 端的格式化由隨附的 `luafmt`／`astclean` 完成，每個測試都是自跑腳本。
-`npm test` 跑 **27 Node suites and 28 Python suites**：
-`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`、`test_dialect_syntax_gate`。
-每個套件自己印出案數；本檔不抄那些數字，因為套件增加時抄過的數字已經過期兩次。
-`npm run regression` 會把 `sample/` 每支檔重跑一遍，`npm run equivalence` 重量配置設定的布局等價（是 token 守恆，不是語意證明）。
-
-### Basic Commands
-
-```bash
-node deob.js input.lua                       # 單檔，結果放 ./output/
-node deob.js input.lua -o output.lua         # 指定輸出
-node deob.js ./my_scripts_folder/            # 批次資料夾
-node deob.js file1.lua file2.lua file3.lua   # 多檔
-node deob.js input.lua --no-devirt           # 只做行為追蹤，永遠只報部分還原
-node deob.js input.lua --detect              # 只認殼，不執行
-```
-
-Python 指令不是 `python` 時，設 `PYTHON_BIN`（Windows 用 `set PYTHON_BIN=py`，Unix 用 `export PYTHON_BIN=python3`）。
-`auto-decompile.bat` 只收檔案或資料夾路徑，不會把字串當成 Lua 原始碼解析。
-
-## 可驗證的「廣」
-
-「廣」不是形容詞。本樹把可重查的數字與每格出處寫在
-[`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md)：
-
-- 混淆器家族數 **22**（21 個簽名鍵與 `shell:psu_obfuscator` 派工鍵的聯集）
-- 位元組碼格式數 **5**（`by_kind` 五列）；源文件方言 parser 裁決 **3**，目前統一閘落地 **1**
-- Luraph 版本數 **5**（v11／v14／v15／v15.1／v15.2，其中 v15.2 只有 opt-in 引擎）
-
-對照工具與公開語料的授權查證見
-[`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md)。
-disrobe 是 source-available 專有授權、Luactopus 沒有整機授權，兩者都只列 prior art，不 vendored、不散布原始碼；
-Hugging Face Lua Obfuscator Corpus 是 CC BY-SA 4.0、gated、研究用途，本輪不下載、不散布內容，真實樣本本體維持不進公開包。
-
-## 交付與限制
-
-壓縮包內的 `Revelune-GUI-v1.1.exe` 是真正的圖形視窗：解壓後直接雙擊，內嵌 Node、可攜 Python 與 `luau-ast`，
-並就地找到同資料夾的完整核心。靜態模式不執行腳本；深度還原與「安全體檢」各有自己的界線：
-`安全體檢` 是純靜態啟發式提示，不是安全保證；`PARTIALLY_RESOLVED`／`unproven_lift` 如實保留。
-
-- The archive is **7,460 entries — 390.7 MB unpacked, 186.7 MB of compressed stream
-  (189.0 MB as the file you download)** (measured on the built zip, 2026-12-22; **1 MB here is
-  1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  372.6 MiB unpacked / 180.3 MiB for the file — that difference is units, not drift) — and most of
-  that is third-party decompilers (`decompiler-tools/`,
-  297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
-  178.3 MB) and the
-  real sample corpus (`sample/`, 14.3 MB / 41 files) that the regression run measures against. It is not
-  going to shrink while those stay verifiable. Folders the tool rebuilds on your machine
-  (`output/`, `deob_output/`, `inbox/`, `decompiler-tools/_downloaded/`, caches) and the
-  sponsor / payment-QR images some upstream tool folders ship for their own authors are
-  deliberately not in the archive, so what you unzip is a clean tree.
-
-## 文件導覽
-
-- 首頁（本檔）：Luraph v15 核心主線、性能對照、安裝、拖檔、可驗證的廣、授權。
-- [`Documentation/README_DETAILS.md`](Documentation/README_DETAILS.md)：2026-12-21 以前的完整 README，clone 網址、封存數字與套件清單已同步更新，查歷史論述用。
-- [`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md)：三項數字與覆蓋矩陣。
-- [`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md)：disrobe／Luactopus／Hugging Face 逐源授權查證。
-- [`Documentation/envlog_snapshot_hook_spec.md`](Documentation/envlog_snapshot_hook_spec.md)：離線 snapshot hook 事件格式。
-- [`Documentation/stage2_dualtrack_design.md`](Documentation/stage2_dualtrack_design.md)：階段二雙軌交叉驗證的盤點、裁決與邊界；可重複基準流程見 `tools/dualtrack_benchmark.py`。
-- [`Documentation/stage3_ir_design.md`](Documentation/stage3_ir_design.md)：階段三 IR 與 Pass 管線的盤點、裁決與邊界；IR 核心見 `tools/ir_pipeline.py`。
-- [`Documentation/自動化腳本說明.md`](Documentation/自動化腳本說明.md)：自動化與工具腳本說明。
-- [`TECHNICAL.md`](TECHNICAL.md)：逆向方法、SCCP、opcode 映射、SSA 重新命名。
-- [`README_ENGINES.md`](README_ENGINES.md)：每台引擎的來源、授權與實測邊界。
-- [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)：第三方授權清單。
 
 ---
 
