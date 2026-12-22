@@ -53,5 +53,17 @@
   不是語意等價證明也不是真樣本還原率；判定只進信心附註，不改三態。
 
 **階段二至此補完**：靜態前置（p737）＋離線 snapshot hook（p740）＋雙軌橋接（p742）
-＋可重複基準流程（p743）四刀都在。仍未啟動的是動態追蹤 hook 與 `runtime/envlog.luau`
-（沙盒加固未完成前禁執行不明樣本）；那兩項是下一階段的獨立研究，不屬本刀。
+＋可重複基準流程（p743）四刀都在。
+
+## 六、p749 補記：受控動態追蹤 hook 落地
+
+使用者指示下一步先回頭補動態追蹤這一支，已完成但守住原邊界：
+
+- **生產 `runtime/envlog.luau` 仍未改**，禁執行不明樣本的底線不變。
+- 另增 `runtime/envlog_trace_hook.luau` shim＋`tools/envlog_trace_hook.py` 驅動，
+  只對 `tests/fixtures/synthetic_trace/` 帶 `-- REVELUNE-SYNTHETIC-TRACE-FIXTURE`
+  標記的無害合成夾具跑，經 `core/sandbox.py` 硬上限在 `bin/luau.exe` 執行，
+  真正發出 `revelune.snapshot-hook/1` 事件流，把本設計第 2 條的
+  `harness://<input_sha256>#<name>` 輸入綁定與第 3／4／5 條的雙軌交叉驗證接成一條可跑鏈。
+- 事件只進信心附註，`AGREE`／`DISAGREE`／`INCONCLUSIVE` 與三態判詞都不改；
+  自測 19 案、單測 16 案全綠。

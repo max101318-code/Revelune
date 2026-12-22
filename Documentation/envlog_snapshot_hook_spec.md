@@ -68,8 +68,20 @@
 3. 信心分數：只附註，來源包含雙軌一致比例、未解析區段數、警告數；
    `FULL`／`PARTIAL`／`UNRESOLVED` 仍只由 parser 與 `equivcheck` 決定。
 
-## 本輪不做
+## 本輪不做（p740 原始邊界，p749 更新如下）
 
-- 不改 `runtime/envlog.luau`，不插入真 hook。
+- p740 這一刀不改 `runtime/envlog.luau`，不插入真 hook，只釘事件格式。
 - 不執行未知樣本、不開網路、不上傳任何事件。
 - 不建 IR／SSA、不做 Pass 管線、不改判定規則。
+
+## p749 補記：受控動態追蹤 hook 已落地（仍不碰生產 runtime）
+
+- 生產 `runtime/envlog.luau` **仍未改**，也未插入真 hook；禁執行不明樣本的底線不變。
+- 另增受控合成 hook shim `runtime/envlog_trace_hook.luau`＋驅動 `tools/envlog_trace_hook.py`
+  ＋`tests/test_envlog_trace_hook.py`＋兩份無害合成夾具
+  `tests/fixtures/synthetic_trace/case1.luau`／`case2_budget.luau`。
+- 只接受 `synthetic_trace/` 內且首行帶 `-- REVELUNE-SYNTHETIC-TRACE-FIXTURE` 標記的夾具，
+  經 `core/sandbox.py`（`spawn`）硬上限在 `bin/luau.exe` 執行，印出 `\0SNAP` 幀，
+  轉成做本規格定義的 `revelune.snapshot-hook/1` 事件流，綁 `harness://<sha256>#<name>`，
+  交 `envlog_replay.py` 驗證／重放與 `dualtrack_crosscheck.py` 交叉比對。
+- 事件只是信心附註，不改 `FULL`／`PARTIAL`／`UNRESOLVED` 三態；自測 19 案、單測 16 案全綠。
