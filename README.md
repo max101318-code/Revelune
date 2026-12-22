@@ -57,8 +57,8 @@ copy config.example.json config.json   # 選用：外部工具路徑、上限、
 
 `npm install` 不裝任何東西，這是刻意的：這是一套會打開惡意檔案的安全工具，供應鏈表面越小越好。
 Lua 端的格式化由隨附的 `luafmt`／`astclean` 完成，每個測試都是自跑腳本。
-`npm test` 跑 **27 Node suites and 25 Python suites**：
-`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`。
+`npm test` 跑 **27 Node suites and 26 Python suites**：
+`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`。
 每個套件自己印出案數；本檔不抄那些數字，因為套件增加時抄過的數字已經過期兩次。
 `npm run regression` 會把 `sample/` 每支檔重跑一遍，`npm run equivalence` 重量配置設定的布局等價（是 token 守恆，不是語意證明）。
 
@@ -96,7 +96,7 @@ Hugging Face Lua Obfuscator Corpus 是 CC BY-SA 4.0、gated、研究用途，本
 並就地找到同資料夾的完整核心。靜態模式不執行腳本；深度還原與「安全體檢」各有自己的界線：
 `安全體檢` 是純靜態啟發式提示，不是安全保證；`PARTIALLY_RESOLVED`／`unproven_lift` 如實保留。
 
-- The archive is **7,453 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
+- The archive is **7,456 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
   (189.0 MB as the file you download)** (measured on the built zip, 2026-12-22; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
   372.5 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
@@ -117,6 +117,7 @@ Hugging Face Lua Obfuscator Corpus 是 CC BY-SA 4.0、gated、研究用途，本
 - [`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md)：disrobe／Luactopus／Hugging Face 逐源授權查證。
 - [`Documentation/envlog_snapshot_hook_spec.md`](Documentation/envlog_snapshot_hook_spec.md)：離線 snapshot hook 事件格式。
 - [`Documentation/stage2_dualtrack_design.md`](Documentation/stage2_dualtrack_design.md)：階段二雙軌交叉驗證的盤點、裁決與邊界；可重複基準流程見 `tools/dualtrack_benchmark.py`。
+- [`Documentation/stage3_ir_design.md`](Documentation/stage3_ir_design.md)：階段三 IR 與 Pass 管線的盤點、裁決與邊界；IR 核心見 `tools/ir_pipeline.py`。
 - [`Documentation/自動化腳本說明.md`](Documentation/自動化腳本說明.md)：自動化與工具腳本說明。
 - [`TECHNICAL.md`](TECHNICAL.md)：逆向方法、SCCP、opcode 映射、SSA 重新命名。
 - [`README_ENGINES.md`](README_ENGINES.md)：每台引擎的來源、授權與實測邊界。
