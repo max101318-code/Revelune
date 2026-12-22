@@ -54,6 +54,8 @@
 以下是尚未啟動的後續刀：
 - IR→Lua printer（token 守恆，接 `equivcheck` 的 token signature）。
 - 方言語法閘（依 p740 裁決：Luau=luau-ast、Lua5.1=luac -p、LuaJIT=luajit -bl；
-  主 parser 失敗才紅，其他不同意只記警告）。
+  主 parser 失敗才紅，其他不同意只記警告）——**已由 `tools/dialect_syntax_gate.py`＋
+  `tests/test_dialect_syntax_gate.py` 落地（p747）**，自測 10 案、單測 13 案全綠；
+  如實回報解析器版本、不冒充 5.1、尚未接入統一交付閘。
 - 第一個真正有內容的 Pass（例如常數摺疊的 IR 版本），並為它做靜態等效證明；
   證明不出來就維持 `unproven_lift`。

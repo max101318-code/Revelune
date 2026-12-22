@@ -739,7 +739,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 27 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 28 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,

@@ -92,8 +92,8 @@ copy config.example.json config.json   # 選用：外部工具路徑、上限、
 
 `npm install` 不裝任何東西，這是刻意的：這是一套會打開惡意檔案的安全工具，供應鏈表面越小越好。
 Lua 端的格式化由隨附的 `luafmt`／`astclean` 完成，每個測試都是自跑腳本。
-`npm test` 跑 **27 Node suites and 27 Python suites**：
-`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`。
+`npm test` 跑 **27 Node suites and 28 Python suites**：
+`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`、`test_dialect_syntax_gate`。
 每個套件自己印出案數；本檔不抄那些數字，因為套件增加時抄過的數字已經過期兩次。
 `npm run regression` 會把 `sample/` 每支檔重跑一遍，`npm run equivalence` 重量配置設定的布局等價（是 token 守恆，不是語意證明）。
 

@@ -10,7 +10,7 @@
 | --- | ---: | --- |
 | 混淆器家族數 | **22** | `python -c "import json;d=json.load(open('src/signatures.json',encoding='utf-8'));print(len(set(d['signatures'])|set(d['tool_order']['by_verdict'])))"` → 21 個 `signatures` 鍵 + 1 個 `shell:psu_obfuscator` 派工鍵；`zero_obf` 只有簽名、`shell:psu_obfuscator` 只有派工，聯集 22 |
 | 位元組碼格式數 | **5** | `src/signatures.json` 的 `tool_order.by_kind`：`luau_bytecode`、`luau_bytecode_risky`、`lua_bytecode`、`luajit_bytecode`、`xlua_bytecode`；`tests/bytecode.test.js`、`tests/test_auto_decompile.py` 可重跑 |
-| 源文件方言 parser 裁決數 | **3（落地 1）** | p740 裁決：Luau→`bin/luau-ast.exe`、Lua 5.1→`luac -p`、LuaJIT→`luajit -bl`；目前只有 Luau 是統一交付閘（`tests/deobx.test.js`、`tests/test_auto_decompile.py`），另兩者仍在個別工具與測試層，不冒稱已接入 |
+| 源文件方言 parser 裁決數 | **3（落地 1）** | p740 裁決：Luau→`bin/luau-ast.exe`、Lua 5.1→`luac -p`、LuaJIT→`luajit -bl`；目前只有 Luau 是統一交付閘（`tests/deobx.test.js`、`tests/test_auto_decompile.py`），另兩者仍在個別工具與測試層，不冒稱已接入；p747 另增獨立語法閘 `tools/dialect_syntax_gate.py`（可查三方、主失敗才紅、版如實回報），但**尚未接入統一交付閘**，故「落地 1」不變 |
 | Luraph 版本數 | **5** | 4 個 detector 派工行（`luraph_v11`／`luraph_v14`／`luraph_v15`／`luraph_v151`，見 `src/signatures.json`），加 1 個 opt-in 引擎 `luraph_v152`（`auto-decompile.py` 的 `Tool("luraph_v152", ...)`，由 `tests/test_auto_decompile.py` 釘住）；p745 另把上游 MIT 的 v15.2 maker 正規化併入 v15 主線，但仍沒有 detector 行，所以是「部分」不是「支援」 |
 
 對照用的公開數字（不是本輪實測）：disrobe README 自報 Lua 5.1–5.4／LuaJIT 2.1／Luau／GLua
