@@ -37,12 +37,16 @@ class FailedRerunDevirt:
         return {"functions": 1, "walked": 1, "errors": 1}, {"1:2"}, "buf"
 
     @staticmethod
+    def lift_program(*args):
+        return "lifted with constants so far", {"functions": 1, "errors": 0, "fallbacks": 0}, set(), "buf"
+
+    @staticmethod
     def same_patches(old, new):
         return False
 
     @staticmethod
     def finish_text(text):
-        raise AssertionError("no incomplete output should be finalized")
+        return text
 
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -57,7 +61,9 @@ with tempfile.TemporaryDirectory() as tmp:
         lambda cfg: (None, None),
         devirt=FailedRerunDevirt,
     )
-    assert job.writes == []
+    assert len(job.writes) == 1
+    assert job.writes[0][0] == dpath
+    assert job.writes[0][1] == "lifted with constants so far\n"
     assert not os.path.exists(dpath)
 
 print("1 test passed")

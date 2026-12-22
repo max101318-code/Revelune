@@ -6,6 +6,41 @@
 
 本地、透明、不改原始檔的 Lua／Luau 反混淆整合工具。圖形介面拖檔即可用；命令列可做批次與 watch。
 
+## 核心主線：Luraph v15
+
+**Revelune's core engine targets Luraph v15 with AST hooking, offline VM simulation, live REPL decryption, CFG/SSA lifting, and verifiable outputs.** 其他引擎在第二層「擴充路由」；主線不被多引擎清單分散。
+
+| 階段 | 核心動作 | 本樹落點 |
+| --- | --- | --- |
+| 1. AST hooking | 認出 VM dispatcher 與 closure maker；v15.2 的兩層 maker 先正規化成 v15.0 形狀 | `core/obfuscators/luraph_v15/vmmap.py`、`normalize152.py` |
+| 2. 離線 VM 模擬 | 在隔離的 Luau 執行環境跑 VM、隔離反篡改路徑，不碰外界 | `runtime/envlog.luau`、`core/harness.py` |
+| 3. REPL 解密 | 對執行期字串池逐項要求惰性常數，拿回的東西才寫進提升結果 | `src/devirt_bridge.py`、`core/obfuscators/luraph_v15/devirt.py` |
+| 4. CFG／SSA lifting | 追蹤虛擬暫存器、還原控制流與作用域，並把未探索區塊明確標出 | `core/obfuscators/luraph_v15/{devirt,structure,loops,backend,names}.py` |
+| 5. 結果驗證 | 解析閘、token 守恆、獨立 zip 盤點與三態檔頭；信心附註不升級判詞 | `src/verify.js`、`src/equivcheck.js`、`tools/release_zip_audit.py` |
+
+`FULL`／`PARTIAL`／`UNRESOLVED` 只由解析器與等價閘決定；`AGREE`／`CONSERVED`／信心分數都只是附註。
+
+## 擴充路由（第二層）
+
+MoonVeil、Obscura、LuaAST、位元組碼與其他第三方引擎經 `src/signatures.json` 的 `by_verdict` 分派：
+它們是附加能力，不是 Luraph v15 主線的取代品。每一條路由沿用同一套三態檔頭與驗證閘。
+
+## 性能對照（2026-12-22 實測）
+
+同一批隨附樣本、同一個 `deob.js`，可重跑工具 `tools/luraph_perf_table.py`（Node 22.23.4／Python 3.13.14，Windows 本機）：
+
+| 樣本 | 大小 | 函數數量 | Revelune 時間 | 結果狀態 | 常數覆蓋率 |
+| --- | -: | ---: | ---: | ---- | ----: |
+| `Blox Fruit.lua` | 646 KB | 520 | 55.5s | PARTIALLY_RESOLVED | 100.0% |
+| `+1 Speed Keyboard Escape.lua` | 544 KB | 316 | 32.5s | PARTIALLY_RESOLVED | 100.0% |
+| `Grow A Garden 2 (1).lua` | 646 KB | 545 | 1m 53.0s | PARTIALLY_RESOLVED | 100.0% |
+| `Grow a Garden.lua` | 804 KB | 1 | 10.6s | TRACE_ONLY | — |
+| `9eccab05cff67267.lua` | 222 KB | 1 | 15.7s | TRACE_ONLY | — |
+| `5ae248d6527b5c01.lua` | 171 KB | 1 | 4.6s | PARTIALLY_RESOLVED | — |
+
+「函數數量」是最後一輪 devirt 實際走訪的函式數；「常數覆蓋率」是**已取回常數／新常數請求**，不是還原正確率。狀態直接讀交付檔頭三態，信心附註不升級判詞。完整逐欄定義與原始輸出見
+[`Documentation/p745_perf_report.json`](Documentation/p745_perf_report.json)。
+
 ## 開發緣起與故事（Story & Credits）
 
 Revelune 是一個由 14 歲開發者在短短 4 個月內從零打造完成的開源專案。
@@ -57,8 +92,8 @@ copy config.example.json config.json   # 選用：外部工具路徑、上限、
 
 `npm install` 不裝任何東西，這是刻意的：這是一套會打開惡意檔案的安全工具，供應鏈表面越小越好。
 Lua 端的格式化由隨附的 `luafmt`／`astclean` 完成，每個測試都是自跑腳本。
-`npm test` 跑 **27 Node suites and 26 Python suites**：
-`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`。
+`npm test` 跑 **27 Node suites and 27 Python suites**：
+`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`。
 每個套件自己印出案數；本檔不抄那些數字，因為套件增加時抄過的數字已經過期兩次。
 `npm run regression` 會把 `sample/` 每支檔重跑一遍，`npm run equivalence` 重量配置設定的布局等價（是 token 守恆，不是語意證明）。
 
@@ -96,10 +131,10 @@ Hugging Face Lua Obfuscator Corpus 是 CC BY-SA 4.0、gated、研究用途，本
 並就地找到同資料夾的完整核心。靜態模式不執行腳本；深度還原與「安全體檢」各有自己的界線：
 `安全體檢` 是純靜態啟發式提示，不是安全保證；`PARTIALLY_RESOLVED`／`unproven_lift` 如實保留。
 
-- The archive is **7,456 entries — 390.6 MB unpacked, 186.7 MB of compressed stream
+- The archive is **7,460 entries — 390.7 MB unpacked, 186.7 MB of compressed stream
   (189.0 MB as the file you download)** (measured on the built zip, 2026-12-22; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  372.5 MiB unpacked / 180.2 MiB for the file — that difference is units, not drift) — and most of
+  372.6 MiB unpacked / 180.3 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
   178.3 MB) and the
@@ -111,7 +146,7 @@ Hugging Face Lua Obfuscator Corpus 是 CC BY-SA 4.0、gated、研究用途，本
 
 ## 文件導覽
 
-- 首頁（本檔）：安裝、拖檔、可驗證的廣、授權。
+- 首頁（本檔）：Luraph v15 核心主線、性能對照、安裝、拖檔、可驗證的廣、授權。
 - [`Documentation/README_DETAILS.md`](Documentation/README_DETAILS.md)：2026-12-21 以前的完整 README，clone 網址、封存數字與套件清單已同步更新，查歷史論述用。
 - [`Documentation/coverage_matrix.md`](Documentation/coverage_matrix.md)：三項數字與覆蓋矩陣。
 - [`Documentation/tool_research_p741.md`](Documentation/tool_research_p741.md)：disrobe／Luactopus／Hugging Face 逐源授權查證。

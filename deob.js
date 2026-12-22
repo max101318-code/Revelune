@@ -891,6 +891,22 @@ async function processFile(absInput, args) {
       fs.writeFileSync(sourcePath, fixed, 'latin1');
     }
 
+    if (plugin.name === 'luraph_v15') {
+      // v15.2: rewrite two-level closure makers into the v15.0 shape before the
+      // driver maps dispatchers. Exit 3 means this is not a v15.2 maker shape.
+      const { execFileSync } = require('child_process');
+      const { getPythonBin } = require('./src/pyenv');
+      const normPath = path.join(workdir || outdir, path.basename(absInput) + '.norm.lua');
+      try {
+        execFileSync(getPythonBin(), ['-I', path.join(__dirname, 'core', 'obfuscators', 'luraph_v15', 'normalize152.py'),
+          sourcePath, normPath], { stdio: ['ignore', 'ignore', 'inherit'] });
+        jobSource = fs.readFileSync(normPath, 'latin1');
+        sourcePath = normPath;
+      } catch (e) {
+        if (e.status !== 3) process.stderr.write(`[!] normalize152 failed: ${e.message}\n`);
+      }
+    }
+
     const job = new Job(absInput, jobSource, args, tracePath, args.debug, plugin.label);
     job.sourcePath = sourcePath;
     // Decided once, from the bytes this run holds, before any route picks a deliverable: the

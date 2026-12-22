@@ -11,7 +11,7 @@
 | 混淆器家族數 | **22** | `python -c "import json;d=json.load(open('src/signatures.json',encoding='utf-8'));print(len(set(d['signatures'])|set(d['tool_order']['by_verdict'])))"` → 21 個 `signatures` 鍵 + 1 個 `shell:psu_obfuscator` 派工鍵；`zero_obf` 只有簽名、`shell:psu_obfuscator` 只有派工，聯集 22 |
 | 位元組碼格式數 | **5** | `src/signatures.json` 的 `tool_order.by_kind`：`luau_bytecode`、`luau_bytecode_risky`、`lua_bytecode`、`luajit_bytecode`、`xlua_bytecode`；`tests/bytecode.test.js`、`tests/test_auto_decompile.py` 可重跑 |
 | 源文件方言 parser 裁決數 | **3（落地 1）** | p740 裁決：Luau→`bin/luau-ast.exe`、Lua 5.1→`luac -p`、LuaJIT→`luajit -bl`；目前只有 Luau 是統一交付閘（`tests/deobx.test.js`、`tests/test_auto_decompile.py`），另兩者仍在個別工具與測試層，不冒稱已接入 |
-| Luraph 版本數 | **5** | 4 個 detector 派工行（`luraph_v11`／`luraph_v14`／`luraph_v15`／`luraph_v151`，見 `src/signatures.json`），加 1 個 opt-in 引擎 `luraph_v152`（`auto-decompile.py` 的 `Tool("luraph_v152", ...)`，由 `tests/test_auto_decompile.py` 釘住）；v15.2 沒有 detector 行，所以是「部分」不是「支援」 |
+| Luraph 版本數 | **5** | 4 個 detector 派工行（`luraph_v11`／`luraph_v14`／`luraph_v15`／`luraph_v151`，見 `src/signatures.json`），加 1 個 opt-in 引擎 `luraph_v152`（`auto-decompile.py` 的 `Tool("luraph_v152", ...)`，由 `tests/test_auto_decompile.py` 釘住）；p745 另把上游 MIT 的 v15.2 maker 正規化併入 v15 主線，但仍沒有 detector 行，所以是「部分」不是「支援」 |
 
 對照用的公開數字（不是本輪實測）：disrobe README 自報 Lua 5.1–5.4／LuaJIT 2.1／Luau／GLua
 與 169 families／15 ecosystems；Luactopus README 自報 25 backends；
@@ -35,7 +35,7 @@ Hugging Face `bartholomort/lua-obfuscator-corpus` 自報 26,357 檔／17 混淆�
 | Luraph v14.x | 部分 | S:`signatures.luraph_v14`；T:`test_signatures.py`／`luraph_lua51_output.test.py` | 部分（D:Luraph detect only） | 支援（L:`luraph147`／`luraph148`／`luraph149`／`luau_vmp_luraph`） |
 | Luraph v15 | 支援 | S:`by_verdict.luraph_v15`；E:`luraph_v151`／`luraph_v152`；T:`test_v15_pair_freeze.py` | 部分（D:Luraph detect only） | 支援（L:`luraph15`／`luraph15_node`） |
 | Luraph v15.1 | 支援 | S:`signatures.luraph_v151`＋`by_verdict.luraph_v151`；T:`test_luraph_banner_probe.py` | 部分（D:Luraph detect only） | 支援（L:`luraph151`） |
-| Luraph v15.2 | 部分 | E:`Tool("luraph_v152", ...)`，opt-in、會執行輸入；T:`test_auto_decompile.py` | 不支援（D:未列 v15.2） | 不支援（L:最高 v15.1） |
+| Luraph v15.2 | 部分 | E:`Tool("luraph_v152", ...)`，opt-in、會執行輸入；p745 起 `core/obfuscators/luraph_v15/normalize152.py` 在主線把兩層 maker 正規化；T:`test_auto_decompile.py`／`test_normalize152.py` | 不支援（D:未列 v15.2） | 不支援（L:最高 v15.1） |
 | MoonVeil 1.4.x | 支援 | S:`by_verdict.moonveil`；T:`test_moonveil_cs145.py`／`devirt_driver.test.py` | 不支援（D:未列） | 支援（L:`moonveil`，1.4.4／1.4.5） |
 | MoonVeil 2.x | 部分 | S:`by_verdict.moonveil_2_0_26`＋E:`moonveil_profile`；T:`test_vm_profile_crosscheck.py` | 不支援（D:未列） | 不支援（L:未列 2.x） |
 | IronBrew2 | 支援 | S:`by_verdict.ironbrew2`；T:`test_signatures.py` | 支援（D:IronBrew2 full） | 支援（L:`ib2`） |

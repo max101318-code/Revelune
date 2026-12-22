@@ -19,6 +19,39 @@ ezez.ez（Discord：`ezez.ez`），協助者為 caomod2077；重散布或改作�
   要散布前得先向上游取得書面同意，不是「找不到授權檔就當它是 MIT」。
 - Apache-2.0 雖然寬鬆，但要求再散布二進位檔時**附上授權原文**，所以已隨附（見下方 unluau）。
 
+## 0. 核心 Luraph v15 外部貢獻（2026-12-22 納入）
+
+| 檔案 | 用途 | 授權（查證結果） | 依據 |
+|---|---|---|---|
+| `core/obfuscators/luraph_v15/normalize152.py` | 把 Luraph v15.2 的兩層 closure maker 正規化成 v15.0 maker 形狀；只在 `deob.js` 判定為 `luraph_v15` 時執行，沒有這種形狀就 exit 3 不改檔 | **MIT** | 上游 <https://github.com/caomod2077/Deobfuscator-Luraph-V15> 根目錄 `LICENSE` 為 MIT，`Copyright (c) 2026 caomod2077`；納入 commit `d941f25ccc8c6d0cd519aeaf00433dbba96c554b`（PR #10，作者 TurGangS） |
+| `core/obfuscators/luraph_v15/devirt.py`、`core/obfuscators/luraph_v15/driver.py`、`core/harness.py`、`deob.js`、`runtime/envlog.luau`、`src/driver.js` | 同一個 PR 的最小補丁：factory (-> proto) 綁定、harness 退出回報、常數輪失敗仍提升、JSON 路徑轉義、`keep_harness` 傳遞 | **MIT** | 同上；逐段以文字插入，完整的 MIT 授權與著作權聲明保留在本節 |
+
+完整 MIT 授權原文（逐字）：
+
+```
+MIT License
+
+Copyright (c) 2026 caomod2077
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## 1-bytecode-decompilers（位元組碼 → 原始碼）
 
 | 工具 | 在本專案的用途 | 授權（查證結果） | 依據 |
