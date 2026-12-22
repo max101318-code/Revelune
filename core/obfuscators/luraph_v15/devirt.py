@@ -587,11 +587,16 @@ class VMModel:
             if extra is None:
                 cap = CAP_BY_TID.get(tid)
                 extra = [cap.get(nm) if (cap is not None and nm) else None for nm in names]
-            ui = self.upvals_index()
-            while len(vals) < ui + 1 + len(extra):
-                vals.append(None)
-            for i, x in enumerate(extra[:len(names)]):
-                vals[ui + 1 + i] = x
+            # v15.0 makers can also expose extra arg names, but they have no factory
+            # keys: injecting [None, ...] there shifts the closure args and breaks
+            # the lift (p746 regression: 9eccab 451,788 B -> 1,498 B TRACE_ONLY).
+            # Only rewrite when at least one real factory/capture value exists.
+            if any(x is not None for x in extra):
+                ui = self.upvals_index()
+                while len(vals) < ui + 1 + len(extra):
+                    vals.append(None)
+                for i, x in enumerate(extra[:len(names)]):
+                    vals[ui + 1 + i] = x
         return vals
 
     def proto_of(self, cap):

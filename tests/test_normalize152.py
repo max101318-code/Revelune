@@ -144,6 +144,20 @@ def t_envlog_has_factory_wiring():
     assert "local jpath = R.gsub(path" in text
 
 
+def t_v150_maker_args_not_poisoned_by_none_factory_keys():
+    """p746 regression: a v15.0 maker with extra arg names but no factory keys
+    must not get [None, ...] injected into its closure args (9eccab 451,788 B
+    degraded to 1,498 B TRACE_ONLY). The rewrite is guarded by a real-value
+    check; assert that guard source-level so it cannot silently disappear.
+    """
+    text = (CORE / "obfuscators" / "luraph_v15" / "devirt.py").read_text(encoding="utf-8")
+    assert "if any(x is not None for x in extra):" in text
+    guard = text.index("if any(x is not None for x in extra):")
+    inject = text.index("vals[ui + 1 + i] = x", guard)
+    assert inject - guard < 400, "the injection must sit inside the guard"
+    assert "p746 regression" in text
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
     failed = []
