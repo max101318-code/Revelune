@@ -46,7 +46,7 @@
 - `LICENSE` 改為 GNU AGPL-3.0 官方全文在前、Revelune 作者與再散布要求附在文末；
   `NOTICE` 與 README 仍保留作者 **ezez.ez**、協助者 **caomod2077** 與特別致謝。
   目的是讓 GitHub 的 license metadata 能從 root LICENSE 認出 AGPL-3.0，而不是 NOASSERTION；
-  推送後覆核 API 結果如實記在第六節。
+  推送後 API 覆核結果如實記在第六節。
 
 ## 四、門檢結果
 
@@ -77,6 +77,9 @@
 
 ## 六、邊界與後刀
 
+- 推送後 GitHub API 覆核：description 與 homepage 已寫入，9 個 topics 全在，
+  license metadata 從 `NOASSERTION` 變成 `AGPL-3.0`（GitHub 的 SPDX 顯示值），
+  default branch `main`、stars 仍為 1，沒有灌 star。
 - v15.2 正規化只處理上游 PR #10 認得的兩層 maker 形狀；本輪沒有真實 v15.2 樣本可證明端到端提升，
   因此 maintenance 文件維持「部分」，不報 FULLY_RESOLVED。
 - 性能表量的是時間／已提升函式數／新常數請求取回率；它讓使用者能與對方 README 逐欄對照，
