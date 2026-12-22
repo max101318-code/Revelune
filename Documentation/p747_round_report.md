@@ -60,14 +60,39 @@
 
 ## 六、強度／深度（如實）
 
-- 強度 `145,029.6 / 145,047.6 = 1.0`，**未達 1.20**。語法閘是表示層／語法檢查工具，
-  不增加凍結語料可計分還原力；不灌水、不調權重、不縮分母。量測對最終包 `a5fb659b…`
-  進行，`p747_strength.log`，舊同日記錄移到 `strength_ledger_superseded_2026-12-22.json`。
+- 強度 `145,047.6 / 145,047.6 = 1.0`，**未達 1.20**。語法閘是表示層／語法檢查工具，
+  不增加凍結語料可計分還原力；不灌水、不調權重、不縮分母。最終量測對重發包
+  `3667fd0b…` 進行（`p747_strength_v2.log`；首輪 `a5fb659b…` 量到 `145,029.6`，
+  見 `p747_strength.log`），舊同日記錄移到 `strength_ledger_superseded_2026-12-22.json`。
 - 深度對 2026-12-21 帳本**全軸 Δ0**（`luraph_lifted`、`luraph_delivered_bytes`、
-  `moonveil_*`、`mv2026_*` 等 16 軸全 0），逐欄在 `p747_depth.log`，ledger 同綁 `a5fb659b…`，
-  舊同日記錄移到 `depth_ledger_superseded_2026-12-22.json`。語法閘不碰凍結語料，如實記錄。
+  `moonveil_*`、`mv2026_*` 等 16 軸全 0），逐欄在 `p747_depth_v2.log`，ledger 同綁
+  `3667fd0b…`，舊同日記錄移到 `depth_ledger_superseded_2026-12-22.json`。
+  語法閘不碰凍結語料，如實記錄。
 
-## 七、後刀
+## 七、exe 內嵌 README 修正（發布後自查抓到）
+
+- 首輪 install 後自查發現：桌面／包內的圖形 exe 是 p746 建的（`f6bbf819`，19:24），
+  但 p747 在 21:07 改了 README 的套件數（27→28 Python suites）並改了四份 Documentation。
+  `build_exe.py` 的 `core_specs()` 會把 `README.md` 與 `Documentation/` 內嵌進
+  `revelune_core/`，所以 exe 內仍是舊的「27 Node suites and 27 Python suites」。
+  實測從 CArchive 抽出 `revelune_core\README.md` 與 `README_DETAILS.md` 都印 27，
+  與 zip 內 README 的 28 不一致 —— 違反「README 改完先重建 exe 再重建 zip」鐵律。
+- 修正：先把 `tools/gui/_build` 移 bak，再用 `p733_auto_exe.py` 重建 exe
+  （`f6bbf819`→`2423c28ac2e79b7fd06e5054748206a0`，66,884,168 B；
+  從 CArchive 抽出內嵌 README 印「27 Node suites and 28 Python suites」已對齊）
+  並 bundle 進交付樹，然後**整圈重發**：
+  - 重建 zip `a5fb659b`→`3667fd0b6f7898563180e0760f60a932`（7,462 entries／189,025,194 B，
+    `RELEASE_ZIP_AUDIT PASS`）；舊包 `a5fb659b` 歸檔未刪。
+  - 八項體檢 lap4/5/6 全 8/8 PASS，放行記號都綁 `3667fd0b…`；凍 mtime 立刻 install，
+    桌面與安裝副本 zip 同 md5 `3667fd0b…`。
+  - verify_zip rc=0 `ZIP VERIFIED`、dispatcher 295 tests passed；
+    p180 MISMATCHES 0（sync SBOM.json／SHA256SUMS.txt 後）、p318 0、p550 rc0；
+    shipproof 兩側各 10/10 PROVEN。
+  - 強度／深度在 `3667fd0b…` 上重測（本報告第六節）。
+  - exe 66 MB 不進 GitHub。
+- 這是自查抓到的問題，不是測試綠了就發；照 p746 教訓「先檢查再發布」處置。
+
+## 八、後刀
 
 - 階段三仍餘：IR→Lua printer（token 守恆接 equivcheck）、第一個有內容的 Pass
   （需靜態證明等效，否則維持 `unproven_lift`）。
