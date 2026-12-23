@@ -281,6 +281,26 @@ t('dispatcher propagation refuses a state chain longer than its proof bound', ()
     + 'return ' + DISPATCH_CALL;
   assert.strictEqual(xorDecoderPass(src).text, src);
 });
+// A nested decoder argument only becomes a string literal after the inner decoder
+// folds. Bounded convergence folds both in one xorDecoderPass call without ever
+// relaxing a guard. This is the exact shape behind 5 of the 341 MoonVeil folds.
+const NESTED_CALL = (payload, key) => String.raw`(function(g,i) local l='' for Ga=0,#g-1 do l=l..Ha(ga(V(g,Ga+1),V(i,Ga%#i+1))) end return l end)('` + payload + `',` + key + `)`;
+const NESTED_SRC = DISPATCH_PRE + 'return Aa[' + NESTED_CALL(String.raw`\181\148\191\144`,
+  NESTED_CALL(String.raw`\187\158`, "'k'")) + ']';
+t('bounded convergence folds nested decoder arguments in one pass', () => {
+  const r = xorDecoderPass(NESTED_SRC);
+  assert.strictEqual(r.stats.folded, 2);
+  assert.strictEqual(r.stats.dispatcher_folds, 2);
+  assert.ok(r.text.includes('Aa["eaoe"]'), r.text);
+  assert.strictEqual(xorDecoderPass(r.text).stats.folded, 0, 'convergence is idempotent');
+  assert.ok(parses(r.text), 'converged output must pass the Luau parse gate');
+});
+t('bounded convergence keeps every guard on each round', () => {
+  const unsafe = DISPATCH_PRE + 'Ha=string.byte; ' + NESTED_SRC.slice(DISPATCH_PRE.length);
+  assert.strictEqual(xorDecoderPass(unsafe).text, unsafe);
+  const envUnsafe = 'local e={}; setfenv(1,e); ' + NESTED_SRC;
+  assert.strictEqual(xorDecoderPass(envUnsafe).text, envUnsafe);
+});
 t('MoonVeil 1.2.2 real sample folds the proven literal-argument closures', () => {
   const sample = path.join(__dirname, '..', 'decompiler-tools', '2-deobfuscators',
     'AxomMoonveilDeobfuscator', 'samples', 'moonveil-v1.2.2-sample.lua');
@@ -290,12 +310,13 @@ t('MoonVeil 1.2.2 real sample folds the proven literal-argument closures', () =>
   assert.strictEqual(before, 370);
   const r = xorDecoderPass(src);
   assert.ok(!r.stats.stopped, 'real sample must not hit a work budget');
-  assert.ok(r.stats.dispatcher_folds >= 336, 'dispatcher proof must fold the proven arm');
-  assert.ok((r.text.match(/function\(g,i\)/g) || []).length <= 34,
-    'only closures whose arguments are not literals may remain');
+  assert.ok(r.stats.dispatcher_folds >= 341, 'dispatcher proof must fold all 341 proven arms');
+  assert.ok((r.text.match(/function\(g,i\)/g) || []).length <= 29,
+    'only the 29 runtime-dependent argument closures may remain');
   assert.ok(parses(r.text), 'folded real sample must pass the Luau parse gate');
+  assert.strictEqual(xorDecoderPass(r.text).stats.folded, 0, 'real sample convergence is idempotent');
   const cleaned = clean(src);
-  assert.ok(cleaned.stats.dispatcher_folds >= 336);
+  assert.ok(cleaned.stats.dispatcher_folds >= 341);
   assert.ok(parses(cleaned.text));
 });
 t('hex literals fold; unsafe integers are refused', () => {

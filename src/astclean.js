@@ -1653,7 +1653,11 @@ function xorDispatcherEnvSafe(M, from, to) {
   return true;
 }
 
-function xorDecoderPass(src, budget = cleanBudget()) {
+// One bounded pass over the token stream. A nested decoder argument can hide a
+// second decoder whose arguments only become string literals after the inner one
+// folds (MoonVeil 1.2.2 has `Aa[(function(g,i)...)("...","...")]` inside outer
+// decoder calls), so xorDecoderPass below iterates this pass to a fixed point.
+function xorDecoderPassOnce(src, budget = cleanBudget()) {
   const stats = { folded: 0, dispatcher_folds: 0 };
   if (unsafeInterpolation(src, budget)) return { text: src, stats: { ...stats, stopped: 'interpolation' } };
   const deadline = Date.now() + 1000;
@@ -1727,6 +1731,25 @@ function xorDecoderPass(src, budget = cleanBudget()) {
   }
   if (Date.now() > deadline) return { text: src, stats: { ...stats, stopped: 'budget' } };
   return { text: edits.length ? applyEdits(src, edits, budget) : src, stats };
+}
+
+// Bounded convergence of the proven decoder pass. Every round re-runs the exact
+// same guards on already-proven output; no guard is relaxed and no Lua is executed.
+// Stops at a fixed point, a strict 4-round bound, or a budget/deadline stop. When
+// a later round stops on budget, earlier proven folds are kept and `stopped` is
+// reported honestly. The result is idempotent.
+function xorDecoderPass(src, budget = cleanBudget()) {
+  let text = src;
+  const stats = { folded: 0, dispatcher_folds: 0 };
+  for (let round = 0; round < 4; round++) {
+    const r = xorDecoderPassOnce(text, budget);
+    stats.folded += r.stats.folded || 0;
+    stats.dispatcher_folds += r.stats.dispatcher_folds || 0;
+    if (r.stats.stopped) { stats.stopped = r.stats.stopped; return { text, stats }; }
+    if (r.text === text || !r.stats.folded) break;
+    text = r.text;
+  }
+  return { text, stats };
 }
 
 // bit32/string calls on literal arguments, plus identity stubs (LPH_ENCSTR & co).

@@ -1820,3 +1820,28 @@ JavaScript mock host 裡**執行**受保護腳本的啟動階段以取得解密�
 不明輸入），上游公開對打數字僅作 prior art 引用，不作本樹交付主張；無等價性證明，
 交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`，不碰三態、不蓋 `FULLY_RESOLVED`。
 ZERO v2.21 VM 指令集與 IronBrew2 的提升空間仍如 p724/p726 所記，未動。
+
+## 2026-12-24（p754）階段一收口：有界收斂至 341/370 與驗收閘
+
+p732 記的「336/370、剩 34」是**單次** `xorDecoderPass` 的數字，不是 `clean()`
+的實際能力。逐 token 取證顯示那 34 並非全是「索引位置的字面量」：其中 5 處是
+**巢狀 decoder 實參**——外層解密閉包的第二個實參本身又是內層解密閉包，內層折出
+字面串後，外層才具備兩個字面實參。為此 `src/astclean.js` 把單輪本體抽成
+`xorDecoderPassOnce`，外層 `xorDecoderPass` 做最多 4 輪的有界收斂：每輪對已證
+輸出重跑完全相同的守衛，不鬆綁任何一格；遇到預算／deadline 如實回報 `stopped`
+並保留先前已證的折疊；收斂是冪等的。
+
+117,525 B 真實 MoonVeil 1.2.2 樣本：`xorDecoderPass` 單次呼叫即折 341／370，
+與 `clean()` 的多輪結果一致；`clean()` 輸出 md5
+`9bdedebd44447453ba7ce27695b88647` 與改前逐位元組相同（不傷現有成果）。
+剩 29 個閉包的兩實參皆為識別字，且至少一個在它所在的 `if/elseif` 狀態機分支內
+沒有任何字面量指派，其值必來自分支外的執行期狀態；只數「呼叫點前全文指派」會誤判
+（別的分支裡的單一字面量指派不代表本分支到達呼叫點時的值）。因此 341/370 是
+現有靜態證明下的安全上限，不是偷懶沒做完，也不得硬折那 29 處。
+
+新增 `tools/stage1_acceptance.py` 作為可重複驗收閘（檢查 341/370、冪等、解析閘、
+`clean()` 輸出 md5 釘選、29 處分支域不可折證據），以及
+`tests/test_stage1_acceptance.py` 17/17（含 3 項拆衛）；`tests/astclean.test.js`
+真樣本斷言收緊到 341／29，並補巢狀收斂正／反例。本工具不執行 Lua、不上網、
+不碰 FULL/PARTIAL/UNRESOLVED 三態；狀態如實維持 `PARTIALLY_RESOLVED`、
+`unproven_lift` 不摘，不宣稱 `FULLY_RESOLVED`。
