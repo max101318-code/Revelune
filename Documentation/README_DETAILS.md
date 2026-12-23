@@ -739,7 +739,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > (`node tests/x.test.js` / `python tests/x.py`) wired into `npm test` — zero
 > supply-chain surface, which matters for a security tool that opens hostile files.
 >
-> `npm test` runs 27 Node suites and 30 Python suites, every one of them self-running and
+> `npm test` runs 27 Node suites and 32 Python suites, every one of them self-running and
 > assert-based: `config`, `status`, `vmguard`, `review`, `traceout`, `zh`,
 > `engines`, `deobx`, `zero`, `zero_vm`, `luaxen`, `astclean`, `alias`, `remotefold`, `mvcontainer`, `verify`, `console`,
 > `bytecode`, `bcconsts`, `luafmt`, `equivcheck`, `launcher`, `provision`,
@@ -748,7 +748,7 @@ copy config.example.json config.json   # OPTIONAL: external tool paths, limits, 
 > `test_auto_decompile`, `test_signatures`, `test_platform`,
 > `test_sandbox`, `test_luau_inventory`, `test_sbom`, `test_benchmark`, `test_v15_pair_freeze`,
 > `test_lua_threat_audit`, `test_release_zip_audit`, `test_luraph_banner_probe`,
-> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`, `test_dualtrack_crosscheck`, `test_dualtrack_benchmark`, `test_ir_pipeline`, `test_normalize152`, `test_dialect_syntax_gate`, `test_envlog_trace_hook`, `test_ir_printer`. Each suite ends by printing its own case count
+> `test_opcode_map_infer`, `test_anti_sandbox_probe`, `test_vm_profile_crosscheck`, `test_obscura_lift`, `test_cipher_family_probe`, `test_moonveil_cs145`, `test_envlog_replay`, `test_dualtrack_crosscheck`, `test_dualtrack_benchmark`, `test_ir_pipeline`, `test_normalize152`, `test_dialect_syntax_gate`, `test_envlog_trace_hook`, `test_ir_printer`, `test_gui_i18n`, `test_ir_passes`. Each suite ends by printing its own case count
 > (`N tests passed`, and the
 > failing names when it is not all green), and that printed line is the claim - this file
 > deliberately does not copy those numbers into prose, because every test added to a suite

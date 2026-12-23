@@ -72,6 +72,7 @@ if ($NoCopy -or $same) {
     } elseif ($DryRun) {
         if ($Refresh -and (Test-Path $bat)) {
             Write-Host '[DryRun] 先將既有安裝備份到 Deobfuscator-Luraph-V15-master-backup-<時間>'
+            Write-Host '[DryRun] 再把套件內也存在的目標檔時間戳往回撥到 2000-01-01, 強制覆寫等長內容'
         }
         Write-Host ('[DryRun] robocopy "' + $Source + '" "' + $dest + '" /E /IS /IT /XD __pycache__ output deob_output input_downloads')
     } else {
@@ -83,6 +84,23 @@ if ($NoCopy -or $same) {
             robocopy $dest $backup /E /IS /IT /NFL /NDL /NJH /NJS /NP /XD __pycache__ output deob_output input_downloads inbox scratch | Out-Null
             if ($LASTEXITCODE -ge 8) { Write-Host "[X] 舊版備份失敗, robocopy 回 $LASTEXITCODE"; exit 1 }
             Write-Host "[OK] 舊版已備份: $backup"
+            # robocopy 把「大小相同 + 時間戳相同」當作 Same 直接略過, 就算有 /IS /IT 也一樣
+            # (2 秒 FAT 時間解析度會把快速連續寫入折成同一格), 因此等長檔案的內容更新會被靜默丟棄。
+            # 只把「套件裡也有」的目標檔時間戳往回撥, 讓來源永遠勝出; 目標獨有的檔(自行抓的工具、
+            # 使用者結果)既不撥時間戳也不被 /E 刪除。若某檔被鎖定而無法回撥, 如實記數並警告,
+            # 不靜默當作成功 (robocopy 後續若真的複製失敗會以 >=8 中止)。
+            $destAbs = (Resolve-Path -LiteralPath $dest).Path.TrimEnd('\')
+            $stampFailed = 0
+            Get-ChildItem -LiteralPath $dest -File -Recurse -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -notmatch '\\(__pycache__|output|deob_output|input_downloads|inbox|scratch)(\\|$)' } |
+                ForEach-Object {
+                    $rel = $_.FullName.Substring($destAbs.Length).TrimStart('\')
+                    if (Test-Path -LiteralPath (Join-Path $Source $rel) -PathType Leaf) {
+                        try { $_.LastWriteTime = [datetime]'2000-01-01T00:00:00' }
+                        catch { $stampFailed++ }
+                    }
+                }
+            if ($stampFailed -gt 0) { Write-Host "[!] 有 $stampFailed 個目標檔無法回撥時間戳 (可能被鎖定), 請確認更新結果" }
         }
         robocopy $Source $dest /E /IS /IT /NFL /NDL /NJH /NJS /NP /XD __pycache__ output deob_output input_downloads | Out-Null
         # robocopy uses 0-7 for success; only 8 and up mean files failed to copy

@@ -65,6 +65,16 @@ p747 與 p750 已補上兩刀：
   不上網、不改寫輸入；註解與原始位置不保留、字串統一雙引號皆如實揭露，非規範引號
   如實降為 UNPROVEN 不放寬檢查器；CONSERVED/UNPROVEN 是信心附註，不碰三態判詞。
 
-尚未啟動的後續刀：
-- 第一個真正有內容的 Pass（例如常數摺疊的 IR 版本），並為它做靜態等效證明；
-  證明不出來就維持 `unproven_lift`。
+p751 已補上第一個有內容的 Pass：
+- **窄域整數常數摺疊 Pass**——`tools/ir_passes.py`＋`tests/test_ir_passes.py` 落地（p751，
+  自測 8 案、單測 12 案全綠）。只摺疊 Add/Sub/Mul 且 |a|,|b|,|result| ≤ 2^31 的整數常量；
+  以 int64 不溢位與 IEEE-754 double 精確表示的雙重論證提出靜態等效證明，並以
+  `S0→parse→lift→fold→emit→render→S1→parse` 閉環＋結構差分確認每個改寫都落在已證明摺疊點，
+  越域（浮點、除法、字串、一元、跨型別、超界）一律 fail-closed 降 UNPROVEN。
+  CONSERVED/UNPROVEN 是信心附註，不碰三態判詞、不執行 Lua、不上網、不改寫輸入。
+
+同時 p751 將 GUI 介面預設改成英文並支援繁中／簡中／日文切換
+（`assets/gui_i18n.json`＋`tools/gui/revelune_gui.py`＋`tests/test_gui_i18n.py`）。
+
+至此階段三的四刀（IR 核心＋Pass 骨架、方言語法閘、IR→Lua printer、有內容的 Pass＋靜態證明）皆已落地；
+階段四～五仍未啟動。

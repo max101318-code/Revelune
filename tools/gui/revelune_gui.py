@@ -34,8 +34,54 @@ except ImportError:
     raise
 
 APP_VERSION = "v1.1"
-APP_TITLE = f"Revelune {APP_VERSION} — 本地反混淆"
+APP_TITLE = f"Revelune {APP_VERSION} — Local Deobfuscator"
 DEFAULT_PORT = 0  # 讓 pywebview 自己選 port
+
+# 介面四語（預設英文）：en / zh-Hant / zh-Hans / ja。
+# 所有 CJK 文案放在 assets/gui_i18n.json（hygiene 簡繁守衛豁免 assets/），
+# 本檔只保留 ASCII 鍵名與繁體註解，不在 .py 裡寫簡體或日文字形。
+I18N_SCHEMA = "revelune.gui-i18n/1"
+DEFAULT_LANG = "en"
+I18N_LANGS = ("en", "zh-Hant", "zh-Hans", "ja")
+I18N_FILE = "assets/gui_i18n.json"
+
+
+def _i18n_candidates() -> list[Path]:
+    """可能存放語言包的路徑，按優先順序：內嵌核心 → 就地解壓樹 → 開發源。"""
+    here = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False)
+            else Path(__file__).resolve().parent)
+    out: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        out.append(Path(meipass) / "revelune_core" / I18N_FILE)
+    for base in (here, here.parent, Path(__file__).resolve().parent.parent.parent):
+        out.append(base / I18N_FILE)
+    return out
+
+
+def load_i18n() -> dict:
+    """載入四語字典；找不到時如實回空表（前端 fall back 到英文字面），不崩潰。"""
+    for p in _i18n_candidates():
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if data.get("schema") == I18N_SCHEMA and isinstance(data.get("locales"), dict):
+                    return data
+            except Exception:
+                traceback.print_exc()
+    return {"schema": I18N_SCHEMA, "default": DEFAULT_LANG,
+            "lang_names": {}, "locales": {}}
+
+
+def tr(i18n: dict, key: str, lang: str = DEFAULT_LANG, **kw) -> str:
+    """後端訊息本地化；缺鍵時回英文字面再回鍵名，不靜默吞掉。"""
+    locs = i18n.get("locales", {})
+    table = locs.get(lang) or locs.get(i18n.get("default", DEFAULT_LANG)) or {}
+    text = table.get(key) or locs.get(DEFAULT_LANG, {}).get(key) or key
+    try:
+        return text.format(**kw)
+    except Exception:
+        return text
 
 
 def runtime_root() -> Path:
@@ -222,7 +268,7 @@ def engine_info() -> dict:
 
 
 HTML = r"""<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -242,6 +288,10 @@ HTML = r"""<!DOCTYPE html>
     background: linear-gradient(135deg, var(--accent), var(--accent2)); }
   header h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: .3px; }
   header .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  header .spacer { margin-left: auto; }
+  select#lang { font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px;
+    background: var(--panel2); color: var(--fg); border: 1px solid var(--line); cursor: pointer; }
+  select#lang:hover { border-color: var(--accent); }
   main { padding: 20px 22px 26px; max-width: 900px; }
   .card { background: var(--panel); border: 1px solid var(--line);
     border-radius: 12px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
@@ -279,15 +329,17 @@ HTML = r"""<!DOCTYPE html>
 <header>
   <div class="logo"></div>
   <div>
-    <h1>Revelune <span class="tag" id="version">__APP_VERSION__</span> <span class="tag" id="engine">引擎：準備中…</span></h1>
-    <div class="sub">Luraph / MoonVeil / Luau 反混淆 · 清淡黑箱，檔案只在你的電腦上處理</div>
+    <h1>Revelune <span class="tag" id="version">__APP_VERSION__</span> <span class="tag" id="engine" data-i18n="engine_loading">Engine: starting…</span></h1>
+    <div class="sub" data-i18n="subtitle"></div>
   </div>
+  <div class="spacer"></div>
+  <select id="lang" title="Language" aria-label="Language"></select>
 </header>
 <main>
   <div class="card">
     <div class="drop" id="drop">
-      拖入 Lua / Luau 檔案，或 <b>點這裡選擇</b><br>
-      <span style="font-size:12px">支援 .lua / .luau / .txt，可選資料夾批次處理</span>
+      <span data-i18n-html="drop_main"></span><br>
+      <span style="font-size:12px" data-i18n="drop_sub"></span>
     </div>
     <input type="file" id="picker" multiple accept=".lua,.luau,.txt" style="display:none">
     <div class="file" id="fileBox">
@@ -295,59 +347,64 @@ HTML = r"""<!DOCTYPE html>
       <div class="meta" id="fileMeta"></div>
     </div>
     <div class="row">
-      <button class="primary" id="run" disabled>開始還原</button>
-      <button id="audit" disabled>安全體檢</button>
-      <label class="chk"><input type="checkbox" id="static" checked> 純靜態模式（不執行腳本）</label>
-      <label class="chk"><input type="checkbox" id="detect"> 僅偵測混淆器</label>
-      <span class="status" id="status">等待檔案</span>
+      <button class="primary" id="run" disabled data-i18n="btn_run"></button>
+      <button id="audit" disabled data-i18n="btn_audit"></button>
+      <label class="chk"><input type="checkbox" id="static" checked> <span data-i18n="chk_static"></span></label>
+      <label class="chk"><input type="checkbox" id="detect"> <span data-i18n="chk_detect"></span></label>
+      <span class="status" id="status" data-i18n="status_wait"></span>
     </div>
-    <div class="hint" style="margin-top:8px">
-      <b style="color:var(--accent2)">安全體檢</b>只做靜態掃描（不執行腳本），彙整外部網址、可疑後門 API 與殘留未解密區塊，
-      結果存成原檔旁的 <code>_體檢.json</code>。這是啟發式提示，不是「安全」保證。
-    </div>
-    <div class="hint" id="deepHint" style="display:none">
-      <b style="color:var(--warn)">深度還原模式</b>會在沙盒中執行可疑腳本以還原加密字串，只對你信任的檔案使用。
-      需要完整引擎與 Python；請確認上方引擎徽章顯示「完整引擎」。
-    </div>
+    <div class="hint" style="margin-top:8px" data-i18n-html="audit_hint"></div>
+    <div class="hint" id="deepHint" style="display:none" data-i18n-html="deep_hint"></div>
   </div>
 
   <div class="card">
     <div class="row" style="margin-top:0">
-      <strong>執行日誌</strong>
-      <button id="clear" style="margin-left:auto">清空</button>
+      <strong data-i18n="log_title"></strong>
+      <button id="clear" style="margin-left:auto" data-i18n="btn_clear"></button>
     </div>
-    <pre id="log">Revelune GUI 就緒。選擇檔案後按「開始還原」。
-提示：純靜態模式不會執行你的腳本，適合處理來路不明的檔案。</pre>
-    <div class="hint">
-      還原結果會輸出到原始檔旁邊的 <code>_反混淆.lua</code>，原始檔保持不變。<br>
-      檔頭的 <code>PARTIALLY_RESOLVED</code> / <code>unproven_lift</code> 標記如實保留，
-      本工具不會把未證明完全等效的結果冒充為 <code>FULLY_RESOLVED</code>。
-    </div>
+    <pre id="log"></pre>
+    <div class="hint" data-i18n-html="output_hint"></div>
   </div>
 </main>
 <script>
+  const I18N = __I18N_JSON__;
+  const LANG_NAMES = __LANG_NAMES_JSON__;
+  const DEFAULT_LANG = "__DEFAULT_LANG__";
   const $ = id => document.getElementById(id);
   const drop = $('drop'), picker = $('picker'), run = $('run'), audit = $('audit'),
-        status = $('status'), log = $('log'), fileBox = $('fileBox');
+        status = $('status'), log = $('log'), fileBox = $('fileBox'), langSel = $('lang');
   let paths = [];
+  let curLang = DEFAULT_LANG;
+  let statusState = { key: 'status_wait', cls: '', args: {} };
+  let lastEngine = null;
+  let logHasOutput = false;
 
-  function setStatus(text, cls) {
-    status.textContent = text;
-    status.className = 'status ' + (cls || '');
+  function t(key, args) {
+    const table = I18N[curLang] || {};
+    const fallback = I18N[DEFAULT_LANG] || {};
+    let s = table[key] || fallback[key] || key;
+    if (args) for (const k of Object.keys(args)) s = s.split('{' + k + '}').join(String(args[k]));
+    return s;
+  }
+  function setStatus(key, cls, args) {
+    statusState = { key: key, cls: cls || '', args: args || {} };
+    status.textContent = t(key, statusState.args);
+    status.className = 'status ' + statusState.cls;
   }
   function appendLog(text) {
     log.textContent += (log.textContent.endsWith('\n') ? '' : '\n') + text;
     log.scrollTop = log.scrollHeight;
+    logHasOutput = true;
   }
   function showFiles(list) {
     paths = list.filter(p => /\.(lua|luau|txt)$/i.test(p));
-    if (!paths.length) { setStatus('沒有可用的 Lua 檔案', 'err'); return; }
+    if (!paths.length) { setStatus('status_no_files', 'err'); return; }
     fileBox.classList.add('show');
-    $('fileName').textContent = paths.length === 1 ? paths[0] : (paths.length + ' 個檔案');
-    $('fileMeta').textContent = paths.length === 1 ? '已選取 1 個檔案' : paths.slice(0,3).join('\n');
+    $('fileName').textContent = paths.length === 1 ? paths[0] : t('status_multi_files', { n: paths.length });
+    $('fileMeta').textContent = paths.length === 1 ? t('status_one_file') : paths.slice(0,3).join('\n');
     run.disabled = false;
     audit.disabled = false;
-    setStatus(paths.length + ' 個檔案待處理');
+    setStatus('status_pending', '', { n: paths.length });
   }
   // 供 Python 端呼叫：WebView2 的 File.path 是空的，真實路徑由 pywebview 的
   // DOM drop/change 事件（event.dataTransfer.files[].pywebviewFullPath）注入。
@@ -358,69 +415,102 @@ HTML = r"""<!DOCTYPE html>
   // drop 與 picker 的 change 都由 Python 的 pywebview.dom 處理器接管（見 setup_dom），
   // 因此在這裡只做視覺回饋，不再自己讀 f.path。
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); });
-  $('clear').addEventListener('click', () => { log.textContent = ''; });
+  $('clear').addEventListener('click', () => { log.textContent = ''; logHasOutput = false; });
   $('static').addEventListener('change', () => {
     $('deepHint').style.display = $('static').checked ? 'none' : 'block';
   });
 
   function showEngine(info) {
+    lastEngine = info;
     const el = $('engine');
     if (info.has_full) {
-      el.textContent = '引擎：完整包' + (info.has_python ? ' + Python' : '（缺 Python，深度還原不可用）');
+      el.textContent = info.has_python ? t('engine_full_plus_py') : t('engine_full_no_py');
       el.style.color = info.has_python ? 'var(--accent2)' : 'var(--warn)';
     } else {
-      el.textContent = '引擎：內嵌精簡（靜態清理）';
+      el.textContent = t('engine_embedded');
       el.style.color = 'var(--warn)';
     }
   }
 
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : DEFAULT_LANG;
+    document.documentElement.lang = curLang;
+    try { localStorage.setItem('revelune_lang', curLang); } catch (e) {}
+    langSel.value = curLang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    // 動態狀態一併重譯（不覆蓋已累積的日誌內容）
+    setStatus(statusState.key, statusState.cls, statusState.args);
+    if (paths.length) {
+      $('fileName').textContent = paths.length === 1 ? paths[0] : t('status_multi_files', { n: paths.length });
+      $('fileMeta').textContent = paths.length === 1 ? t('status_one_file') : paths.slice(0,3).join('\n');
+    }
+    if (lastEngine) showEngine(lastEngine);
+    if (!logHasOutput) log.textContent = t('log_ready');
+  }
+  for (const code of Object.keys(LANG_NAMES)) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = LANG_NAMES[code];
+    langSel.appendChild(opt);
+  }
+  langSel.addEventListener('change', () => applyLang(langSel.value));
+  let savedLang = DEFAULT_LANG;
+  try { savedLang = localStorage.getItem('revelune_lang') || DEFAULT_LANG; } catch (e) {}
+  log.textContent = t('log_ready');
+
   run.addEventListener('click', async () => {
     run.disabled = true;
-    setStatus('處理中…', 'run');
+    setStatus('status_processing', 'run');
     const opts = {
       staticOnly: $('static').checked,
       detect: $('detect').checked,
       allowExecute: !$('static').checked && !$('detect').checked,
     };
     try {
-      const res = await window.pywebview.api.restore(paths, opts);
+      const res = await window.pywebview.api.restore(paths, opts, curLang);
       if (res.log) appendLog(res.log);
-      if (res.ok) { setStatus('完成', 'ok'); }
-      else { setStatus('失敗', 'err'); }
+      if (res.ok) { setStatus('status_done', 'ok'); }
+      else { setStatus('status_failed', 'err'); }
     } catch (e) {
-      appendLog('[GUI 錯誤] ' + e);
-      setStatus('錯誤', 'err');
+      appendLog(t('log_gui_error', { e: e }));
+      setStatus('status_error', 'err');
     }
     run.disabled = false;
   });
 
   audit.addEventListener('click', async () => {
     audit.disabled = true;
-    setStatus('體檢中…', 'run');
+    setStatus('status_auditing', 'run');
     try {
-      const res = await window.pywebview.api.audit(paths);
+      const res = await window.pywebview.api.audit(paths, curLang);
       if (res.log) appendLog(res.log);
-      if (res.ok) { setStatus('體檢完成', 'ok'); }
-      else { setStatus('體檢失敗', 'err'); }
+      if (res.ok) { setStatus('status_audit_done', 'ok'); }
+      else { setStatus('status_audit_failed', 'err'); }
     } catch (e) {
-      appendLog('[體檢錯誤] ' + e);
-      setStatus('錯誤', 'err');
+      appendLog(t('log_audit_error', { e: e }));
+      setStatus('status_error', 'err');
     }
     audit.disabled = false;
   });
 
   window.addEventListener('pywebviewready', async () => {
-    setStatus('就緒');
-    appendLog('Revelune __APP_VERSION__ 就緒。');
+    applyLang(savedLang);
+    setStatus('status_ready');
+    appendLog(t('log_ready_version', { version: '__APP_VERSION__' }));
     try {
       const info = await window.pywebview.api.engine_info();
       showEngine(info);
       if (!info.has_full) {
-        appendLog('未找到桌面完整包，使用內嵌精簡引擎（靜態清理）。把 Revelune-*.zip 放桌面可啟用完整引擎。');
+        appendLog(t('log_no_full'));
       } else if (!info.has_python) {
-        appendLog('完整包已找到，但缺 Python，深度還原不可用；靜態清理仍可用。');
+        appendLog(t('log_no_py'));
       }
-    } catch (e) { appendLog('[引擎偵測錯誤] ' + e); }
+    } catch (e) { appendLog(t('log_engine_error', { e: e })); }
   });
 </script>
 </body>
@@ -433,6 +523,10 @@ class Api:
 
     def __init__(self):
         self._busy = False
+        self.i18n = load_i18n()
+
+    def _t(self, key: str, lang: str | None, **kw) -> str:
+        return tr(self.i18n, key, lang or DEFAULT_LANG, **kw)
 
     def engine_info(self) -> dict:
         return engine_info()
@@ -441,18 +535,18 @@ class Api:
         """首次啟動時解壓完整包（較慢，放背景執行緒呼叫）；完成後回報狀態。"""
         return engine_info()
 
-    def audit(self, paths) -> dict:
+    def audit(self, paths, lang=None) -> dict:
         """安全體檢：對每個選取的檔呼叫 tools/lua_threat_audit.py（純靜態，不執行輸入）。
 
         報告落在原檔旁的 <name>_體檢.json；原始檔保持不變。工具找不到時如實回報，
         不假裝完成。用可攜 Python（若可用），否則用系統 python。
         """
         if not paths:
-            return {"ok": False, "log": "沒有選取檔案"}
+            return {"ok": False, "log": self._t("err_no_selection", lang)}
         root = runtime_root()
         tool = root / "tools" / "lua_threat_audit.py"
         if not tool.exists():
-            return {"ok": False, "log": f"找不到安全體檢工具：{tool}"}
+            return {"ok": False, "log": self._t("err_no_audit_tool", lang, tool=tool)}
         py = find_python()
         if not py:
             py = Path(sys.executable)
@@ -470,53 +564,60 @@ class Api:
                 r = subprocess.run(cmd, cwd=str(root), env=env, capture_output=True,
                                    text=True, encoding="utf-8", errors="replace", timeout=300)
                 out = (r.stdout or "") + (r.stderr or "")
-                logs.append(out.strip() or "(無輸出)")
+                logs.append(out.strip() or self._t("log_no_output", lang))
                 if r.returncode != 0:
                     all_ok = False
-                    logs.append(f"[結束碼 {r.returncode}]")
+                    logs.append(self._t("err_exit_code", lang, code=r.returncode))
                 elif report.exists():
                     try:
                         data = json.loads(report.read_text(encoding="utf-8"))
-                        logs.append(f"判定：{data.get('verdict')}　"
-                                    f"網路 {data.get('counts', {}).get('network', 0)} / "
-                                    f"後門 {data.get('counts', {}).get('backdoor', 0)} / "
-                                    f"嚴重 {data.get('counts', {}).get('critical', 0)}　"
-                                    f"報告：{report.name}")
+                        c = data.get("counts", {})
+                        logs.append(self._t("audit_verdict", lang,
+                                            verdict=data.get("verdict"),
+                                            network=c.get("network", 0),
+                                            backdoor=c.get("backdoor", 0),
+                                            critical=c.get("critical", 0),
+                                            report=report.name))
                     except Exception:
                         pass
             except Exception as e:
                 all_ok = False
-                logs.append(f"[錯誤] {e!r}")
+                logs.append(self._t("err_exception", lang, e=repr(e)))
         return {"ok": all_ok, "log": "\n".join(logs)}
 
-    def restore(self, paths, options=None) -> dict:
+    def restore(self, paths, options=None, lang=None) -> dict:
         options = options or {}
         if self._busy:
-            return {"ok": False, "log": "已有任務在處理中"}
+            return {"ok": False, "log": self._t("err_busy", lang)}
         if not paths:
-            return {"ok": False, "log": "沒有選取檔案"}
+            return {"ok": False, "log": self._t("err_no_selection", lang)}
         self._busy = True
         try:
-            return self._restore_impl(paths, options)
+            return self._restore_impl(paths, options, lang)
         except Exception:
-            return {"ok": False, "log": "[崩潰]\n" + traceback.format_exc()}
+            return {"ok": False, "log": self._t("err_crash", lang,
+                                                trace=traceback.format_exc())}
         finally:
             self._busy = False
 
-    def _restore_impl(self, paths, options) -> dict:
+    def _restore_impl(self, paths, options, lang=None) -> dict:
         node = find_node()
         root = runtime_root()
         deob = root / "deob.js"
         if not node or not node.exists():
-            return {"ok": False, "log": f"找不到 node.exe。root={root}, node={node}"}
+            return {"ok": False, "log": self._t("err_no_node", lang,
+                                                root=root, node=node)}
         if not deob.exists():
-            return {"ok": False, "log": f"找不到 deob.js。root={root}"}
+            return {"ok": False, "log": self._t("err_no_deob", lang, root=root)}
 
         full = find_full_core()
-        engine = "完整引擎（含 decompiler-tools）" if full else "內嵌精簡引擎（靜態清理）"
+        engine = (self._t("backend_engine_full", lang) if full
+                  else self._t("backend_engine_embedded", lang))
         py = find_python()
-        logs = [f"執行核心：{root}", f"引擎：{engine}",
-                f"Node：{node}", f"Python：{py or '未找到（深度還原需要）'}"]
+        logs = [self._t("backend_core", lang, root=root),
+                f"{self._t('backend_node', lang, node=node)}",
+                self._t("backend_python", lang, py=py or self._t("backend_py_missing", lang))]
+        logs.insert(1, f"Engine: {engine}")
         all_ok = True
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
@@ -551,16 +652,16 @@ class Api:
                     text=True, encoding="utf-8", errors="replace", timeout=1800,
                 )
                 out = (r.stdout or "") + (r.stderr or "")
-                logs.append(out.strip() or "(無輸出)")
+                logs.append(out.strip() or self._t("log_no_output", lang))
                 if r.returncode not in (0,):
                     all_ok = False
-                    logs.append(f"[結束碼 {r.returncode}]")
+                    logs.append(self._t("err_exit_code", lang, code=r.returncode))
             except subprocess.TimeoutExpired:
                 all_ok = False
-                logs.append("[逾時] 單檔處理超過 30 分鐘，已停止")
+                logs.append(self._t("err_timeout", lang))
             except Exception as e:
                 all_ok = False
-                logs.append(f"[錯誤] {e!r}")
+                logs.append(self._t("err_exception", lang, e=repr(e)))
         return {"ok": all_ok, "log": "\n".join(logs)}
 
 
@@ -622,9 +723,28 @@ def setup_dom():
         traceback.print_exc()
 
 
+def build_html(i18n: dict | None = None) -> str:
+    """把版本與四語字典注入 HTML 範本（純字串替換，不執行任何程式）。"""
+    i18n = i18n if i18n is not None else load_i18n()
+    locales = i18n.get("locales", {})
+    lang_names = i18n.get("lang_names", {})
+    default_lang = i18n.get("default", DEFAULT_LANG)
+    if default_lang not in locales:
+        default_lang = DEFAULT_LANG
+    # 轉義 "</" 避免字典裡的 HTML 標籤意外閉合 <script>；JSON 解析後還原成原字串。
+    def _js(obj) -> str:
+        return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+    return (HTML
+            .replace("__APP_VERSION__", APP_VERSION)
+            .replace("__I18N_JSON__", _js(locales))
+            .replace("__LANG_NAMES_JSON__", _js(lang_names))
+            .replace("__DEFAULT_LANG__", default_lang))
+
+
 def main():
     api = Api()
-    html = HTML.replace("__APP_VERSION__", APP_VERSION)
+    html = build_html(api.i18n)
     webview.create_window(APP_TITLE, html=html, js_api=api, width=940, height=720,
                           min_size=(700, 500), background_color="#0f1117")
     webview.start(gui="edgechromium", private_mode=False, func=setup_dom)

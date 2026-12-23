@@ -133,6 +133,55 @@ tUnless(!PWSH, '-Refresh backs up the old install before replacing its files', (
   }
 });
 
+tUnless(!PWSH, '-Refresh overwrites equal-size files even when timestamps match', () => {
+  // robocopy /E /IS /IT treats a same-size + same-timestamp pair as "Same" and skips it
+  // at 2s FAT granularity, so a content-only change to an equal-length file was silently
+  // dropped (p751 verify_zip: shortcut.test.js asserted "new build\n" but got "old build\n").
+  // Pin both timestamps to the same value to make that failure deterministic, then prove
+  // the installer now forces the source to win without deleting destination-only files.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shortcut-same-'));
+  try {
+    const source = path.join(tmp, 'source');
+    const destRoot = path.join(tmp, 'LuaRestore');
+    const dest = path.join(destRoot, 'Deobfuscator-Luraph-V15-master');
+    const desk = path.join(tmp, 'Desktop');
+    for (const root of [source, dest]) {
+      fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
+      fs.mkdirSync(path.join(root, 'src'), { recursive: true });
+      fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
+      fs.writeFileSync(path.join(root, 'START.bat'), '@echo off\r\n');
+      fs.copyFileSync(path.join(ROOT, 'assets', 'icon.ico'), path.join(root, 'assets', 'icon.ico'));
+    }
+    fs.copyFileSync(PS1, path.join(source, 'tools', 'make-shortcut.ps1'));
+    const srcFile = path.join(source, 'src', 'astclean.js');
+    const dstFile = path.join(dest, 'src', 'astclean.js');
+    // identical length (10 bytes) AND identical timestamp
+    fs.writeFileSync(srcFile, 'new build\n');
+    fs.writeFileSync(dstFile, 'old build\n');
+    const pinned = new Date('2020-01-01T00:00:00Z');
+    fs.utimesSync(srcFile, pinned, pinned);
+    fs.utimesSync(dstFile, pinned, pinned);
+    // a destination-only file (self-fetched tool) must survive the refresh untouched
+    fs.mkdirSync(path.join(dest, 'decompiler-tools', '_downloaded'), { recursive: true });
+    const keep = path.join(dest, 'decompiler-tools', '_downloaded', 'keep.txt');
+    fs.writeFileSync(keep, 'user fetched\n');
+    execFileSync(PWSH, ['-NoProfile', '-ExecutionPolicy', 'Bypass',
+      '-File', path.join(source, 'tools', 'make-shortcut.ps1'), '-Refresh',
+      '-DestRoot', destRoot, '-DesktopDir', desk], { encoding: 'utf8' });
+    assert.strictEqual(fs.readFileSync(dstFile, 'utf8'), 'new build\n');
+    assert.strictEqual(fs.readFileSync(keep, 'utf8'), 'user fetched\n');
+    // backup must run before backdating, so the outgoing copy keeps its real timestamp
+    const backups = fs.readdirSync(destRoot).filter((n) => n.startsWith('Deobfuscator-Luraph-V15-master-backup-'));
+    assert.strictEqual(backups.length, 1, 'exactly one outgoing backup');
+    assert.strictEqual(fs.readFileSync(path.join(destRoot, backups[0], 'src', 'astclean.js'), 'utf8'), 'old build\n');
+    const sentinel = new Date('2000-01-01T00:00:00Z').getTime();
+    assert.ok(fs.statSync(path.join(destRoot, backups[0], 'src', 'astclean.js')).mtimeMs > sentinel,
+      'backup must keep the real timestamp, not the backdated sentinel');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 t('the Revelune icon travels inside the package, not from this workspace', () => {
   // the shortcut points at <install>\assets\icon.ico, so a recipient who only has the
   // zip gets the same picture only while that file ships with the zip.

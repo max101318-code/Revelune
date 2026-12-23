@@ -79,8 +79,8 @@ When the Python interpreter is not `python`, set `PYTHON_BIN` (`set PYTHON_BIN=p
 
 ### Testing
 
-`npm test` runs **27 Node suites and 30 Python suites**:
-`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`、`test_dialect_syntax_gate`、`test_envlog_trace_hook`、`test_ir_printer`。
+`npm test` runs **27 Node suites and 32 Python suites**:
+`config`、`status`、`vmguard`、`review`、`traceout`、`zh`、`engines`、`deobx`、`zero`、`zero_vm`、`luaxen`、`astclean`、`alias`、`remotefold`、`mvcontainer`、`verify`、`console`、`bytecode`、`bcconsts`、`luafmt`、`equivcheck`、`launcher`、`provision`、`shortcut`、`language`、`hygiene`、`banner_window` | `structure_deflatten`、`devirt_driver`、`luraph_lua51_output`、`test_self_running_suites`、`test_portable`、`test_auto_decompile`、`test_signatures`、`test_platform`、`test_sandbox`、`test_luau_inventory`、`test_sbom`、`test_benchmark`、`test_v15_pair_freeze`、`test_lua_threat_audit`、`test_release_zip_audit`、`test_luraph_banner_probe`、`test_opcode_map_infer`、`test_anti_sandbox_probe`、`test_vm_profile_crosscheck`、`test_obscura_lift`、`test_cipher_family_probe`、`test_moonveil_cs145`、`test_envlog_replay`、`test_dualtrack_crosscheck`、`test_dualtrack_benchmark`、`test_ir_pipeline`、`test_normalize152`、`test_dialect_syntax_gate`、`test_envlog_trace_hook`、`test_ir_printer`、`test_gui_i18n`、`test_ir_passes`。
 Each suite prints its own case count; this file does not copy those numbers, because copying them drifted twice as suites grew.
 `npm run regression` re-runs every file in `sample/`; `npm run equivalence` re-checks layout equivalence (token conservation, not a semantic proof).
 
@@ -124,10 +124,10 @@ disrobe is source-available proprietary and Luactopus has no whole-repo license;
 
 The archive's `Revelune-GUI-v1.1.exe` is a real graphical window: unzip and double-click, and it embeds Node, a portable Python and `luau-ast`, then finds the full core in the same folder. Static mode does not execute scripts; deep lifting and the "safety audit" each have their own boundary: the safety audit is a purely static heuristic hint, not a security guarantee, and `PARTIALLY_RESOLVED` / `unproven_lift` are kept honestly.
 
-- The archive is **7,480 entries — 391.0 MB unpacked, 187.1 MB of compressed stream
-  (189.3 MB as the file you download)** (measured on the built zip, 2026-12-23; **1 MB here is
+- The archive is **7,484 entries — 391.1 MB unpacked, 187.1 MB of compressed stream
+  (189.4 MB as the file you download)** (measured on the built zip, 2026-12-23; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  372.9 MiB unpacked / 180.6 MiB for the file — that difference is units, not drift) — and most of
+  373.0 MiB unpacked / 180.6 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   297.9 MB / 7,158 entries; the 108 native .exe/.dll/.jar files inside that folder are
   178.3 MB) and the
