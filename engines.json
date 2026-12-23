@@ -627,6 +627,24 @@
    ],
    "needsNote": "上游純 Python 套件已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/LuraphBufferDeobfuscator/_upstream/, 依賴在 _deps/; 需要 Java 8+ (用 DEOB_JAVA_EXE 或 PATH 或可攜 JRE). 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/luraph_buffer.py; 直接照 cmd 手動呼叫不會得到 wrapper 的部分還原頭, 屬已知限制.",
    "timeout": 600
+  },
+  {
+   "name": "goldzik_luraph_deob",
+   "label": "goldzik1/luraph-deobfuscator v0.1.0 (MIT commit 0aba9f72…, 逐位元組 vendored 於 2-deobfuscators/GoldzikLuraphDeobfuscator/, 見該夾 SOURCE.txt; 偏求值 partial evaluation 去虛擬化 Luraph v14.0–v15.2, 會在隔離 JS mock host 內執行輸入啟動階段以取得解密金鑰, 比照 goofy: detect 留空、不進任何棒次列、只能 --order goldzik_luraph_deob,... 手動點名, 請只用在自己有權執行的檔上; tools/goldzik_luraph_deob.py 永不帶 --verify、加部分還原頭、拒空/同路徑/非 Luraph 輸入. 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "python",
+    "$DEOB_ROOT/tools/goldzik_luraph_deob.py",
+    "{input}",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/2-deobfuscators/GoldzikLuraphDeobfuscator/deob.js"
+   ],
+   "needsNote": "上游純 JavaScript 零依賴已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/GoldzikLuraphDeobfuscator/ (344 檔, 3,775,229 B, 見 SOURCE.txt), 需 Node.js >= 20. 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/goldzik_luraph_deob.py; 直接照 cmd 呼叫不會得到部分還原頭, 屬已知限制.",
+   "timeout": 600
   }
  ]
 }

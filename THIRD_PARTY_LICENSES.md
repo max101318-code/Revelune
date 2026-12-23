@@ -682,3 +682,31 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   p739 寫的純標準函式庫工具，不是 vendored 上游，無第三方授權義務。
   它只統計解密器運算形狀 Token 並比對從本樹真實語料量出的家族表，
   不執行輸入、不還原常數、不散布任何樣本本體。
+
+## 2026-12-23（p753）新增：GoldzikLuraphDeobfuscator（goldzik1/luraph-deobfuscator）
+
+- 上游：`goldzik1/luraph-deobfuscator` v0.1.0，**MIT** —
+  `Copyright (c) 2026 goldzik1`。釘選 commit
+  `0aba9f728d4f8022806da78bbf2fd5378b7d5880`（HEAD，2026-12-23T12:34:31Z），
+  2026-12-23 以 codeload.zip 抓取（1,367,919 B，sha256
+  `6ae93fe573fa4294f270d7afa382e26f74493cd103d5fa2dad9c330d5c7f4944`）。
+- 344 個 regular files、3,775,229 B 逐位元組放在
+  `2-deobfuscators/GoldzikLuraphDeobfuscator/`（344/344 檔 md5 與新鮮 codeload
+  解壓相同，見 `scratch/p753_vendor_verify.log`），未刪任何檔。MIT LICENSE
+  （1,065 B，md5 `8441e941969f67ef2953c40059325bd7`，git blob sha1
+  `59eae16e37e308803d6022ddf5064660efba2a5f`）逐位元組保留在
+  根目錄 `GoldzikLuraphDeobfuscator/LICENSE`；`SOURCE.txt` 記出處、commit、
+  sha256 與「上游零改動」宣告。外層 `tools/goldzik_luraph_deob.py` 是我們自己寫的，
+  不屬於上游。
+- 零第三方執行期依賴（純 JavaScript，Node.js >= 20）。
+- 方法與安全邊界（如實）：偏求值（partial evaluation，第一 Futamura 投影）去虛擬化
+  Luraph v14.0–v15.2；`lib/vm/bootstrap.js` 會在它自己實作的隔離 JavaScript
+  mock host 內**執行**受保護腳本的啟動階段以取得解密金鑰，不是「純靜態把位元組
+  當資料讀」。因此比照 `goofy`：不進 `auto-decompile.py` 自動工具清單、`detect`
+  留空、不進任何棒次列、不在 `--static-only`，只能 `--order goldzik_luraph_deob,...`
+  手動點名，且只用在自己有權執行的檔案上；外層適配層永不帶上游的 `--verify`。
+- 本樹 2026-12-23 實測：上游 `node test/run.js` 46/46 測試檔通過；自製合成
+  Luraph v15 夾具（24,526 B，帶 `REVELUNE-SYNTHETIC-DEOBF-FIXTURE` 標記）還原出
+  完整可讀 Lua 並過 `luau-ast` 語法閘；`tests/test_goldzik_luraph_deob.py` 22/22
+  通過（含 fail-closed 負例）。無等價性證明，交付封頂 `PARTIALLY_RESOLVED` /
+  `unproven_lift`，不碰三態。MIT 非 copyleft，無額外散播義務。

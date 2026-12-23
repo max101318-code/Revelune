@@ -1,0 +1,30 @@
+# 來源與授權宣告 — GoldzikLuraphDeobfuscator
+
+- 上游專案：goldzik1/luraph-deobfuscator（https://github.com/goldzik1/luraph-deobfuscator）
+- 授權：MIT License，Copyright (c) 2026 goldzik1；LICENSE（1,065 B，md5
+  8441e941969f67ef2953c40059325bd7，git blob sha1 59eae16e37e308803d6022ddf5064660efba2a5f）
+  逐位元組保留在根目錄。
+- 釘選 commit：0aba9f728d4f8022806da78bbf2fd5378b7d5880（HEAD，2026-12-23T12:34:31Z，
+  "Docs: two more things the interpreter does wrong"）。
+- 下載方式：codeload.zip（https://codeload.github.com/goldzik1/luraph-deobfuscator/zip/
+  0aba9f728d4f8022806da78bbf2fd5378b7d5880），1,367,919 B，sha256
+  6ae93fe573fa4294f270d7afa382e26f74493cd103d5fa2dad9c330d5c7f4944。
+- 上游零改動：344 個 regular files、3,775,229 B 逐位元組解壓在本目錄（344/344 檔 md5 與
+  新鮮 codeload 解壓相同，見 scratch/p753_vendor_verify.log），未刪任何檔、未改任何位元組。
+  外層 tools/goldzik_luraph_deob.py 是我們自己寫的，不屬於上游。
+- 零第三方執行期依賴：純 JavaScript（Node.js >= 20），無 npm 套件。
+
+## 能力與安全邊界（如實）
+
+- 方法：偏求值（partial evaluation，第一 Futamura 投影）。`lib/rt` 是以 JS 實作的
+  Lua 執行環境，`lib/vm/bootstrap.js` 會在該隔離 mock host 內**執行**受保護腳本的
+  啟動階段以取得解密金鑰，再對 VM 解譯器逐函式求值、還原成結構化 Lua 原始碼。
+- 因此它不是「純靜態把位元組當資料讀」的還原器：它在自己實作的隔離 Javascript
+  mock host 裡跑輸入，不進本專案的 auto-decompile.py 自動工具清單、detect 一律留空、
+  不進任何棒次列，只能由使用者自己手動點名 `--order goldzik_luraph_deob,...`，
+  且**請只用在自己有權執行的檔案上**。外層適配套永不帶上游的 `--verify` 選項。
+- 上游自帶 test/vmgen 合成保護腳本產生器；本樹 2026-12-23 實測上游 `node test/run.js`
+  46/46 測試檔通過，另以自製合成 Luraph v15 夾具（24,526 B）走 `deob.js` CLI
+  還原出完整可讀 Lua（add/fib/表/迴圈/setmetatable/字串常數）。
+- 上游對任意檔沒有等價性證明（其 README 亦明言 mock host 比對不是證明），
+  交付一律封頂 PARTIALLY_RESOLVED / unproven_lift，永不蓋 FULLY_RESOLVED，不碰三態。

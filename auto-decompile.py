@@ -2028,6 +2028,39 @@ def discover_tools() -> list[Tool]:
                           cwd=BASE, produces="source",
                           timeout=600, unproven_lift=True))
 
+    # goldzik1/luraph-deobfuscator v0.1.0 (MIT, commit 0aba9f72..., vendored 2026-12-23
+    # under 2-deobfuscators/GoldzikLuraphDeobfuscator/, see SOURCE.txt). Partial evaluation
+    # (first Futamura projection): lib/vm/bootstrap.js RUNS the protected script's bootstrap
+    # inside its own isolated JavaScript mock host to obtain the decryption key, then evaluates
+    # the interpreter loop per function. Because it executes the input (in a JS mock host,
+    # outside this program's Job Object), it follows the goofy precedent: it joins NO tool_order
+    # row, has no detect regex, is absent from --static-only, and can only be selected by an
+    # explicit --order goldzik_luraph_deob,...; use it only on files you have the right to run.
+    # The adapter tools/goldzik_luraph_deob.py never passes upstream --verify, caps PARTIAL /
+    # unproven_lift, and refuses empty / same-path / non-Luraph inputs. 2026-12-23 measured:
+    # upstream node test/run.js 46/46 files pass and an authored synthetic Luraph v15 fixture
+    # (24,526 B) restores to complete readable Lua through luau-ast. No equivalence proof.
+    gz_wrap = _first(BASE / "tools" / "goldzik_luraph_deob.py")
+    gz_cli = de / "GoldzikLuraphDeobfuscator" / "deob.js"
+    if gz_wrap and gz_cli.is_file() and py:
+        tools.append(Tool("goldzik_luraph_deob",
+                          "goldzik1/luraph-deobfuscator v0.1.0 (MIT commit 0aba9f72…, "
+                          "已逐位元組 vendored 於 2-deobfuscators/GoldzikLuraphDeobfuscator/, "
+                          "見該夾 SOURCE.txt; 偏求值 partial evaluation 去虛擬化 Luraph "
+                          "v14.0–v15.2, 會在隔離 JS mock host 內執行輸入的啟動階段以取得"
+                          "解密金鑰, 故比照 goofy: 不進任何棒次列、detect 留空、不在 "
+                          "--static-only, 只能手動 --order goldzik_luraph_deob,... 點名, "
+                          "請只用在自己有權執行的檔上; 外層 tools/goldzik_luraph_deob.py "
+                          "永不帶 --verify、加部分還原頭、拒空／同路徑／非 Luraph 輸入. "
+                          "2026-12-23 本樹實測: 上游 node test/run.js 46/46 檔通過, "
+                          "自製合成 Luraph v15 夾具 24,526 B 還原出完整可讀 Lua 並過 "
+                          "luau-ast 語法閘; 證明不了任意檔的完整還原, 無等價性證明, "
+                          "交付封頂部分還原)",
+                          [py, str(gz_wrap), "{input}", "{output}"],
+                          cwd=BASE, produces="source",
+                          timeout=600, unproven_lift=True))
+
+
     # dondish/RustyLuaDec (MIT, pinned cf47558d) - a pure-Rust static parser for OFFICIAL
     # Lua 5.4 binary chunks, vendored 2026-12-15 under 1-bytecode-decompilers/RustyLuaDec/
     # (SOURCE.txt written first, upstream byte-for-byte). Lua 5.4 was a documented gap:

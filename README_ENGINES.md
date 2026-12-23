@@ -1790,3 +1790,33 @@ subprocess/socket/urllib/loadstring/exec/eval 全部 0 命中；我們的外層�
 **刻意留下的限制**：這是有界的狀態機證明，不是完整語意等價證明；
 靠這條路徑折出的字串會在交付檔頭的 `還原統計` 以 `dispatcher_folds` 如實揭露，
 交付狀態仍是 `PARTIALLY_RESOLVED`，`unproven_lift` 不摘，不宣稱 `FULLY_RESOLVED`。
+
+## 2026-12-23（p753）偏求值去虛擬化器 goldzik_luraph_deob（opt-in）
+
+本輪新增 `goldzik1/luraph-deobfuscator` v0.1.0（MIT commit `0aba9f72…`，344 檔逐位元組
+vendored 於 `2-deobfuscators/GoldzikLuraphDeobfuscator/`，見該夾 `SOURCE.txt` 與
+`THIRD_PARTY_LICENSES.md`）。它是本樹第一台真正以**偏求值（partial evaluation，
+第一 Futamura 投影）**還原 Luraph v14.0–v15.2 的引擎：把受保護腳本自帶的解譯器
+當成已知程式、VM 字節碼當已知資料，在它自己實作的 JS Lua 執行環境中逐函式求值，
+把只依賴已知值的步驟算掉，剩下的寫成普通控制流。上游 README 對 447 支公開樣本
+回報 433 支完整還原、v15.0 38 支中 31 支完整；與本樹上游 `caomod2077`
+commit `d941f25` 對打，`9eccab05` 從 10,770 行／25 gaps／242 s 降到 2,759 行／
+3 gaps／9.8 s（上游數字，本輪未對真樣本實跑，見下）。
+
+**安全定位（比照 goofy，不靠自律）**：`lib/vm/bootstrap.js` 會在它自己的隔離
+JavaScript mock host 裡**執行**受保護腳本的啟動階段以取得解密金鑰；它不是純靜態
+「把位元組當資料讀」的還原器，所以不進 `auto-decompile.py` 自動工具清單、
+`detect` 留空、不進任何 `tool_order` 棒次列、不在 `--static-only`，只能由使用者
+手動 `--order goldzik_luraph_deob,...` 點名，且請只用在自己有權執行的檔案上。
+外層 `tools/goldzik_luraph_deob.py` 永不帶上游的 `--verify`、加 `PARTIALLY_RESOLVED`
+頭、拒空／同路徑／非 Luraph 輸入，並標 `unproven_lift=True`。
+
+**本樹實測（只用合成夾具，不碰真實／不明樣本）**：上游 `node test/run.js` 46/46
+測試檔全過；以 `test/vmgen` 現場生成的合成 Luraph v15 夾具（24,526 B，帶
+`REVELUNE-SYNTHETIC-DEOBF-FIXTURE` 標記）經適配層還原出 484 B 可讀 Lua
+（`add`／`fib`／表／迴圈／`setmetatable`／字串常數），過 `luau-ast` 語法閘；
+`tests/test_goldzik_luraph_deob.py` 22/22 通過（含 4 項 fail-closed 負例）。
+**刻意留下的限制**：本輪未在真實 Luraph 樣本上實跑（避免在上游 mock host 內執行
+不明輸入），上游公開對打數字僅作 prior art 引用，不作本樹交付主張；無等價性證明，
+交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`，不碰三態、不蓋 `FULLY_RESOLVED`。
+ZERO v2.21 VM 指令集與 IronBrew2 的提升空間仍如 p724/p726 所記，未動。

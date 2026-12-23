@@ -1,0 +1,39 @@
+{
+  "name": "luraph-deobfuscator",
+  "version": "0.1.0",
+  "description": "Recovers readable Lua source from scripts protected with Luraph, for Roblox, FiveM, LuaJIT and plain Lua hosts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goldzik1/luraph-deobfuscator.git"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "deob": "deob.js"
+  },
+  "main": "lib/pipeline.js",
+  "files": [
+    "deob.js",
+    "deob.cmd",
+    "docs/",
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "keywords": [
+    "lua",
+    "luau",
+    "luajit",
+    "roblox",
+    "fivem",
+    "luraph",
+    "deobfuscator",
+    "devirtualizer",
+    "decompiler",
+    "partial-evaluation"
+  ]
+}

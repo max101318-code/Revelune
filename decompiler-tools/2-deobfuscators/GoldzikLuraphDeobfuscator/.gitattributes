@@ -1,0 +1,3 @@
+# LF everywhere, whatever the system configuration says; cmd.exe needs CRLF
+* text=auto eol=lf
+*.cmd text eol=crlf

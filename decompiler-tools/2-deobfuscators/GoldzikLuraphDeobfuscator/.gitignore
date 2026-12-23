@@ -1,0 +1,12 @@
+node_modules/
+# recovered scripts belong to their authors
+out/
+*.deob.lua
+.work/
+# protected samples are never part of the repository
+samples/
+corpus/
+*.cpuprofile
+isolate-*.log
+.DS_Store
+Thumbs.db

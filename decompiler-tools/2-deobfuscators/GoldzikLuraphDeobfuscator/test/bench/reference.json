@@ -1,0 +1,20 @@
+{
+  "tool": "caomod2077/Deobfuscator-Luraph-V15 @ d941f25",
+  "note": "Seconds are the times published in that project's README (their hardware, not measured here). Outputs are the files committed in its sample directory; for v14.7 no times are published.",
+  "pairs": [
+    { "sample": "v15.0/5ae248d6527b5c01.lua", "output": "output/5ae248d6527b5c01.lua", "seconds": 3.7 },
+    { "sample": "v15.0/917b1ddbe4c97928.lua", "output": "output/RideAPet.lua", "seconds": 55 },
+    { "sample": "v15.0/4945198ca1e91312.lua", "output": "output/JumpForAnimals.lua", "seconds": 98 },
+    { "sample": "v15.0/58e9c396dc40ddaf.lua", "output": "output/+1 Speed Keyboard Escape.lua", "seconds": 37 },
+    { "sample": "v15.0/38f31a6f5b6bc6a5.lua", "output": "output/Blox Fruit.lua", "seconds": 62 },
+    { "sample": "v15.0/413fc1f7170835c0.lua", "output": "output/Grow A Garden 2 (1).lua", "seconds": 145 },
+    { "sample": "v15.0/2bc5f887389dbacd.lua", "output": "output/Grow a Garden.lua", "seconds": 111 },
+    { "sample": "v15.0/69fd577eafdfb3c3.lua", "output": "output/Steal-a-Brainrot.lua", "seconds": 419 },
+    { "sample": "v15.0/289c2cb8cb4b9683.lua", "output": "output/StealAnEgg.lua", "seconds": 741 },
+    { "sample": "v15.0/9eccab05cff67267.lua", "output": "output/9eccab05cff67267.lua", "seconds": 242, "options": ["--date", "2026-08-17"] },
+    { "sample": "v14.7/0e656c334afb45a2.lua", "output": "v14/v14.7/output/0e656c334afb45a2.lua", "seconds": null },
+    { "sample": "v14.7/5a2d27ae870a516c.lua", "output": "v14/v14.7/output/5a2d27ae870a516c.lua", "seconds": null },
+    { "sample": "v14.7/8c8d13cb4e8fd9ca.lua", "output": "v14/v14.7/output/8c8d13cb4e8fd9ca.lua", "seconds": null },
+    { "sample": "v14.7/9abd83b5de2a7fd7.lua", "output": "v14/v14.7/output/9abd83b5de2a7fd7.lua", "seconds": null }
+  ]
+}

@@ -6354,9 +6354,14 @@ def t_the_rows_that_cannot_prove_their_own_lift_are_exactly_the_marked_ones():
     # but CFF, opaque predicates, dead code and the VM layer are all still in the file, so there
     # is no equivalence proof for arbitrary inputs and the cap keeps 主管線 from signing off
     # 完全還原 over bytes this engine only partially lifted.
+    # `goldzik_luraph_deob` joined 2026-12-23 (p753): partial-evaluation devirtualizer for
+    # Luraph v14.0-v15.2 (MIT commit 0aba9f72...), which runs the protected script's bootstrap
+    # inside its own isolated JS mock host and has no equivalence prover; an authored synthetic
+    # fixture and a parse gate prove the path, not semantic equivalence for arbitrary files, and
+    # the cap keeps 主管線 from signing off 完全還原 over bytes this engine only partially lifted.
     # The list is deliberately hand-maintained: deriving it from the registry would make this
     # assertion vacuous and let a new engine silently drop its cap.
-    want = [k for k in ("bacon_deobf", "fission_dec", "ironbrew", "ironbrew2_deob", "ironveil", "leakd_prom",
+    want = [k for k in ("bacon_deobf", "fission_dec", "goldzik_luraph_deob", "ironbrew", "ironbrew2_deob", "ironveil", "leakd_prom",
                         "luadejit", "luaobf_deobf", "luraph_buffer", "luraph_v151", "luraph_v152", "moonveil_axom",
                         "moonveil_deobf", "moonveil_profile", "multi_layered", "nexus_deobf",
                         "obfio_deobf", "obscura_lift", "peel_lua", "prometheus_fixed", "pyluajit",
