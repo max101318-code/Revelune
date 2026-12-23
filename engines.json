@@ -645,6 +645,24 @@
    ],
    "needsNote": "上游純 JavaScript 零依賴已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/GoldzikLuraphDeobfuscator/ (344 檔, 3,775,229 B, 見 SOURCE.txt), 需 Node.js >= 20. 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/goldzik_luraph_deob.py; 直接照 cmd 呼叫不會得到部分還原頭, 屬已知限制.",
    "timeout": 600
+  },
+  {
+   "name": "ironbrew_static_deob",
+   "label": "Melodieshusband/IronBrew-Deobfuscator (Apache-2.0 commit b4e937ba…, 逐位元組 vendored 於 2-deobfuscators/IronBrewStaticDeobfuscator/, 見該夾 SOURCE.txt; 純靜態 IronBrew 2 去虛擬化器, 永不執行輸入, 零外部相依; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order ironbrew_static_deob,... 手動點名; tools/ironbrew_static_deob.py 加部分還原頭、拒空/同路徑/不存在輸入. 實測輸出仍帶 Lua 5.2 goto 標籤與未解析暫存器、過不了 Lua 5.1 解析閘, 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+   "enabled": false,
+   "detect": [],
+   "brands": [],
+   "cmd": [
+    "python",
+    "$DEOB_ROOT/tools/ironbrew_static_deob.py",
+    "{input}",
+    "{output}"
+   ],
+   "needs": [
+    "$DEOB_TOOLS/2-deobfuscators/IronBrewStaticDeobfuscator/ironbrew2/deobfuscator.py"
+   ],
+   "needsNote": "上游純 Python 標準函式庫零相依已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/IronBrewStaticDeobfuscator/ (18 檔, 見 SOURCE.txt). 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/ironbrew_static_deob.py; 直接照 cmd 呼叫不會得到部分還原頭, 屬已知限制. 上游 ironbrew1/ 為實驗性部分支援, 本適配層只驅動 ironbrew2/.",
+   "timeout": 180
   }
  ]
 }

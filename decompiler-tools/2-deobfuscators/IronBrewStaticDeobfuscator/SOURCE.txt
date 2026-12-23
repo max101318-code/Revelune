@@ -1,0 +1,53 @@
+Revelune vendored upstream — IronBrew Static Deobfuscator
+========================================================
+
+Upstream : https://github.com/Melodieshusband/IronBrew-Deobfuscator
+Author   : Melodieshusband
+License  : Apache-2.0 (full text verbatim in ./LICENSE, 11,345 B,
+           md5 f1ea32dbf34dd6dcfe9fe2003817eb23)
+Pinned   : main HEAD b4e937baac7e31a24c7722e94fbba31dbf0bec02
+           ("Update LICENSE", 2026-12-20T17:57:48Z)
+Archive  : https://codeload.github.com/Melodieshusband/IronBrew-Deobfuscator/zip/b4e937baac7e31a24c7722e94fbba31dbf0bec02
+           40,899 B, sha256 3c5b7cc5cf19f3faffc3a502c79a93b4e6d04a551ad8541fbabc9badc27734e2
+
+Vendor statement
+----------------
+All 18 upstream regular files are copied byte-for-byte (0 modifications,
+0 missing, 0 extra). The only file Revelune adds to this directory is this
+SOURCE.txt (so 19 files total). Apache-2.0 section 4 requires the license
+text be kept verbatim; ./LICENSE is upstream's own file unmodified.
+
+Revelune's adapter is tools/ironbrew_static_deob.py (in repo root tools/),
+pure standard library, written by us. It calls
+ironbrew2/deobfuscator.py in a private temporary directory, caps the output
+with a PARTIALLY_RESOLVED / unproven_lift header, and refuses empty /
+same-path / nonexistent inputs.
+
+What it does
+------------
+ironbrew2/ is a *static* deobfuscator for IronBrew 2 protected Lua/Luau:
+base-36 LZW payload extraction, single-byte XOR key + constant-tag parsing,
+bytecode deserialization, superoperator splitting/handler classification,
+and a Lua lifter. Pure Python standard library, zero external dependencies.
+It NEVER executes the protected script. ironbrew1/ is upstream's experimental
+partial support for IronBrew 1 Free / v3-CFF builds and is vendored as-is;
+our adapter only drives ironbrew2/.
+
+Safety boundary and measured limits (2026-12-24, p755)
+------------------------------------------------------
+Upstream README claims 100/100 tested IronBrew 2 samples decoded; that is
+upstream's claim, not ours. In this tree we measured on a real IronBrew
+2.7.0 shell (decompiler-tools/.../p679_zero_ib2/in_v270/ironbrew_270.lua,
+14,806 B): upstream rc=0, xor_key=252, 58 op handlers (3 UNKNOWN),
+43 root instructions / 13 constants / 3 protos, output 466 B containing
+recovered structure (__index, setmetatable, tostring, print("sum=" ...)).
+The output still contains Lua 5.2 goto/label syntax and unresolved registers
+(r0/r2/r4 ...) and fails the Lua 5.1 parse gate (luac -p rc=1). So it is
+an honest partial lift, NOT a full equivalence proof.
+
+Consequently the tool is opt-in: detect=[] in engines.json, enabled=false,
+no tool_order row, absent from --static-only, selectable only by an explicit
+--order ironbrew_static_deob,...; delivery is capped at PARTIALLY_RESOLVED /
+unproven_lift, three-state (FULL/PARTIAL/UNRESOLVED) untouched. Our adapter
+never executes Lua, never goes online, and never passes upstream's
+download_samples.py.

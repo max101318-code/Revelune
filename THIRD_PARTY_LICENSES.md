@@ -710,3 +710,30 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   完整可讀 Lua 並過 `luau-ast` 語法閘；`tests/test_goldzik_luraph_deob.py` 22/22
   通過（含 fail-closed 負例）。無等價性證明，交付封頂 `PARTIALLY_RESOLVED` /
   `unproven_lift`，不碰三態。MIT 非 copyleft，無額外散播義務。
+
+## 2026-12-24（p755）新增：IronBrewStaticDeobfuscator（Melodieshusband/IronBrew-Deobfuscator）
+
+- **授權**：Apache-2.0（`Copyright 2026 Melodieshusband`）。Apache License
+  Version 2.0 全文逐位元組隨附在 `2-deobfuscators/IronBrewStaticDeobfuscator/LICENSE`
+  （11,345 B，md5 `f1ea32dbf34dd6dcfe9fe2003817eb23`）；Apache-2.0 §4 要求保留
+  授權本文與歸屬聲明，本樹零改動上游檔案。
+- **來源**：<https://github.com/Melodieshusband/IronBrew-Deobfuscator>，釘選
+  `main` HEAD `b4e937baac7e31a24c7722e94fbba31dbf0bec02`
+  （「Update LICENSE」，2026-12-20T17:57:48Z）；只走 https 的
+  `codeload.github.com` 下載原始碼 zip（40,899 B，sha256
+  `3c5b7cc5cf19f3faffc3a502c79a93b4e6d04a551ad8541fbabc9badc27734e2`）。
+- **逐位元組 vendor**：18 個上游 regular files 全數逐位元組一致（0 處改動、0 缺檔、
+  0 多檔），本樹只在該夾新增 `SOURCE.txt`；外層 `tools/ironbrew_static_deob.py`
+  是我們自己寫的，不屬於上游。
+- **零第三方執行期依賴**：純 Python 標準函式庫。上游 `ironbrew1/` 與
+  `ironbrew2/download_samples.py` 隨附但本樹適配層不呼叫（不執行輸入、不上網抓樣本）。
+- **方法與安全邊界（如實）**：`ironbrew2/` 為純靜態 IronBrew 2 去虛擬化器，
+  永不執行受保護腳本。本樹 2026-12-24 以自己混淆器生成的合成 IronBrew 2.7.0 殼
+  （`tests/fixtures/ib2_static/shell_270.lua`，14,807 B）實測：上游 rc=0、
+  466 B 部分還原（含 `setmetatable`/`__index`/`print("sum=" ...)`），但仍帶
+  Lua 5.2 goto 標籤與未解析暫存器、過不了 Lua 5.1 解析閘；上游 README
+  「100/100 測試樣本解出」是其宣稱、未對真樣本實跑，不作本樹主張。故比照 opt-in：
+  `detect` 留空、`enabled: false`、不進任何棒次列、不在 `--static-only`，
+  只能 `--order ironbrew_static_deob,...` 手動點名，交付封頂
+  `PARTIALLY_RESOLVED`／`unproven_lift`。`tests/test_ironbrew_static_deob.py`
+  36/36（含 3 項拆衛）。Apache-2.0 非 copyleft，無額外散播義務。

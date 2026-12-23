@@ -6359,9 +6359,14 @@ def t_the_rows_that_cannot_prove_their_own_lift_are_exactly_the_marked_ones():
     # inside its own isolated JS mock host and has no equivalence prover; an authored synthetic
     # fixture and a parse gate prove the path, not semantic equivalence for arbitrary files, and
     # the cap keeps 主管線 from signing off 完全還原 over bytes this engine only partially lifted.
+    # `ironbrew_static_deob` joined 2026-12-24 (p755): pure-static IronBrew 2 devirtualizer
+    # (Apache-2.0 commit b4e937ba...), never executes the input, but its real-shell output still
+    # has Lua 5.2 goto/labels and unresolved registers, failing the Lua 5.1 parse gate, so there
+    # is no equivalence proof for arbitrary files and the cap keeps 主管線 from signing off
+    # 完全還原 over bytes this engine only partially lifted.
     # The list is deliberately hand-maintained: deriving it from the registry would make this
     # assertion vacuous and let a new engine silently drop its cap.
-    want = [k for k in ("bacon_deobf", "fission_dec", "goldzik_luraph_deob", "ironbrew", "ironbrew2_deob", "ironveil", "leakd_prom",
+    want = [k for k in ("bacon_deobf", "fission_dec", "goldzik_luraph_deob", "ironbrew", "ironbrew2_deob", "ironbrew_static_deob", "ironveil", "leakd_prom",
                         "luadejit", "luaobf_deobf", "luraph_buffer", "luraph_v151", "luraph_v152", "moonveil_axom",
                         "moonveil_deobf", "moonveil_profile", "multi_layered", "nexus_deobf",
                         "obfio_deobf", "obscura_lift", "peel_lua", "prometheus_fixed", "pyluajit",

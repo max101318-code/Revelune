@@ -67,6 +67,9 @@ p736 已證實不安全並完整回退。故 341/370 是「不執行 Lua、可�
   引述上游字串，新行 0）、`p614_report_zh.py` 對本輪所有新增／修改文件 0 hit。
 - 雙側 shipproof：`p754_shipproof.py` 在安裝副本與 zip 解壓樹皆 `SAME=YES`、
   `SHIP_TREE_PROOF PROVEN`（341/370、29 residuals、clean md5 一致）。
+- GitHub 同步：工作副本 `p729_gh_repo` 先變基到遠端並存 `index.html`／`.nojekyll` 等
+  GitHub Pages 檔，再推送 commit `79bad418590a81fd1e947a63133bdc20f769e679`，
+  `ls-remote origin refs/heads/main` 核對一致。
 
 ## 五、今日強度倍率（第 0.5 步，如實）
 

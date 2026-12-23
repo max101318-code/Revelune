@@ -2060,6 +2060,38 @@ def discover_tools() -> list[Tool]:
                           cwd=BASE, produces="source",
                           timeout=600, unproven_lift=True))
 
+    # Melodieshusband/IronBrew-Deobfuscator (Apache-2.0, commit b4e937ba...,
+    # vendored 2026-12-24 under 2-deobfuscators/IronBrewStaticDeobfuscator/, see
+    # SOURCE.txt). ironbrew2/ is a PURE STATIC deobfuscator for IronBrew 2 (base-36
+    # LZW, XOR key + constant-tag parsing, bytecode deserialization, superoperator
+    # splitting, Lua lifter): it never executes the protected script. However no
+    # equivalence proof exists and our real-shell measurement still emits Lua 5.2
+    # goto/label syntax with unresolved registers (r0/r2/r4...), failing the Lua 5.1
+    # parse gate. So it joins NO tool_order row, has detect=[], is absent from
+    # --static-only, and is selected only by explicit --order ironbrew_static_deob,...
+    # The adapter tools/ironbrew_static_deob.py caps PARTIAL / unproven_lift and
+    # refuses empty / same-path / nonexistent inputs. 2026-12-24 measured: freshly
+    # generated IronBrew 2.7.0 shell (14,807 B) -> 466 B partial lift recovering
+    # __index, setmetatable, tostring, print("sum=" ...). No equivalence proof.
+    ibs_wrap = _first(BASE / "tools" / "ironbrew_static_deob.py")
+    ibs_cli = de / "IronBrewStaticDeobfuscator" / "ironbrew2" / "deobfuscator.py"
+    if ibs_wrap and ibs_cli.is_file() and py:
+        tools.append(Tool("ironbrew_static_deob",
+                          "Melodieshusband/IronBrew-Deobfuscator (Apache-2.0 commit b4e937ba…, "
+                          "已逐位元組 vendored 於 2-deobfuscators/IronBrewStaticDeobfuscator/, "
+                          "見該夾 SOURCE.txt; 純靜態 IronBrew 2 去虛擬化器, 不執行輸入, "
+                          "故比照 opt-in: 不進任何棒次列、detect 留空、不在 --static-only, "
+                          "只能手動 --order ironbrew_static_deob,... 點名; 外層 "
+                          "tools/ironbrew_static_deob.py 加部分還原頭、拒空／同路徑／"
+                          "不存在輸入. 2026-12-24 本樹實測: 現場生成 IronBrew 2.7.0 殼 "
+                          "14,807 B 還原出 466 B 含 __index/setmetatable/print 的 "
+                          "部分結果, 但仍帶 goto 標籤與未解析暫存器、過不了 Lua 5.1 "
+                          "解析閘; 證明不了任意檔的完整還原, 無等價性證明, "
+                          "交付封頂部分還原)",
+                          [py, str(ibs_wrap), "{input}", "{output}"],
+                          cwd=BASE, produces="source",
+                          timeout=180, unproven_lift=True))
+
 
     # dondish/RustyLuaDec (MIT, pinned cf47558d) - a pure-Rust static parser for OFFICIAL
     # Lua 5.4 binary chunks, vendored 2026-12-15 under 1-bytecode-decompilers/RustyLuaDec/

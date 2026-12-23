@@ -1845,3 +1845,32 @@ p732 記的「336/370、剩 34」是**單次** `xorDecoderPass` 的數字，不�
 真樣本斷言收緊到 341／29，並補巢狀收斂正／反例。本工具不執行 Lua、不上網、
 不碰 FULL/PARTIAL/UNRESOLVED 三態；狀態如實維持 `PARTIALLY_RESOLVED`、
 `unproven_lift` 不摘，不宣稱 `FULLY_RESOLVED`。
+
+## 2026-12-24（p755）靜態 IronBrew 2 去虛擬化器 ironbrew_static_deob（opt-in）
+
+本輪新增 `Melodieshusband/IronBrew-Deobfuscator`（Apache-2.0，commit
+`b4e937baac7e31a24c7722e94fbba31dbf0bec02`，codeload zip 40,899 B、sha256
+`3c5b7cc5…`；18 檔逐位元組 vendored 於
+`2-deobfuscators/IronBrewStaticDeobfuscator/`，見該夾 `SOURCE.txt` 與
+`THIRD_PARTY_LICENSES.md`）。它的 `ironbrew2/` 是**純靜態**的 IronBrew 2 去虛擬化
+器（base-36 LZW 解壓、單 bytes XOR 金鑰與常數標籤分析、位元組碼反序列化、
+superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零外部相依、
+**從不執行受保護腳本**，正對 p754 輪報點名「ZERO v2.21／IronBrew2 VM 指令集
+提升仍是基本面、未動」的那一格；`ironbrew1/` 為上游實驗性部分支援，一併逐位元組
+隨附，但本樹適配層只驅動 `ironbrew2/`。
+
+**本樹實測（只用本樹自己混淆器從凍結探針生成的合成 IronBrew 2.7.0 殼，
+`tests/fixtures/ib2_static/shell_270.lua` 14,807 B，不碰真實／不明樣本）**：
+上游 `ironbrew2/deobfuscator.py` rc=0，xor_key=148、58 個 op handlers
+（3 個 UNKNOWN）、43 根指令／13 常數／3 原型，交出 466 B 可讀 Lua，含
+`setmetatable`、`__index`、`tostring`、`print("sum=" ...)`。
+
+**刻意留下的限制**：輸出仍帶 Lua 5.2 `goto`／標籤語法與未解析暫存器
+（`r0`/`r2`/`r4`…），過不了 Lua 5.1 解析閘門（`luac -p` rc=1）；上游 README
+「100/100 測試樣本解出」是其宣稱、本輪未對真樣本實跑，不作本樹交付主張。
+因此比照 opt-in：`detect` 留空、`enabled: false`、不進任何 `tool_order` 棒次列、
+不在 `--static-only`，只能 `--order ironbrew_static_deob,...` 手動點名；外層
+`tools/ironbrew_static_deob.py` 加 `PARTIALLY_RESOLVED` 檔頭、拒空／同路徑／
+不存在輸入、不執行 Lua、不上網。`tests/test_ironbrew_static_deob.py` 36/36
+（含 3 項拆衛）。無等價性證明，交付封頂 `PARTIALLY_RESOLVED`／
+`unproven_lift`，不碰三態、不蓋 `FULLY_RESOLVED`。
