@@ -51,11 +51,20 @@
 本刀已由 `tools/ir_pipeline.py`＋`tests/test_ir_pipeline.py` 落地（p744）：IR schema
 `revelune.ir/1`、無損往返閘、Pass 骨架、identity Pass、指紋與額度；自測 16 案、單測 22 案全綠。
 
-以下是尚未啟動的後續刀：
-- IR→Lua printer（token 守恆，接 `equivcheck` 的 token signature）。
-- 方言語法閘（依 p740 裁決：Luau=luau-ast、Lua5.1=luac -p、LuaJIT=luajit -bl；
-  主 parser 失敗才紅，其他不同意只記警告）——**已由 `tools/dialect_syntax_gate.py`＋
-  `tests/test_dialect_syntax_gate.py` 落地（p747）**，自測 10 案、單測 13 案全綠；
-  如實回報解析器版本、不冒充 5.1、尚未接入統一交付閘。
+p747 與 p750 已補上兩刀：
+- **方言語法閘**——`tools/dialect_syntax_gate.py`＋`tests/test_dialect_syntax_gate.py`
+  落地（p747，自測 10 案、單測 13 案全綠），並於 **p750 接入統一交付閘
+  `prepublish_audit.py` item4 `[4d]`**：對包內受控合成夾具實際跑這道閘，主 parser 失敗才紅、
+  skip 不冒充通過，八項總數不變。
+- **IR→Lua printer**——`tools/ir_printer.py`＋`tests/test_ir_printer.py` 落地（p750，
+  自測 14 案、單測 19 案全綠）。`render_ir()` 把 IR 經 `emit()` 還原 AST 再交
+  `core/luauast.render()` 印回 Lua；`check_roundtrip()` 建立靜態可證明閉環：
+  `S0 --parse--> AST0 --lift--> IR --emit--> AST --render--> S1 --parse--> AST1`，
+  要求 lift/emit 無損、剝除 location 的 `AST0==AST1`、且 `src/equivcheck.js` 的
+  顯著 token 簽名 `S0==S1` 三者全過才記 CONSERVED。接 equivcheck 同一把尺，不執行 Lua、
+  不上網、不改寫輸入；註解與原始位置不保留、字串統一雙引號皆如實揭露，非規範引號
+  如實降為 UNPROVEN 不放寬檢查器；CONSERVED/UNPROVEN 是信心附註，不碰三態判詞。
+
+尚未啟動的後續刀：
 - 第一個真正有內容的 Pass（例如常數摺疊的 IR 版本），並為它做靜態等效證明；
   證明不出來就維持 `unproven_lift`。
