@@ -70,8 +70,9 @@
   zip-only 0、`p550` 新行 0。
 - 雙側 shipproof：`p757_shipproof.py` 在安裝副本與 zip 解壓樹皆 `SAME=YES`、
   `SHIP_TREE_PROOF PROVEN`（suite 12/12＋self-test 16/16、夾具 md5 兩側一致）。
-- GitHub 同步：工作副本 `p729_gh_repo` 推送 commit，`ls-remote origin
-  refs/heads/main` 核對一致（見末段最終核對）。
+- GitHub 同步：工作副本 `p729_gh_repo` 推送 commit
+  `5d2e81cf630d4782fc875d4bd11a79a55afa7d15`，`ls-remote origin refs/heads/main`
+  核對一致。
 
 ## 五、今日強度倍率（第 0.5 步，如實）
 
