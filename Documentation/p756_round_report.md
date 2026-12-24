@@ -70,8 +70,10 @@ Auto-Pattern Mining」尚未啟動。本輪落地第一刀，新增 `tools/conco
 - 雙側 shipproof：`p756_shipproof.py` 在安裝副本與 zip 解壓樹皆 `SAME=YES`、
   `SHIP_TREE_PROOF PROVEN`（suite 10/10＋self-test 13/13、夾具 md5
   `b299d494…` 兩側一致）。
-- GitHub 同步：工作副本 `p729_gh_repo` 推送 commit（見本輪末段），
-  `ls-remote origin refs/heads/main` 核對一致。
+- GitHub 同步：工作副本 `p729_gh_repo` 推送主功能 commit
+  `48bfc308e80b841e82a7085ddb6fd1b8784aa01c`（10 檔，含本輪報與
+  `concolic_explore.py`／夾具／測試），`ls-remote origin refs/heads/main`
+  核對一致；後續若補登本輪報微調，remote HEAD 以實際最後一次推送為準。
 
 ## 五、今日強度倍率（第 0.5 步，如實）
 
