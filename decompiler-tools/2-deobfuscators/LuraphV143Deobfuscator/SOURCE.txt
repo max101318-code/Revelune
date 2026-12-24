@@ -1,0 +1,52 @@
+Revelune vendored upstream — Luraph V14.3 Deobfuscator
+======================================================
+
+Upstream : https://github.com/ (Luraph-v14.3-deobfuscator, "Lol" README;
+           by "Melodie's husband (Meloten)")
+License  : Apache-2.0 (full text verbatim in ./LICENSE, 11,345 B,
+           md5 f1ea32dbf34dd6dcfe9fe2003817eb23)
+Archive  : Luraph V14.3 Deobfuscator.zip (340,971 B, 29 entries)
+
+Vendor statement
+----------------
+27 upstream source files are copied byte-for-byte (0 modifications).
+One upstream file, sunjingwoo.lua (514,503 B), is a real obfuscated
+sample and is deliberately NOT vendored — Revelune's red line forbids
+real sample bodies in the public package. The only file Revelune adds
+to this directory is this SOURCE.txt (28 files total). Apache-2.0
+section 4 requires the license text be kept verbatim; ./LICENSE is
+upstream's own file unmodified.
+
+What it does
+------------
+A pure-static analysis pipeline for Luraph v14.3 protected Lua/Luau:
+  luraph_decoder.py      extract the LPH blob literal and base85 decode
+  lzma_decoder.py        LZMA payload decoder
+  proto_deserializer.py  constant pool + upvalue/proto deserialization
+  cfg_builder.py / structure_cfg.py / batch_structure.py
+                         basic blocks, dominators, node splitting,
+                         structured goto/nested pseudo-code emission
+  extract_* / find_bias / gap_analysis / instr_analysis /
+  translate_proto / vm_opcode_table / vm_structure_notes / lua_lexer /
+  condition_table / expr_table
+Pure Python standard library, zero external dependencies. The pipeline
+treats the input strictly as data — it NEVER executes the protected
+script and never touches the network.
+
+Revelune's adapter is tools/luraph_v143_static.py (repo root tools/),
+pure standard library, written by us. It drives luraph_decoder.py then
+batch_structure.py in a private temporary directory, caps the emitted
+structured pseudo-code with a PARTIALLY_RESOLVED / unproven_lift header,
+and refuses empty / same-path / nonexistent inputs.
+
+Safety boundary and measured limits
+-----------------------------------
+The output is structured pseudo-code (VM opcodes, expressions, control
+flow with goto/nested views), NOT a guaranteed-equivalent runnable Lua
+source: unresolved constant operands and irreducible jump headers may
+remain. Hence the adapter is opt-in: detect=[] in engines.json,
+enabled=false, no tool_order row, absent from --static-only, selectable
+only by an explicit --order luraph_v143_static,...; delivery is capped
+at PARTIALLY_RESOLVED / unproven_lift, three-state (FULL/PARTIAL/
+UNRESOLVED) untouched. The adapter never executes Lua, never goes
+online, and never reads the excluded real sample.

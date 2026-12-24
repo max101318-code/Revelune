@@ -737,3 +737,31 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   只能 `--order ironbrew_static_deob,...` 手動點名，交付封頂
   `PARTIALLY_RESOLVED`／`unproven_lift`。`tests/test_ironbrew_static_deob.py`
   36/36（含 3 項拆衛）。Apache-2.0 非 copyleft，無額外散播義務。
+
+## 2026-12-25（p760）新增：Luraph V14.3 Deobfuscator（Luraph-v14.3-deobfuscator-main）
+
+- **授權**：Apache-2.0（`Luraph-v14.3-deobfuscator-main/README.md` 署名
+  "Created by: Melodie's husband (Meloten)"）。Apache License Version 2.0
+  全文逐位元組隨附在 `2-deobfuscators/LuraphV143Deobfuscator/LICENSE`
+  （11,345 B，md5 `f1ea32dbf34dd6dcfe9fe2003817eb23`，與 p755 上游同一份
+  標準 Apache-2.0 本文）；Apache-2.0 §4 要求保留授權本文與歸屬聲明，
+  本樹零改動上游檔案。
+- **來源**：使用者提供的 `Luraph V14.3 Deobfuscator.zip`（340,971 B，
+  29 entries）；逐位元組 vendor 27 個上游原始碼檔。
+- **排除真實樣本**：上游 `sunjingwoo.lua`（514,503 B）為真實混淆樣本，
+  依本樹紅線**不進公開包**，未 vendor；該夾只另加 `SOURCE.txt`（共 28 檔）。
+- **零第三方執行期依賴**：純 Python 標準函式庫。`luraph_decoder.py` 抽
+  LPH blob 並 base85 解碼 → `proto_deserializer.py` 反序列化常數池／protos →
+  `structure_cfg.py`／`batch_structure.py` 基本區塊、支配節點、節點分裂、
+  goto／nested 結構化偽碼輸出，全程把輸入當資料讀、從不執行。
+- **方法與安全邊界（如實）**：`tools/luraph_v143_static.py` 是我們自己寫的
+  薄適配層，加 `PARTIALLY_RESOLVED`／`unproven_lift` 頭、拒空／同路徑／
+  不存在輸入。自造最小合法 v14.3 合成殼（`tests/fixtures/v143_static/
+  shell_143.lua`，81 B）實測：上游原版 `luraph_decoder`＋`batch_structure`
+  產 111 B 結構化偽碼，Revelune 適配層產 518 B（含封頂頭），expr_coverage
+  100%；`tests/test_luraph_v143_static.py` 35/35（含 3 項拆衛）。
+  真實 v14.7+ 樣本（lur147/148/149/150/lur1442）兩邊皆 fail-closed 拒絕，
+  如實不宣稱強度超越。opt-in：`detect` 留空、`enabled: false`、不進任何棒次列、
+  不在 `--static-only`，只能 `--order luraph_v143_static,...` 手動點名，
+  交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。Apache-2.0 非 copyleft，
+  無額外散播義務。
