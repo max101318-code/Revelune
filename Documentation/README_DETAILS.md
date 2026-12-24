@@ -1279,7 +1279,20 @@ branch:placeid_whitelist, const:1`）與結構模式（`env_key=PlaceId ⇒ 解�
 `core/sandbox.py::spawn`；fail-closed 複用第一刀 allowlist＋標記驗證並自帶第二道標記復檢，
 `origin=pattern://<語料sha256>#auto_pattern_mine`、報告帶 `honesty`、不碰三態。
 `--self-test` 16/16、`tests/test_auto_pattern_mine.py` 12/12（含 allowlist／marker／
-crosscheck 三項拆衛）。階段五 Worker Pool／Local Web UI 尚未啟動。
+crosscheck 三項拆衛）。
+
+### 階段五：受控 Worker Pool＋本地回環 Web UI 儀表板（2026-12-24，p758）
+
+自動化五階段路線最後一階，由兩支純 Python 標準函式庫工具組成：
+`tools/worker_pool.py` 把 4 支已落地工具的唯讀 `--self-test` 放進有界工作池並行調度
+（執行緒 ≤4、每任務逾時 120s、子行程全經 `core/sandbox.py::run` 硬上限），白名單寫死在
+`TASKS`、`_allowed()` fail-closed 拒絕表外任務、`origin=workerpool://<白名單sha256>#auto`；
+`tools/local_dashboard.py` 以 `http.server` 在 `127.0.0.1` 回環提供唯讀 Web UI，只接受
+GET 且只認 `/`、`/health`、`/report`、`/stages`，其餘方法 405、其餘路徑 404，資料來自
+啟動時單次載入的快照、請求期間不碰檔案系統、HTML 值一律跳脫。兩者都不執行不明樣本、
+不開網路、不改寫輸入、不改 `runtime/envlog.luau`、不碰 FULL/PARTIAL/UNRESOLVED 三態；
+`worker_pool` `--self-test` 14/14、`tests/test_worker_pool.py` 11/11；
+`local_dashboard` `--self-test` 15/15、`tests/test_local_dashboard.py` 8/8（均含拆衛）。
 
 ### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
 

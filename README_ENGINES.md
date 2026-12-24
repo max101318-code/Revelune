@@ -1923,4 +1923,26 @@ superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零
 `core/sandbox.py::spawn` → `bin/luau.exe`；夾具數上限 8、每份輪次上限由第一刀保證。
 組出的模式清單只是信心附註，**不是語意等價證明、不宣稱任何真實腳本的模式已被自動還原、
 不改 FULL/PARTIAL/UNRESOLVED 三態判詞**，不開網路、不改寫輸入、不改 `runtime/envlog.luau`。
-階段五 Worker Pool／Local Web UI 尚未啟動。
+
+## 2026-12-24（p758）階段五：受控 Worker Pool＋本地回環 Web UI 儀表板
+
+自動化五階段路線最後一階落地，分調度層與呈現層兩支純 Python 標準函式庫工具：
+
+- `tools/worker_pool.py`：把前面各階段已落地、唯讀、不執行不明 Lua 的 4 支工具自檢
+  （`anti_sandbox_probe`、`dialect_syntax_gate`、`ir_pipeline`、`auto_pattern_mine`，
+  全部固定 `--self-test` 引數）放進有界工作池並行調度：執行緒上限 `MAX_WORKERS=4`、
+  每任務逾時 `TIMEOUT_SEC=120`、所有子行程經 `core/sandbox.py::run` 硬上限、逾時即殺。
+  白名單寫死在 `TASKS`，`_allowed()` fail-closed 拒絕任何表外任務；
+  `origin=workerpool://<白名單sha256>#auto` 把報告綁回同一批任務位元組。
+  `--self-test` 14/14、`tests/test_worker_pool.py` 11/11（含 allowlist／origin 兩項拆衛）。
+- `tools/local_dashboard.py`：以 `http.server` 在 `127.0.0.1` 回環位提供唯讀 Web UI，
+  只接受 GET 且只認固定端點 `/`、`/health`、`/report`、`/stages`；POST／PUT／DELETE／PATCH／
+  HEAD 一律 405，任何其他路徑（含 `../` 遍歷）404。不接受 POST、不讀請求指定的任意路徑、
+  不執行命令、不 spawn 子行程；資料來自啟動時一次性載入的快照（經 `--report` 或 `--inline`），
+  請求處理期間不碰檔案系統，HTML 值一律跳脫。`--self-test` 15/15（含真實回環 HTTP 往返）、
+  `tests/test_local_dashboard.py` 8/8（含 host／get／post 三項拆衛）。
+
+**安全邊界與誠實限制（寫死，fail-closed）**：只調度白名單內工具的唯讀自檢，不執行不明樣本、
+不碰 `sample/`、不開網路（儀表板僅綁回環）、不改寫輸入、不改 `runtime/envlog.luau`；
+結果只是這些自檢在受控環境下的實際通過與否，**不是語意等價證明、不宣稱任何真實腳本已被還原、
+不改 FULL/PARTIAL/UNRESOLVED 三態判詞**。五階段路線至此全數落地。
