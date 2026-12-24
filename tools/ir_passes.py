@@ -2,10 +2,13 @@
 # -*- coding: utf-8 -*-
 """Revelune stage-3 — 第一個有內容的 IR Pass：窄域整數常數摺疊＋靜態等效證明。
 
-不同於 ir_pipeline 的 identity Pass，本模組真的改寫程式（把 `1 + 2 * 3` 收成 `7`），
-但只在一個可靜態證明的窄域內：
-  - 運算子限 Add / Sub / Mul，左右皆為 AstExprConstantNumber 整數字面量；
-  - |a|, |b|, |result| <= 2^31（SAFE_INT_BOUND）。
+不同於 ir_pipeline 的 identity Pass，本模組真的改寫程式（把 `1 + 2 * 3` 收成 `7`、
+把 `bit32.bxor(23879, 23878)` 收成 `1`），但只在一個可靜態證明的窄域內：
+  - Add / Sub / Mul：左右皆為 AstExprConstantNumber 整數字面量，
+    |a|, |b|, |result| <= 2^31（SAFE_INT_BOUND）。
+  - Bxor：語法上**全域** `bit32.bxor(a, b)`，兩引數皆為安全整數字面量
+    （|a|, |b| <= 2^31），結果 r = (a & 0xFFFFFFFF) ^ (b & 0xFFFFFFFF)
+    落在 [0, 2^32)（BXOR_RESULT_BOUND；uint32 精確）。
 
 證明理由（不執行 Lua）：
   1. Luau 整數字面量是 int64 子型別；|a|,|b| <= 2^31 時，a+b / a-b / a*b 的
@@ -13,7 +16,12 @@
   2. 若解析器把字面量當 IEEE-754 double，|a|,|b| <= 2^31 <= 2^53 皆精確可表示，
      且結果 |r| <= 2^31 <= 2^53 也精確，故 double 運算結果與整數運算逐位相同。
   3. 兩個操作數都是字面量 number，不可能觸發 metatable、副作用、除零、NaN 或 Inf。
-  4. 因此把 AstExprBinary 換成同值的 AstExprConstantNumber 是數語意守恆的重寫。
+  4. 對 Bxor：bit32.bxor 是 Luau 標準 bit32 函式庫的純函式，把兩引數各截成
+     uint32（低 32 位元）再按位元xor；|a|,|b| <= 2^31 時 int64 與 double 皆精確，
+     r ∈ [0, 2^32) <= 2^53 亦精確。只比對語法上的全域 `bit32.bxor(字面量, 字面量)`：
+     若 bit32 被區域變數遮蔽或引數非常量，形狀不匹配即不摺疊（fail-closed）。
+  5. 因此把 AstExprBinary／該 AstExprCall 換成同值的 AstExprConstantNumber 是
+     數語意守恆的重寫。
 
 閉環檢查（verify_fold）：
   S0 --parse--> AST0 --lift--> IR0 --fold--> IR1 --emit--> AST1 --render--> S1
@@ -39,21 +47,25 @@ sys.path.insert(0, str(ROOT / "core"))
 import ir_pipeline as ir  # noqa: E402
 import luauast  # noqa: E402
 
-TOOL_VERSION = "1.0"
+TOOL_VERSION = "1.1"
 PASS_NAME = "numeric_fold_safebound"
 SAFE_INT_BOUND = 2 ** 31
+BXOR_RESULT_BOUND = 2 ** 32
 FOLD_OPS = {
     "Add": lambda a, b: a + b,
     "Sub": lambda a, b: a - b,
     "Mul": lambda a, b: a * b,
+    "Bxor": lambda a, b: (a & 0xFFFFFFFF) ^ (b & 0xFFFFFFFF),
 }
 
 HONESTY = (
-    "本 Pass 只摺疊窄域整數常數（|a|,|b|,|result| <= 2^31，僅 Add/Sub/Mul），"
+    "本 Pass 只摺疊窄域整數常數（Add/Sub/Mul：|a|,|b|,|result| <= 2^31；"
+    "Bxor：語法上全域 bit32.bxor 兩安全整數字面量，結果 r ∈ [0, 2^32)），"
     "以 int64 不溢位與 double 精確表示的雙重論證提出靜態等效證明，並以結構差分閉環"
-    "確認所有改寫都落在已證明的摺疊點。超出窄域（浮點、除法、字串、一元、跨型別）"
-    "一律不摺疊，fail-closed 降 UNPROVEN。CONSERVED/UNPROVEN 是信心附註，"
-    "不改 FULL/PARTIAL/UNRESOLVED 三態判詞。本工具不執行 Lua、不上網、不改寫輸入檔。"
+    "確認所有改寫都落在已證明的摺疊點。超出窄域（浮點、除法、字串、一元、跨型別、"
+    "被遮蔽的 bit32、非常量引數）一律不摺疊，fail-closed 降 UNPROVEN。"
+    "CONSERVED/UNPROVEN 是信心附註，不改 FULL/PARTIAL/UNRESOLVED 三態判詞。"
+    "本工具不執行 Lua、不上網、不改寫輸入檔。"
 )
 
 
@@ -72,7 +84,15 @@ def check_proof(proof: dict) -> bool:
         a, b, r = proof["left"], proof["right"], proof["result"]
         if op not in FOLD_OPS:
             return False
-        if not (_safe_int(a) and _safe_int(b) and _safe_int(r)):
+        if not (_safe_int(a) and _safe_int(b)):
+            return False
+        if op == "Bxor":
+            # uint32 結果可達 2^32-1 > 2^31，但仍 <= 2^53，int64／double 皆精確
+            if isinstance(r, bool) or not isinstance(r, int):
+                return False
+            if not (0 <= r < BXOR_RESULT_BOUND):
+                return False
+        elif not _safe_int(r):
             return False
         return FOLD_OPS[op](a, b) == r
     except (KeyError, TypeError, ValueError):
@@ -87,6 +107,36 @@ def _const_value(node: dict):
         return None
     v = node.get("a", {}).get("value")
     return v if _safe_int(v) else None
+
+
+def _bxor_call_operands(node: dict):
+    """IR AstExprCall 若為語法上全域 bit32.bxor(安全整數, 安全整數)，回傳 (a, b)。
+
+    bit32 必須是 AstExprGlobal（若被區域變數／upvalue 遮蔽則 IR 不會是全域節點，
+    形狀不匹配即不摺疊）；自呼叫、方法呼叫、引數個數不對、非常量引數一律回 None。
+    """
+    if not ir.is_ir_node(node) or node["k"] != "AstExprCall":
+        return None
+    a = node.get("a", {})
+    c = node.get("c", {})
+    if a.get("self"):
+        return None
+    args = c.get("args")
+    if not isinstance(args, list) or len(args) != 2:
+        return None
+    func = c.get("func")
+    if not ir.is_ir_node(func) or func["k"] != "AstExprIndexName":
+        return None
+    fa, fc = func.get("a", {}), func.get("c", {})
+    if fa.get("op") != "." or fa.get("index") != "bxor":
+        return None
+    base = fc.get("expr")
+    if not ir.is_ir_node(base) or base["k"] != "AstExprGlobal":
+        return None
+    if base.get("a", {}).get("global") != "bit32":
+        return None
+    lv, rv = _const_value(args[0]), _const_value(args[1])
+    return (lv, rv) if (lv is not None and rv is not None) else None
 
 
 def fold_numeric_constants(ir_doc: dict, *, budget=None) -> tuple[dict, list[dict]]:
@@ -110,10 +160,20 @@ def fold_numeric_constants(ir_doc: dict, *, budget=None) -> tuple[dict, list[dic
             if k == "AstExprBinary" and "left" in c and "right" in c:
                 op = a.get("op")
                 lv, rv = _const_value(c["left"]), _const_value(c["right"])
-                if op in FOLD_OPS and lv is not None and rv is not None:
+                if op in ("Add", "Sub", "Mul") and lv is not None and rv is not None:
                     r = FOLD_OPS[op](lv, rv)
                     if _safe_int(r):
                         proofs.append({"location": node["s"], "op": op,
+                                       "left": lv, "right": rv, "result": r})
+                        return {"k": "AstExprConstantNumber", "s": node["s"],
+                                "a": {"value": r}, "c": {}}
+            if k == "AstExprCall":
+                bx = _bxor_call_operands(node)
+                if bx is not None:
+                    lv, rv = bx
+                    r = FOLD_OPS["Bxor"](lv, rv)
+                    if 0 <= r < BXOR_RESULT_BOUND:
+                        proofs.append({"location": node["s"], "op": "Bxor",
                                        "left": lv, "right": rv, "result": r})
                         return {"k": "AstExprConstantNumber", "s": node["s"],
                                 "a": {"value": r}, "c": {}}
@@ -142,8 +202,42 @@ def strip_loc(value):
     return value
 
 
+def _ast_bxor_call(node):
+    """AST 節點若為語法上全域 bit32.bxor(安全整數, 安全整數)，回傳 (a, b)，否則 None。
+
+    與 _bxor_call_operands 對稱，供 _fold_sites 獨立核對 Call→Constant 的差異點
+    確實落在已證明的 bxor 摺疊形狀上（fail-closed）。
+    """
+    if not isinstance(node, dict) or node.get("type") != "AstExprCall":
+        return None
+    if node.get("self"):
+        return None
+    args = node.get("args")
+    if not isinstance(args, list) or len(args) != 2:
+        return None
+    func = node.get("func")
+    if not isinstance(func, dict) or func.get("type") != "AstExprIndexName":
+        return None
+    if func.get("op") != "." or func.get("index") != "bxor":
+        return None
+    base = func.get("expr")
+    if not isinstance(base, dict) or base.get("type") != "AstExprGlobal":
+        return None
+    if base.get("global") != "bit32":
+        return None
+    vals = []
+    for arg in args:
+        if not isinstance(arg, dict) or arg.get("type") != "AstExprConstantNumber":
+            return None
+        v = arg.get("value")
+        if not _safe_int(v):
+            return None
+        vals.append(v)
+    return vals[0], vals[1]
+
+
 def _fold_sites(ast0, ast1) -> list[dict]:
-    """列出 AST0→AST1 之間『二元整數常量節點被常量節點取代』的差異點。
+    """列出 AST0→AST1 之間『二元整數／全域 bit32.bxor 常量節點被常量節點取代』的差異點。
 
     回傳每個差異點的 location（由 ast0 原節點取得）與新常量值；任何非此類的
     結構／純量差異都視為越界改寫而 fail-closed。
@@ -153,6 +247,12 @@ def _fold_sites(ast0, ast1) -> list[dict]:
     def walk(a, b):
         if isinstance(a, dict) and isinstance(b, dict):
             if (a.get("type") == "AstExprBinary" and b.get("type") == "AstExprConstantNumber"):
+                sites.append({"location": a.get("location"), "result": b.get("value")})
+                return
+            if (a.get("type") == "AstExprCall" and b.get("type") == "AstExprConstantNumber"):
+                bx = _ast_bxor_call(a)
+                if bx is None or FOLD_OPS["Bxor"](bx[0], bx[1]) != b.get("value"):
+                    raise PassError("non-proven call folded into constant")
                 sites.append({"location": a.get("location"), "result": b.get("value")})
                 return
             if a.keys() != b.keys():
@@ -238,6 +338,11 @@ def sample_sources() -> dict[str, str]:
         "out_of_bound": "local x = 2000000000 + 2000000000\nprint(x)\n",
         "float_guard": "local x = 1.5 + 2\nprint(x)\n",
         "div_guard": "local x = 10 / 2\nprint(x)\n",
+        "bxor_basic": "local x = bit32.bxor(23879, 23878)\nprint(x)\n",
+        "bxor_uint32_result": "local x = bit32.bxor(2147483648, 0)\nprint(x)\n",
+        "bxor_shadowed": "local function f(bit32) return bit32.bxor(1, 2) end\n",
+        "bxor_nonconst": "local x = bit32.bxor(a, 2)\nprint(x)\n",
+        "bxor_wrong_arity": "local x = bit32.bxor(1, 2, 3)\nprint(x)\n",
     }
 
 
@@ -262,6 +367,30 @@ def _self_test() -> int:
         assert not check_proof({"op": "Add", "left": 2.5, "right": 1, "result": 3.5})
         assert not check_proof({"op": "Add", "left": True, "right": 1, "result": 2})
         assert not check_proof({"op": "Mul", "left": 2**31, "right": 2, "result": 0})
+        # Bxor 護欄：結果必須落在 [0, 2^32) 且與 uint32 xor 一致
+        assert check_proof({"op": "Bxor", "left": 23879, "right": 23878, "result": 1})
+        assert check_proof({"op": "Bxor", "left": -1, "right": 0, "result": 0xFFFFFFFF})
+        assert not check_proof({"op": "Bxor", "left": 1, "right": 2, "result": 4})
+        assert not check_proof({"op": "Bxor", "left": 1, "right": 2, "result": -1})
+        assert not check_proof({"op": "Bxor", "left": 1, "right": 2, "result": 2**32})
+        assert not check_proof({"op": "Bxor", "left": 2**31 + 1, "right": 0, "result": 2**31 + 1})
+        assert not check_proof({"op": "Bxor", "left": 1.5, "right": 2, "result": 3})
+        assert not check_proof({"op": "Bxor", "left": True, "right": 2, "result": 3})
+
+    def t_bxor_folds_and_uint32():
+        r = verify_fold(sample_sources()["bxor_basic"])
+        assert r["verdict"] == ir.VERDICT_CONSERVED, r
+        assert r["fold_count"] == 1 and r["fold_sites"] == 1, r
+        assert "bit32.bxor" not in r["rendered"] and "local x = 1" in r["rendered"], r
+        r2 = verify_fold(sample_sources()["bxor_uint32_result"])
+        assert r2["verdict"] == ir.VERDICT_CONSERVED, r2
+        assert "2147483648" in r2["rendered"] and "bit32.bxor" not in r2["rendered"], r2
+
+    def t_bxor_fail_closed_on_shadow_and_nonconst():
+        for key in ("bxor_shadowed", "bxor_nonconst", "bxor_wrong_arity"):
+            r = verify_fold(sample_sources()[key])
+            assert r["fold_count"] == 0, (key, r)
+            assert r["verdict"] == ir.VERDICT_CONSERVED, (key, r)
 
     def t_nested_arith_folds():
         r = verify_fold(sample_sources()["nested_arith"])
@@ -292,6 +421,8 @@ def _self_test() -> int:
 
     case("proof valid", t_proof_valid)
     case("proof rejects bad", t_proof_rejects_bad)
+    case("bxor folds and uint32", t_bxor_folds_and_uint32)
+    case("bxor fail closed on shadow and nonconst", t_bxor_fail_closed_on_shadow_and_nonconst)
     case("nested arith folds", t_nested_arith_folds)
     case("no fold unchanged", t_no_fold_unchanged)
     case("out of bound not folded", t_out_of_bound_not_folded)

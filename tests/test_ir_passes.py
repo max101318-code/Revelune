@@ -132,6 +132,88 @@ def t_report_json_serializable():
     assert r["verdict"] == ir.VERDICT_CONSERVED
 
 
+def t_bxor_fold_proven_and_uint32():
+    r = p.verify_fold("local x = bit32.bxor(23879, 23878)\nprint(x)\n")
+    assert r["verdict"] == ir.VERDICT_CONSERVED, r
+    assert r["lift_ok"] and r["printer_roundtrip_ok"]
+    assert r["proofs_ok"] and r["diff_sites_match"]
+    assert r["fold_count"] == 1 and r["fold_sites"] == 1, r
+    assert "local x = 1" in r["rendered"] and "bit32.bxor" not in r["rendered"]
+    r2 = p.verify_fold("local x = bit32.bxor(2147483648, 0)\nprint(x)\n")
+    assert r2["verdict"] == ir.VERDICT_CONSERVED, r2
+    assert "2147483648" in r2["rendered"] and r2["fold_count"] == 1
+
+
+def t_bxor_proof_bounds_and_fail_closed():
+    assert p.check_proof({"op": "Bxor", "left": 23879, "right": 23878, "result": 1})
+    assert p.check_proof({"op": "Bxor", "left": -1, "right": 0, "result": 0xFFFFFFFF})
+    for bad in (
+        {"op": "Bxor", "left": 1, "right": 2, "result": 4},
+        {"op": "Bxor", "left": 1, "right": 2, "result": -1},
+        {"op": "Bxor", "left": 1, "right": 2, "result": 2**32},
+        {"op": "Bxor", "left": 2**31 + 1, "right": 0, "result": 0},
+        {"op": "Bxor", "left": 1.5, "right": 2, "result": 3},
+        {"op": "Bxor", "left": True, "right": 2, "result": 3},
+    ):
+        assert not p.check_proof(bad), bad
+    # 被遮蔽／非常量／引數個數不對／一元負號 一律不摺疊
+    for src in (
+        "local function f(bit32) return bit32.bxor(1, 2) end\n",
+        "local x = bit32.bxor(a, 2)\n",
+        "local x = bit32.bxor(1, 2, 3)\n",
+        "local x = bit32.bxor(-1, 0)\n",
+        "local x = bit32.bnot(1)\n",
+    ):
+        r = p.verify_fold(src)
+        assert r["fold_count"] == 0, (src, r)
+        assert r["verdict"] == ir.VERDICT_CONSERVED, (src, r)
+
+
+def t_bxor_diff_site_fail_closed():
+    # 把一個非 bit32.bxor 的呼叫偽造成常量，_fold_sites 必 fail-closed
+    ast0 = luauast.parse("local x = print(1, 2)\n")
+    ast1 = copy.deepcopy(ast0)
+    ast1["body"][0]["values"][0] = {
+        "type": "AstExprConstantNumber", "location": "0,10 - 0,20", "value": 0}
+    try:
+        p._fold_sites(ast0, ast1)
+    except p.PassError:
+        return
+    raise AssertionError("foreign call folded into constant must fail closed")
+
+
+def t_neuter_bxor_guard():
+    """同時拿掉 Bxor 兩道護欄（結果上界＋uint32 mask）後越界證明會被接受；
+    生產版則拒絕，反證這組護欄確實擋住越界 uint32 結果、非死代碼。"""
+    import subprocess
+    src = (ROOT / "tools" / "ir_passes.py").read_text(encoding="utf-8")
+    guard = "            if not (0 <= r < BXOR_RESULT_BOUND):"
+    mask = '    "Bxor": lambda a, b: (a & 0xFFFFFFFF) ^ (b & 0xFFFFFFFF),'
+    assert guard in src and mask in src
+    neutered = src.replace(guard, "            if False:", 1).replace(
+        mask, '    "Bxor": lambda a, b: a ^ b,', 1)
+    probe = "print('ACCEPT' if m.check_proof({'op':'Bxor','left':-1,'right':0,'result':-1}) else 'REJECT')"
+    with __import__("tempfile").TemporaryDirectory(prefix="irp_neuter_") as td:
+        np = Path(td) / "ir_passes.py"
+        np.write_text(neutered, encoding="utf-8")
+        code = "\n".join([
+            "import importlib.util,sys",
+            f"sys.path.insert(0,{str(ROOT / 'tools')!r})",
+            f"sys.path.insert(0,{str(ROOT / 'core')!r})",
+            "def load(p):",
+            "    s=importlib.util.spec_from_file_location('m',p)",
+            "    m=importlib.util.module_from_spec(s)",
+            "    s.loader.exec_module(m)",
+            "    return m",
+            f"m=load(sys.argv[1]);{probe}",
+            f"m=load(sys.argv[2]);{probe}",
+        ])
+        r = subprocess.run([sys.executable, "-c", code, str(np),
+                            str(ROOT / "tools" / "ir_passes.py")],
+                           capture_output=True, text=True, errors="replace", timeout=60)
+        assert r.stdout.strip().splitlines() == ["ACCEPT", "REJECT"], r.stdout + r.stderr
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
     failed = []

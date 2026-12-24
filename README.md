@@ -127,7 +127,7 @@ The archive's `Revelune-GUI-v1.1.exe` is a real graphical window: unzip and doub
 - The archive is **7,866 entries — 395.4 MB unpacked, 188.5 MB of compressed stream
   (190.9 MB as the file you download)** (measured on the built zip, 2026-12-24; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  377.0 MiB unpacked / 182.1 MiB for the file — that difference is units, not drift) — and most of
+  377.1 MiB unpacked / 182.1 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   301.9 MB / 7,522 entries; the 108 native .exe/.dll/.jar files inside that folder are
   178.3 MB) and the

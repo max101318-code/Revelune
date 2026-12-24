@@ -1946,3 +1946,27 @@ superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零
 不碰 `sample/`、不開網路（儀表板僅綁回環）、不改寫輸入、不改 `runtime/envlog.luau`；
 結果只是這些自檢在受控環境下的實際通過與否，**不是語意等價證明、不宣稱任何真實腳本已被還原、
 不改 FULL/PARTIAL/UNRESOLVED 三態判詞**。五階段路線至此全數落地。
+
+### 2026-12-24（p759）階段三 IR Pass 擴充：語法上全域 `bit32.bxor` 窄域常數摺疊
+
+`tools/ir_passes.py` 由 1.0 升為 1.1，在原有 Add/Sub/Mul 窄域整數常數摺疊
+（|a|,|b|,|result| ≤ 2^31）之外，新增對**語法上全域** `bit32.bxor(安全整數, 安全整數)`
+的 uint32 結果摺疊（r ∈ [0, 2^32)）。`bit32` 必須是 `AstExprGlobal`，若被區域變數／
+upvalue 遮蔽，IR 形狀即不匹配、不摺疊；自呼叫、方法呼叫、引數個數不對、浮點、
+一元負號、非常量引數一律 fail-closed。`check_proof()` 對 Bxor 以**兩道獨立護欄**
+（結果上界 `0 <= r < 2^32` 與 `FOLD_OPS["Bxor"]` 的 uint32 mask）把關，
+再以 int64 不溢位與 double 精確表示雙重論證驗證等式，並由 `_fold_sites()` 對
+AST 層 Call→Constant 差異點做對稱檢查，任何非已證明形狀的改寫即 `PassError`。
+
+- 自檢 `tools/ir_passes.py --self-test` 10/10、`tests/test_ir_passes.py` 16/16
+  （含 `t_neuter_bxor_guard` 拆衛：同時拿掉兩道護欄後越界 uint32 證明會被接受、
+  生產版拒絕，反證護欄非死代碼）。
+- 真實凍結語料 A/B（`scratch/p759_ab_evidence.json`）：
+  `obscura_L3_910c1a4e5b3b.out.lua` 與 `zero_offline_L3_a6330c4029d7.out.lua`
+  的可解析 `bit32.bxor(常數, 常數)` 行 6/7 `CONSERVED`、bxor 常數 9→0
+  （含 bxor 摺出常數後再與外層算術連摺）；第 7 行因單行截斷語法不完整 fail-closed
+  降 `UNPROVEN`，整檔受既有 IR 管線 latin-1 編碼限制同樣 fail-closed——
+  兩者都是如實擋下、不冒充通過。
+- **未接入生產鏈**：依 p746 血淚教訓，接入前必須對 v15.0（`9eccab` 451,788 B）
+  等全部舊格式做真實 A/B 回 regress 並確認新格式生效、舊格式不被誤傷；本輪只把
+  能力做實並以真實語料驗證，**不宣稱強度／深度提升、不碰三態、不執行 Lua、不上網、不改寫輸入**。
