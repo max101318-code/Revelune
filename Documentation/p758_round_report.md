@@ -89,4 +89,5 @@
 - 桌面只留 `Revelune-GUI-v1.1.exe`＋`Revelune-20261224.zip`，舊包移入
   `W\bak\desktop_superseded_zips\`，未刪任何 zip。
 - 同步 GitHub `max101318-code/Revelune` main（`p758_gh_sync.py`），
-  加入 4 支新檔、兩套測試與 `Documentation/p758_round_report.md`；commit/push 後核對 remote HEAD。
+  加入 4 支新檔、兩套測試與 `Documentation/p758_round_report.md`；commit/push 後核對 remote HEAD
+  `bdacfe4`（p758 主提交；本報告補記此 SHA 後再推一筆文件提交）。
