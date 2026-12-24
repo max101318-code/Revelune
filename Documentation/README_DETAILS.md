@@ -1255,6 +1255,17 @@ fail-closed 條件由 `test_opcode_map_infer` 逐項打紅。
 這套掃描是啟發式，不是「這支腳本一定有反沙盒」的判定——兩句都寫在每份報告裡，
 `test_anti_sandbox_probe` 鎖住它不會被拿掉。兩支工具都不執行輸入、不改寫原件。
 
+### 階段四第一刀：受控 Concolic 路徑探索（2026-12-24，p756）
+
+`tools/concolic_explore.py` 把上面那層靜態候選接成真正的多輪重跑：為每個注入候選
+偽造環境回傳值，經 `core/sandbox.py::spawn` 硬上限在 `bin/luau.exe` 跑
+`tests/fixtures/synthetic_concolic/` 內帶 `-- REVELUNE-SYNTHETIC-CONCOLIC-FIXTURE`
+標記的無害合成夾具，彙總「基線沒走到、注入後才解鎖」的分支與條件常數，並以代理
+`table` 對 `table.create(-1,…)` 做錯誤恢復。fail-closed 只跑 allowlist 合成夾具，
+拒絕不明樣本、不開網路、不改 `runtime/envlog.luau`、不碰三態；結果只是合成夾具
+在受控環境下的行為，不是語意等價證明，也不宣稱真實腳本的反沙盒已被繞過。
+合成夾具 `--self-test` 13/13、`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
+
 ### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
 
 vendored 的 MoonVeilProfileToolkit `analyze` 會把 2.0.26 的 table-dispatch VM 匯出成

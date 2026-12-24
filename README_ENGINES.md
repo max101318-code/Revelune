@@ -1874,3 +1874,27 @@ superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零
 不存在輸入、不執行 Lua、不上網。`tests/test_ironbrew_static_deob.py` 36/36
 （含 3 項拆衛）。無等價性證明，交付封頂 `PARTIALLY_RESOLVED`／
 `unproven_lift`，不碰三態、不蓋 `FULLY_RESOLVED`。
+
+## 2026-12-24（p756）階段四第一刀：受控 Concolic 路徑探索 concolic_explore
+
+五階段路線階段四（Concolic 路徑探索＋自動模式挖礦）的第一刀落地：
+`tools/concolic_explore.py`（純標準函式庫，我們自己寫）把 p737 的靜態前置
+`tools/anti_sandbox_probe.py` 所列環境依賴／比較值（PlaceId／Name／UserId 白名單、
+`table.create(-1,…)` 負數陷阱）接成**多輪重跑**：為每個注入候選值偽造一份環境回傳值，
+經 `core/sandbox.py::spawn` 的硬上限在 `bin/luau.exe` 跑
+`tests/fixtures/synthetic_concolic/` 內帶 `-- REVELUNE-SYNTHETIC-CONCOLIC-FIXTURE`
+標記的無害合成夾具，記錄每輪走到哪些分支、解出哪些條件常數，再彙總「基線沒走到、
+注入後才解鎖」的隱藏邏輯；同時以代理 `table` 攔截 `table.create` 負數長度並錯誤恢復。
+
+**本樹實測**（合成夾具 `case_whitelist.luau`）：基線 3 個 frame（兩個 default 分支＋
+1 次 `table_create_negative` 陷阱恢復），7 輪注入全部 rc=0，解鎖 3 個隱藏分支與
+3 個條件常數（`PlaceIdBranchUnlocked`／`NameBranchUnlocked`／`UserIdBranchUnlocked`）；
+`--self-test` 13/13、`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
+`tests/fixtures/synthetic_concolic/` 的夾具是本樹自製合成輸入，非真實樣本。
+
+**安全邊界與誠實限制（寫死，fail-closed）**：只接受 allowlist 目錄內帶合成標記的夾具，
+拒絕執行不明樣本、不碰 `sample/`、不開網路、不改 `runtime/envlog.luau` 或
+`runtime/envlog_trace_hook.luau`；注入輪數硬上限 24。注入值是靜態探針的候選，
+不是已驗證的真實環境；結果只是合成夾具在受控環境下的實際行為，不是語意等價證明、
+不宣稱任何真實腳本的反沙盒已被繞過，也不改 FULL/PARTIAL/UNRESOLVED 三態判詞。
+階段四第二刀（Auto-Pattern Mining 差分對照學習）尚未啟動。

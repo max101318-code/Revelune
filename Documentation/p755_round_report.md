@@ -70,8 +70,8 @@ XOR 金鑰與常數標籤分析、位元組碼反序列化、superoperator 拆�
   修改文件 0 hit。
 - 雙側 shipproof：`p755_shipproof.py` 在安裝副本與 zip 解壓樹皆 `SAME=YES`、
   `SHIP_TREE_PROOF PROVEN`（36/36、fixture md5 一致）。
-- GitHub 同步：工作副本 `p729_gh_repo` 推送 commit，見第六節，`ls-remote origin
-  refs/heads/main` 核對一致。
+- GitHub 同步：工作副本 `p729_gh_repo` 推送 commit `97c08dae6a316ffda3ef4fca3a6d59a3bf314f8e`，
+  `ls-remote origin refs/heads/main` 核對一致。
 
 ## 五、今日強度倍率（第 0.5 步，如實）
 
