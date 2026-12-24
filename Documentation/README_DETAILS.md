@@ -1264,7 +1264,22 @@ fail-closed 條件由 `test_opcode_map_infer` 逐項打紅。
 `table` 對 `table.create(-1,…)` 做錯誤恢復。fail-closed 只跑 allowlist 合成夾具，
 拒絕不明樣本、不開網路、不改 `runtime/envlog.luau`、不碰三態；結果只是合成夾具
 在受控環境下的行為，不是語意等價證明，也不宣稱真實腳本的反沙盒已被繞過。
-合成夾具 `--self-test` 13/13、`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
+合成夾具 `--self-test` 13/13（p757 納入第二份夾具後擴為 20/20）、
+`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
+
+### 階段四第二刀：Auto-Pattern Mining 差分對照學習（2026-12-24，p757）
+
+`tools/auto_pattern_mine.py` 把第一刀在兩份帶標記的無害合成夾具（`case_whitelist.luau` 與
+`case_whitelist_b.luau`，環境鍵結構相同、字面值／分支名／常數名全不同）上跑出的多輪差分
+當作語料，自動挖出兩類「環境守衛 → 解鎖」模式：具體值模式（`PlaceId=2753915549 ⇒
+branch:placeid_whitelist, const:1`）與結構模式（`env_key=PlaceId ⇒ 解鎖 {branch, const}
+且兩者 value 相同`）。再用交叉對照驗證可遷移性：結構模式在兩份夾具上共同證實並全數
+遷移（3/3，涵蓋 PlaceId／Name／UserId），具體值模式一字不遷移（0/5），避免把死記字面值
+誤當成學會規律。Python 標準函式庫、自己不 spawn 跑 Lua 的行程，任何執行都只經第一刀的
+`core/sandbox.py::spawn`；fail-closed 複用第一刀 allowlist＋標記驗證並自帶第二道標記復檢，
+`origin=pattern://<語料sha256>#auto_pattern_mine`、報告帶 `honesty`、不碰三態。
+`--self-test` 16/16、`tests/test_auto_pattern_mine.py` 12/12（含 allowlist／marker／
+crosscheck 三項拆衛）。階段五 Worker Pool／Local Web UI 尚未啟動。
 
 ### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
 

@@ -291,21 +291,39 @@ def self_test() -> int:
     cases.append(("banner window constant intact", "2048" in
                   (ROOT / "src" / "signatures.json").read_text(encoding="utf-8")))
 
+    # 每份合成夾具各自的具體期望（釘死字面值，不讓新增夾具鬆綁既有斷言）；
+    # 未列入的夾具走同等強度的結構斷言（基線有 value=none 的默認分支＋≥3 個條件常數）。
+    EXPECTED = {
+        "case_whitelist.luau": {
+            "baseline_default": "placeid_default",
+            "constants": {"PlaceIdBranchUnlocked", "NameBranchUnlocked", "UserIdBranchUnlocked"},
+        },
+        "case_whitelist_b.luau": {
+            "baseline_default": "alt_placeid_deny",
+            "constants": {"AltPlaceIdSecret", "AltNameSecret", "AltUserIdSecret"},
+        },
+    }
     for fx in fixtures:
         r = explore(fx)
+        exp = EXPECTED.get(fx.name)
         cases.append((f"{fx.name}: rounds ran", r["rounds_total"] > 1))
         cases.append((f"{fx.name}: all rounds rc==0", r["rounds_ok"] == r["rounds_total"]))
         cases.append((f"{fx.name}: origin bound", r["origin"] ==
                       f"concolic://{r['sha256']}#{fx.name}"))
-        cases.append((f"{fx.name}: baseline default branch", any(
-            f["key"] == "placeid_default" for f in r["baseline_frames"])))
+        if exp:
+            cases.append((f"{fx.name}: baseline default branch", any(
+                f["key"] == exp["baseline_default"] for f in r["baseline_frames"])))
+            cases.append((f"{fx.name}: conditional constants decoded",
+                          set(r["conditional_constants_decoded"]) >= exp["constants"]))
+        else:
+            cases.append((f"{fx.name}: baseline has a default branch", any(
+                f["kind"] == "branch" and f["value"] == "none" for f in r["baseline_frames"])))
+            cases.append((f"{fx.name}: conditional constants decoded",
+                          len(r["conditional_constants_decoded"]) >= 3))
         cases.append((f"{fx.name}: negative trap recovered",
                       any(t["key"] == "table_create_negative" for t in r["trap_recoveries"])))
         cases.append((f"{fx.name}: injection unlocks hidden branches",
                       len(r["unlocked_by_injection"]) >= 3))
-        cases.append((f"{fx.name}: conditional constants decoded",
-                      set(r["conditional_constants_decoded"]) >=
-                      {"PlaceIdBranchUnlocked", "NameBranchUnlocked", "UserIdBranchUnlocked"}))
 
     # fail-closed：拒絕 allowlist 外與未標記的檔
     for label, bad in (

@@ -1889,7 +1889,8 @@ superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零
 **本樹實測**（合成夾具 `case_whitelist.luau`）：基線 3 個 frame（兩個 default 分支＋
 1 次 `table_create_negative` 陷阱恢復），7 輪注入全部 rc=0，解鎖 3 個隱藏分支與
 3 個條件常數（`PlaceIdBranchUnlocked`／`NameBranchUnlocked`／`UserIdBranchUnlocked`）；
-`--self-test` 13/13、`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
+`--self-test` 13/13（p757 納入第二份夾具後擴為 20/20）、
+`tests/test_concolic_explore.py` 10/10（含 3 項拆衛）。
 `tests/fixtures/synthetic_concolic/` 的夾具是本樹自製合成輸入，非真實樣本。
 
 **安全邊界與誠實限制（寫死，fail-closed）**：只接受 allowlist 目錄內帶合成標記的夾具，
@@ -1897,4 +1898,29 @@ superoperator 拆分與分類、Lua 提升），純 Python 標準函式庫、零
 `runtime/envlog_trace_hook.luau`；注入輪數硬上限 24。注入值是靜態探針的候選，
 不是已驗證的真實環境；結果只是合成夾具在受控環境下的實際行為，不是語意等價證明、
 不宣稱任何真實腳本的反沙盒已被繞過，也不改 FULL/PARTIAL/UNRESOLVED 三態判詞。
-階段四第二刀（Auto-Pattern Mining 差分對照學習）尚未啟動。
+
+## 2026-12-24（p757）階段四第二刀：Auto-Pattern Mining 差分對照學習
+
+第一刀把受控 Concolic 探索跑通後，第二刀 `tools/auto_pattern_mine.py`（純 Python 標準
+函式庫，我們自己寫）把第一刀在**兩份**帶 `-- REVELUNE-SYNTHETIC-CONCOLIC-FIXTURE`
+標記的無害合成夾具上跑出的多輪差分當作語料，自動挖「環境守衛 → 解鎖」模式並做
+**差分對照驗證**：
+
+- 新增 held-out 夾具 `tests/fixtures/synthetic_concolic/case_whitelist_b.luau`：與第一份
+  `case_whitelist.luau` 環境鍵（PlaceId／Name／UserId）與守衛結構相同，但白名單字面值、
+  分支名、條件常數名全不同，讓「具體值 vs 可遷移結構」可對照。
+- 兩類模式：具體值模式（`PlaceId=2753915549 ⇒ branch:placeid_whitelist, const:1`）
+  與結構模式（`env_key=PlaceId ⇒ 解鎖 {branch, const} 且兩者 value 相同`）。
+- **本樹實測**（雙向交叉對照）：3 個跨夾具共同證實的結構模式（PlaceId／Name／UserId）
+  全數遷移 `3/3`；具體值模式一字不遷移 `0/5`——證明學到的是「守衛鍵 → 解鎖結構」的
+  規律，不是死記某一份夾具的字面值。`--self-test` 16/16、
+  `tests/test_auto_pattern_mine.py` 12/12（含 allowlist／marker／crosscheck 三項拆衛）。
+- `origin=pattern://<語料sha256>#auto_pattern_mine`，把模式綁回同一批輸入位元組。
+
+**安全邊界與誠實限制（寫死，fail-closed）**：只接受 allowlist 目錄內帶合成標記的夾具，
+複用第一刀 `_validate_fixture` 並自帶第二道標記復檢（縱深防禦）；Python 側自己不 spawn
+任何跑 Lua 的行程，所有執行只經第一刀 `concolic_explore.explore()` →
+`core/sandbox.py::spawn` → `bin/luau.exe`；夾具數上限 8、每份輪次上限由第一刀保證。
+組出的模式清單只是信心附註，**不是語意等價證明、不宣稱任何真實腳本的模式已被自動還原、
+不改 FULL/PARTIAL/UNRESOLVED 三態判詞**，不開網路、不改寫輸入、不改 `runtime/envlog.luau`。
+階段五 Worker Pool／Local Web UI 尚未啟動。

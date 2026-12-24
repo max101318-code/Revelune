@@ -30,7 +30,7 @@ def _cli(*args):
 def t_selftest_cli():
     r = _cli("--self-test")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "13/13 passed" in r.stdout, r.stdout
+    assert "20/20 passed" in r.stdout, r.stdout
 
 
 def t_discover_cli():
