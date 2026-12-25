@@ -80,4 +80,5 @@
 - 桌面永久保留、不覆蓋：加密 `luarmor-link-gui\連結抓取工具.exe`（md5 `dd8574d2…` 未動）；
   源碼 `link-fetch-tool\連結抓取工具.py` 同步為同源乾淨核心（原檔備份 `W\bak\p767_desktop_src\`）。
   兩條路分開更新、互不覆蓋。
-- GitHub 同步：`p767_gh_sync.py` 同步至 `max101318-code/Revelune` main（見同步後補記）。
+- GitHub 同步：`p767_gh_sync.py` 同步至 `max101318-code/Revelune` main，
+  首筆 commit `0e0332c7cb1a2f79450799b2e180ef2f86c2554f`，local／remote HEAD 一致。
