@@ -1,0 +1,40 @@
+Revelune vendored upstream — Luraph v15-next static modules (selective)
+========================================================================
+
+Upstream : caomod2077's `luraph-v15-next` (MIT, Copyright (c) 2026 caomod2077)
+License  : MIT (full text verbatim in ./LICENSE, 1,067 B,
+           md5 4233f940f0218855e2c37b0b4127595c)
+Source   : user-supplied `lua-deobfuscator-bot (1).zip` ->
+           `lua-deobfuscator-bot/vendor/luraph-v15-next/`
+Upstream note: ./MERGE_NOTES.md records the readable-fork SHA-256
+           `5a7162d3e110ed4d8748159df55d6f2221d680070ab3a8d30081347fc2137b0f`.
+           Upstream copyright is `Copyright (c) 2026 caomod2077`; the
+           complete MIT copyright and permission notice is retained verbatim.
+
+Why selective (同源但不完全一樣的能力增量)
+------------------------------------------
+Revelune already vendors `LuraphV151Deobfuscator` / `LuraphV152Deobfuscator`,
+which share the same upstream family. Byte-level md5 comparison (p762) found
+`luraph-v15-next` is MIT-licensed but NOT identical: it adds pure-stdlib
+static modules absent from the existing tree. This directory vendors ONLY
+those incremental static capabilities, copied byte-for-byte (0 modifications):
+
+  core/binary_strings.py   bounded decoding of Luau string.unpack binary format
+  core/dispatch.py         pure opcode-test specialization + liveness analysis
+  core/capture_roots.py    consistent captured-root selection
+  core/process_limits.py   per-process address-space bounds
+  core/lift_quality.py     machine-readable evidence for comparing lifts
+  TECHNICAL.md / MERGE_NOTES.md  upstream architecture & provenance notes
+
+Excluded (red lines)
+--------------------
+* `golden/*.lua` — real obfuscated samples, never enter the public package.
+* `bin/*.exe`, `runtime/host_bridge.hpp`, `runtime/lua_closure_hooks.inc`,
+  `patch_lua_hooks.py` — native tracing / host execution engine, NOT vendored.
+* `__pycache__/*.pyc` and every unlicensed file in the bot package.
+* No upstream file was modified; Revelune adds only this SOURCE.txt.
+
+Revelune's adapter is `tools/luraph_v15_next_static.py` (repo root tools/),
+pure standard library, written by us. It drives `binary_strings.unpack_values`
+as a bounded static decoder, caps output with a PARTIALLY_RESOLVED /
+unproven_lift header, and never executes the input.

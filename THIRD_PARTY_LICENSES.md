@@ -765,3 +765,44 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   不在 `--static-only`，只能 `--order luraph_v143_static,...` 手動點名，
   交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。Apache-2.0 非 copyleft，
   無額外散播義務。
+
+
+## 2026-12-26（p762）新增：Luraph v15-next 純靜態能力增量（選擇性 vendored）
+
+- **授權**：MIT（`Copyright (c) 2026 caomod2077`），授權本文逐位元組隨附在
+  `2-deobfuscators/LuraphV15NextStatic/LICENSE`（1,067 B，md5
+  `4233f940f0218855e2c37b0b4127595c`）。MIT 要求保留授權
+  本文與歸屬聲明，本樹零改動上游檔案。
+- **來源**：使用者提供的 `lua-deobfuscator-bot (1).zip` →
+  `lua-deobfuscator-bot/vendor/luraph-v15-next/`；上游 `MERGE_NOTES.md`
+  記載 readable-fork SHA-256 `5a7162d3e110ed4d8748159df55d6f2221d680070ab3a8d30081347fc2137b0f`。
+- **同源但不完全一樣（選擇性增量）**：Revelune 已 vendored 同家族的
+  `LuraphV151Deobfuscator` / `LuraphV152Deobfuscator`；p762 逐檔 md5 比對
+  證實 `luraph-v15-next` 雖同源但並非逐位元組一致，含 16 個既有樹無此檔的
+  有效原始碼能力。本樹只收其中 6 個純 Python 標準函式庫零相依靜態檔：
+  `core/binary_strings.py`（有界 `string.unpack` 解碼）、`core/dispatch.py`
+  （純 opcode 測試特化＋活變數分析）、`core/capture_roots.py`、`core/process_limits.py`、
+  `core/lift_quality.py`，以及 `TECHNICAL.md`／`MERGE_NOTES.md`, 加 `LICENSE`＋
+  `SOURCE.txt` 共 9 檔，全部逐位元組一致（0 改動）。
+- **排除（紅線）**：`golden/*.lua` 真實樣本、`bin/*.exe`、`runtime/host_bridge.hpp`、
+  `runtime/lua_closure_hooks.inc`、`patch_lua_hooks.py`（native tracing／host
+  執行引擎）、`__pycache__/*.pyc`，以及 bot 包所有無授權檔案，一概不 vendored。
+- **方法與安全邊界（如實）**：`tools/luraph_v15_next_static.py` 是我們自己寫的
+  薄適配層（純標準函式庫、零執行輸入），驅動 `binary_strings.unpack_values`
+  對字面值 `string.unpack` 做有界解碼，並以 `dispatch.plan` 做靜態特化可行性
+  探測（不重寫、不執行 handler）。合成夾具與 bot 原版離線 A/B 請見
+  `p762_ab_evidence.json`（不進包）。opt-in：`detect` 留空、`enabled: false`、
+  不進任何棒次列、不在 `--static-only`，只能 `--order luraph_v15_next_static,...`
+  手動點名，交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。MIT 非 copyleft，
+  無額外散播義務。
+
+## 2026-12-26（p762）新增：Centurion 靜態盤點器（clean-room 獨立重寫，無第三方授權）
+
+- **授權**：本工具 `tools/centurion_static_inventory.py` 由 Revelune 獨立重寫，
+  屬 AGPL-3.0-only；無授權 bot 包原始碼未逐位元組複製、未引入其 `vendor/luraph-multi`
+  詞法器、未搬動態執行引擎。算法思路（SHA-256 去重、版本橫幅、詞法 marker 統計、
+  可讀清單）吸收自方法，實作／命名／詞法器／護欄／報告格式全自撰。
+- **安全邊界（如實）**：純標準函式庫、零執行輸入、zip 路徑越界與大小上限 fail-closed；
+  輸出 `manifest.json`＋`listings/`（長字串縮短，非可執行原始碼）。自造合成夾具
+  與 bot 原版 `centurion_static.py` 離線 A/B 語義一致（見 `p762_ab_evidence.json`，
+  不進包）。opt-in、封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。

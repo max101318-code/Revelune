@@ -699,6 +699,42 @@
       ],
       "needsNote": "本工具為 clean-room 獨立重寫（吸收 Vanta 靜態解碼方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/vanta_static.py。受支援的呼叫路徑是 auto-decompile.py 派工到 tools/vanta_static.py; 輸出為二進位靜態載荷候選＋ .vanta-report.json 封頂報告，不是 Lua 原始碼還原宣告。",
       "timeout": 120
+    },
+    {
+      "name": "luraph_v15_next_static",
+      "label": "Luraph v15-next 靜態增量 (vendored MIT caomod2077, 逐位元組收編於 2-deobfuscators/LuraphV15NextStatic/, 見該夾 SOURCE.txt; 與既有 LuraphV152Deobfuscator 同源但不完全一樣的能力增量: binary_strings/dispatch/capture_roots/process_limits/lift_quality; 適配層 tools/luraph_v15_next_static.py 驅動字面值 string.unpack 有界解碼＋dispatch 特化可行性探測, 永不執行輸入; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order luraph_v15_next_static,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/luraph_v15_next_static.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/LuraphV15NextStatic/core/binary_strings.py"
+      ],
+      "needsNote": "上游 MIT 純 Python 標準函式庫零相依逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/LuraphV15NextStatic/ (8 檔 + SOURCE.txt, 見 SOURCE.txt); 排除 golden 真實樣本、bin/*.exe 與 native hook 引擎。受支援的呼叫路徑是 auto-decompile.py 派工到 tools/luraph_v15_next_static.py。",
+      "timeout": 120
+    },
+    {
+      "name": "centurion_static_inventory",
+      "label": "Centurion 家族靜態盤點 (clean-room 獨立重寫, 純標準函式庫; 吸收靜態盤點＋可讀清單方法、不複製無授權原始碼、不引入 bot 包 vendor lexer; SHA-256 去重、版本橫幅、詞法 marker 統計、zip 路徑越界防護, 永不執行輸入; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order centurion_static_inventory,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/centurion_static_inventory.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_ROOT/tools/centurion_static_inventory.py"
+      ],
+      "needsNote": "本工具為 clean-room 獨立重寫（吸收 Centurion 靜態盤點方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/centurion_static_inventory.py; 輸出為 manifest.json＋listings/ 可讀清單（長字串縮短，非可執行原始碼），不是還原完成宣告。",
+      "timeout": 120
     }
   ]
 }
