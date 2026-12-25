@@ -1,0 +1,25 @@
+LunauxDecompiler — 出處、授權與能力邊界
+================================================
+
+上游  : https://github.com/boydev-1444/lunaux-decompiler
+commit: ca0144491eafa906d75a2cc931ba7c25b47ca0f7
+釘選  : 只從同一 commit 的 codeload HTTPS 下載
+        https://codeload.github.com/boydev-1444/lunaux-decompiler/zip/ca0144491eafa906d75a2cc931ba7c25b47ca0f7
+        5,492,230 B, sha256 b280c382e881cdcfb636e48e2e27b5407dc1cd87e9f9fa3cb31bd32cb438b096
+授權  : Apache-2.0（上游根 LICENSE，11,356 B，md5 2b42edef8fa55315f34f2370b4715ca9，
+        逐位元組隨附於本目錄 LICENSE）
+收取  : 2026-12-25（p766），只收純文字源碼與上游自帶 .luau 測試夾具，共 51 檔。
+
+排除與理由（誠實邊界）：
+* installer.py：會聯網呼叫 api.github.com 並下載 luna.pyd 二進位，不收、不執行。
+* luna.pyd：反編譯核心是編譯過的二進位擴充，不在上述 commit 的原始碼樹裡，
+  無法用 40 字元 commit SHA 逐位元組釘選其來源，也不在本樹驗證它 → 不收。
+* Assets/（Banner.png、Console.gif）：大型媒體，不收。
+* .luauc/.idx/.pack/.rev：上游自帶的 Luau 位元組碼測試夾具，不收。
+* .git/：版本控制中繼資料，不收。
+
+因此本目錄是 Apache-2.0 授權的源碼逐位元組副本（CliApp.cpp 為本地
+127.0.0.1:8000 服務的 C++ CLI 用戶端、script.luau 與 Tests/ 為上游 .luau
+夾具），不是可執行反編譯引擎：缺少 luna.pyd 就無法反編譯任何位元組碼。
+本目錄不進 tool_order、不進 --static-only、不自動派工、不執行輸入、不上網，
+只作家族覆蓋與 prior art 對照，無等價性證明。

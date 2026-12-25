@@ -850,3 +850,26 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
 - **opt-in**：`detect` 留空、`enabled: false`、不進任何棒次列、不在
   `--static-only`，只能 `--order luraph_v14_family_probe,...` 手動點名，
   交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。
+
+
+## 2026-12-25（p766）新增：LunauxDecompiler 純源碼收編（Apache-2.0）
+
+- **來源與授權**：`6Vms_v1.zip` 內 `tools/lunaux-decompiler/` 的 `.git/config`
+  指向 `boydev-1444/lunaux-decompiler`，`refs/heads/main` 釘選
+  `ca0144491eafa906d75a2cc931ba7c25b47ca0f7`。逐位元組從同一 commit 的
+  codeload HTTPS 下載（5,492,230 B，sha256
+  `b280c382e881cdcfb636e48e2e27b5407dc1cd87e9f9fa3cb31bd32cb438b096`），
+  根 `LICENSE` 為 Apache-2.0（11,356 B，md5 `2b42edef8fa55315f34f2370b4715ca9`），
+  收編於 `decompiler-tools/2-deobfuscators/LunauxDecompiler/`（見該夾 `SOURCE.txt`）。
+- **排除（如實）**：`installer.py`（聯網抓二進位）、`luna.pyd`（編譯核心、不在
+  上游 commit、無法用 commit SHA 逐位元組釘選）、`Assets/`（大型媒體）、
+  `.luauc/.idx/.pack/.rev`（位元組碼夾具）與 `.git/` 一律不收。
+- **能力邊界**：本目錄只是 Apache-2.0 授權純文字源碼與上游自帶 `.luau` 測試夾具的
+  逐位元組副本（51 檔），缺少 `luna.pyd` 故**不是可執行引擎**；不進 `tool_order`、
+  不進 `--static-only`、不自動派工、不執行輸入、不上網，只作家族覆蓋與 prior art
+  對照，無等價性證明。Apache-2.0 非 copyleft，需保留 LICENSE 與 NOTICE 歸屬。
+- **其餘 6 支逐源核對結論（不收，詳 `p766_audit.json`）**：`77fuscatorDeobfuscator`
+  （MIT `57042ff`）與本樹現有副本逐位元組相同、`luau-vmp-deobf`（MIT）本樹釘選
+  `2ef18387` 反而比包內 `5313d531` 更新、`MoonsecDeobfuscator`（GPL-3.0）與
+  `prometheus`（自訂 PROMETHEUS LICENSE）非 MIT/Apache 且無實質源碼增量、
+  `the-big-unveilr-v1-main` 與 `zala-src-main` 無上游 URL／commit 可釘選。
