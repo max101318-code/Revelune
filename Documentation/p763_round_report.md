@@ -110,5 +110,6 @@
   `0acf9b22db0bcf5bf07da1614c2fb309`、67,055,496 B。
 - 上一輪 zip（`4f1ed035`，7,917 entries）依規移進
   `W\bak\desktop_superseded_zips\`，未刪任何 zip。
-- GitHub 同步：`p763_gh_sync.py` 同步到 `max101318-code/Revelune` main，
-  commit `PENDING` push 後核對 local／remote HEAD 一致。
+- GitHub 同步：`p763_gh_sync.py` 同步 804 檔到 `max101318-code/Revelune`
+  main，commit `8044257edf6fcfaea8084b06f8c2ae2560a97d2c` push 後核對
+  local／remote HEAD 一致。
