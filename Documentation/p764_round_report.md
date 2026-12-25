@@ -100,5 +100,6 @@ p763 已解釋來源並榨乾 3 個 MIT 增量檔＋`loadstring_dump_unwrap`；�
   `f5e61604428fe8cf4b48750c88e1075c`、67,055,086 B。
 - 上一輪 zip（`531244d8`，7,926 entries）依規移進
   `W\bak\desktop_superseded_zips\`，未刪任何 zip。
-- GitHub 同步：`p764_gh_sync.py` 同步到 `max101318-code/Revelune` main，
-  commit `PENDING` push 後核對 local／remote HEAD 一致。
+- GitHub 同步：`p764_gh_sync.py` 同步 807 檔到 `max101318-code/Revelune`
+  main，commit `d5e7445edae6f1efc53dc8785b27cb6381f4ec8f` push 後核對
+  local／remote HEAD 一致。
