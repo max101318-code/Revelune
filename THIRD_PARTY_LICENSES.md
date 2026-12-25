@@ -833,3 +833,20 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   不進任何棒次列、不在 `--static-only`，只能 `--order loadstring_dump_unwrap,...`
   手動點名，交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。MIT 非 copyleft，
   無額外散播義務。
+
+
+## 2026-12-25（p764）新增：luraph-multi v14 家族探測 clean-room 獨立重寫（無授權模仿）
+
+- **授權狀態**：`lua-deobfuscator-bot (1).zip` 內 `vendor/luraph-multi/` 無整體
+  LICENSE（無授權），本樹**不 vendored 任何檔案**，亦不逐位元組複製其原始碼。
+- **方法與邊界（如實）**：`tools/luraph_v14_family_probe.py` 吸收「橫幅版本→
+  14.7／14.8／14.9 發行家族比對」與「無橫幅 VM 物件表／init wrapper 形狀啟發式」
+  兩類方法思路，實作／正規式／命名／護欄／報告格式全自撰，純 Python 標準函式庫、
+  零執行輸入。橫幅掃描視窗共讀 `src/signatures.json` 的
+  `node_pipeline.luraph_header_window`（單一來源，不回到字面 500）。
+  14.8 與 14.9 無橫幅形狀相同、不可靜態區分時如實並列，`family` 留 None。
+- **離線 A/B**：與 bot 原版 `version.py`＋三版本 `detect()` 在 8 個合成夾具上
+  家族置信度逐值一致（`p764_ab_evidence.json`，只讀對照、不落地、不進包）。
+- **opt-in**：`detect` 留空、`enabled: false`、不進任何棒次列、不在
+  `--static-only`，只能 `--order luraph_v14_family_probe,...` 手動點名，
+  交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。

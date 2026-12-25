@@ -753,6 +753,25 @@
       ],
       "needsNote": "本工具為 clean-room 獨立重寫（吸收 loadstring dump 靜態解包方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/loadstring_dump_unwrap.py; 另於 2-deobfuscators/LuraphV151OriginalStatic/ 逐位元組 vendored 3 個 caomod2077 MIT 增量檔供離線 A/B，見該夾 SOURCE.txt。",
       "timeout": 120
+    },
+    {
+      "name": "luraph_v14_family_probe",
+      "label": "Luraph v14.7/8/9 家族探測 (clean-room 獨立重寫, 純標準函式庫; 吸收橫幅版本比對＋無橫幅 VM 形狀啟發式方法、不複製無授權原始碼; 橫幅視窗單一來源讀 src/signatures.json 的 luraph_header_window, 不回到字面 500; 14.8/14.9 無橫幅形狀不可靜態區分時如實並列; 永不執行輸入, 大小上限 fail-closed; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order luraph_v14_family_probe,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/luraph_v14_family_probe.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_ROOT/tools/luraph_v14_family_probe.py",
+        "$DEOB_ROOT/src/signatures.json"
+      ],
+      "needsNote": "本工具為 clean-room 獨立重寫（吸收 luraph-multi 的 v14 家族版本判定與無橫幅形狀啟發式方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/luraph_v14_family_probe.py；橫幅掃描視窗共讀 src/signatures.json 的 node_pipeline.luraph_header_window，不另立常數。與 bot 原版 version.py＋三版本 detect() 在 8 個合成夾具上離線 A/B 家族置信度逐值一致（p764_ab_evidence.json，不進包）。",
+      "timeout": 120
     }
   ]
 }
