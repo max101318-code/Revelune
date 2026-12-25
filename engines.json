@@ -681,6 +681,24 @@
       ],
       "needsNote": "上游純 Python 標準函式庫零相依已逐位元組 vendored 在 <本夾>/decompiler-tools/2-deobfuscators/LuraphV143Deobfuscator/ (27 檔 + LICENSE + SOURCE.txt, 見 SOURCE.txt). 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/luraph_v143_static.py; 直接照 cmd 呼叫不會得到部分還原頭, 屬已知限制.",
       "timeout": 180
+    },
+    {
+      "name": "vanta_static",
+      "label": "Vanta 靜態載荷解碼器 (clean-room 獨立重寫, 純標準函式庫; 24 段 chunk 重組→自訂 base85→4 路規範 Huffman→LZ77 inflate, 永不執行輸入; 只解碼位元組載荷、不解碼 Lua 語意、無等價性證明; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order vanta_static,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/vanta_static.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_ROOT/tools/vanta_static.py"
+      ],
+      "needsNote": "本工具為 clean-room 獨立重寫（吸收 Vanta 靜態解碼方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/vanta_static.py。受支援的呼叫路徑是 auto-decompile.py 派工到 tools/vanta_static.py; 輸出為二進位靜態載荷候選＋ .vanta-report.json 封頂報告，不是 Lua 原始碼還原宣告。",
+      "timeout": 120
     }
   ]
 }
