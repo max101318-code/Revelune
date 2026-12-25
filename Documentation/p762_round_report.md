@@ -99,7 +99,39 @@
   引擎（41→43，保 CRLF）。
 - `package.json` 套件清單 41→43 Python suites。
 
-## 八、發布鏈實測（待填入最終數字）
+## 八、發布鏈實測
 
-（npm test、體檢三圈 8/8、verify_zip、p180／p179／p318／p550／p684、shipproof、
-強度／深度、三側 md5、GitHub commit 完成後如實填入。）
+- `npm test` rc=0，**1,215 ok／0 FAIL**（27 Node＋43 Python suites；含
+  `test_auto_decompile.py` 真實反編譯回歸，主力舊格式未誤傷）。
+- 體檢（第 4.5 步）lap1／lap2／lap3 **各 8/8**，三圈 md5 均為
+  `4f1ed0354b308694ef4ceaa160a2899a`；依鐵律「體檢 lap3→
+  `p746_freeze_mtime.py` 凍 mtime→立刻 install」，中間不插命令，
+  `build_zip.py --install --round=762` 成功放行。
+- `verify_zip.py` rc=0、`ZIP VERIFIED`、`RELEASE_ZIP_AUDIT PASS`、
+  `language.test.js` 22/22（本輪未觸發 Norton 批量解壓鎖）。
+- `p180` MISMATCHES 0（先前 README.md／SBOM.json／SHA256SUMS.txt 三項經
+  `sync_install.py --apply` 補齊）、`p179` 0、`p318` 0、`p550` 新行 0
+  （13 行皆既有白名單，與 p760／p761 相同）、`p684` 13/13、
+  `p762_shipproof.py` 兩側 `PROVEN`（7/7＋5/5，Centurion 盤點與 v15-next
+  解碼輸出 md5 在安裝副本與 zip 解壓樹逐位元組一致）。
+- 內嵌 README 核對：PyInstaller `CArchiveReader` 抽 `revelune_core\README.md`
+  md5 `592a7f65e4f9ebb566d7b0dbe03e8457`，與開發源逐位元組相同。
+- **強度**：`145047.1 / 145047.2 = 1.0`（threshold 1.20，**如實未達**）；
+  **深度**：16 軸 Δ0。原因一如前兩輪：兩支新工具皆 opt-in、不進自動鏈，
+  凍結強度語料（8 檔自製殼＋2 支隨附真樣本）不含 Centurion 家族，
+  且本輪只收靜態盤點／字面值解碼，未提升 Luraph v15／MoonVeil 真實還原深度。
+  無調權重、縮分母、刪樣本或降權；無靜態等效證明的提升維持
+  `PARTIALLY_RESOLVED`／`unproven_lift`，未提前蓋 `FULLY_RESOLVED`。
+
+## 九、交付與同步
+
+- 桌面唯一交付包：`Revelune-20261225.zip`，md5
+  `4f1ed0354b308694ef4ceaa160a2899a`、191,018,046 B、7,917 entries，
+  桌面包、`_zipbuild.zip` 與安裝副本三側一致。
+- 圖形 exe：`Revelune-GUI-v1.1.exe`，md5
+  `d860414fb429c45f9a2ea1259709c38f`、67,054,406 B。
+- 上一輪 zip（`4ddcff98`，7,901 entries）依規移進
+  `W\bak\desktop_superseded_zips\`，未刪任何 zip。
+- GitHub 同步：`p762_gh_sync.py` 同步 794 檔到 `max101318-code/Revelune`
+  main，commit `eae7d4c1b2439900de1e4116043b11e6afdda8a5` push 後核對
+  local／remote HEAD 一致。

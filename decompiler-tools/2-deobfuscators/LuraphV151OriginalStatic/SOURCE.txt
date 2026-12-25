@@ -1,0 +1,35 @@
+Revelune vendored upstream — Luraph v15.1 original static increments (selective)
+==============================================================================
+
+Upstream : caomod2077's `luraph-v15-1-original` (MIT, Copyright (c) 2026 caomod2077)
+License  : MIT (full text verbatim in ./LICENSE, 1,067 B,
+           md5 4233f940f0218855e2c37b0b4127595c)
+Source   : user-supplied `lua-deobfuscator-bot (1).zip` ->
+           `lua-deobfuscator-bot/vendor/luraph-v15-1-original/`
+Upstream note: ./UPSTREAM_IMPORT.json records the upstream archive SHA-256
+           `1727d3b2f72e3c6a2952ecda1171c0e7da6741f2f16b39aa1a5b2f17eb4b3fb2`
+           and per-file sha256 provenance. Copyright is `Copyright (c) 2026
+           caomod2077`; the complete MIT notice is retained verbatim.
+
+Why selective (同源但不完全一樣的增量)
+--------------------------------------
+Revelune already vendors `LuraphV151Deobfuscator` from the same family.
+p762 byte-level md5 comparison (`p762_mit_diff.py`) proved
+`luraph-v15-1-original` (48 clean effective files) shares 30 identical files
+but has EXACTLY 3 files absent from the existing tree. This directory vendors
+those 3 files byte-for-byte (0 modifications), plus upstream LICENSE:
+
+  UPSTREAM_IMPORT.json   upstream provenance manifest (sha256 pins)
+  src/unwrap.js          static loadstring-logger dump decoder (pure static)
+  test/run.js            upstream unit tests for src/unwrap.js
+
+Excluded (red lines)
+--------------------
+* `golden/*.lua`, `bin/*.exe`, `runtime/*.luau`, `__pycache__/*.pyc` and
+  every unlicensed file in the bot package — NOT vendored.
+* No upstream file was modified; Revelune adds only this SOURCE.txt.
+
+Revelune's clean-room implementation is `tools/loadstring_dump_unwrap.py`
+(repo root tools/), pure standard library, written by us. It independently
+re-implements the same static loadstring-dump decoding idea and is verified
+against the vendored MIT `src/unwrap.js` in offline A/B.

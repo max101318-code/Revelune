@@ -806,3 +806,30 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   輸出 `manifest.json`＋`listings/`（長字串縮短，非可執行原始碼）。自造合成夾具
   與 bot 原版 `centurion_static.py` 離線 A/B 語義一致（見 `p762_ab_evidence.json`，
   不進包）。opt-in、封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。
+
+
+## 2026-12-25（p763）新增：Luraph v15.1 original 靜態增量（選擇性 vendored）
+
+- **授權**：MIT（`Copyright (c) 2026 caomod2077`），授權本文逐位元組隨附在
+  `2-deobfuscators/LuraphV151OriginalStatic/LICENSE`（1,067 B，md5
+  `4233f940f0218855e2c37b0b4127595c`）。MIT 要求保留授權本文與歸屬聲明，本樹零改動上游檔案。
+- **來源**：使用者提供的 `lua-deobfuscator-bot (1).zip` →
+  `lua-deobfuscator-bot/vendor/luraph-v15-1-original/`；上游
+  `UPSTREAM_IMPORT.json` 記載 archive SHA-256
+  `1727d3b2f72e3c6a2952ecda1171c0e7da6741f2f16b39aa1a5b2f17eb4b3fb2`。
+- **同源但不完全一樣（選擇性增量）**：p762 逐檔 md5 比對（`p762_mit_diff.py`）
+  證實 `luraph-v15-1-original` 與既有 `LuraphV151Deobfuscator` 同源但並非逐位元組
+  一致，30 檔完全一致、15 檔同名不同、**恰好 3 檔 Revelune 無此檔**。本樹只收
+  該 3 檔＋上游 `LICENSE`＋自撰 `SOURCE.txt` 共 5 檔，全部逐位元組一致（0 改動）：
+  `UPSTREAM_IMPORT.json`（溯源清單）、`src/unwrap.js`（loadstring-logger dump
+  靜態解包）、`test/run.js`（上游單元測試）。
+- **排除（紅線）**：`golden/*.lua`、`bin/*.exe`、`runtime/*.luau`、
+  `__pycache__/*.pyc` 及 bot 包所有無授權檔案，一概不 vendored。
+- **方法與安全邊界（如實）**：`tools/loadstring_dump_unwrap.py` 是我們自己寫的
+  clean-room 獨立重寫（純標準函式庫、零執行輸入），吸收 loadstring dump 靜態
+  解包方法，實作／命名／詞法解碼器／護欄／報告格式全自撰；與 vendored MIT
+  `src/unwrap.js` 在兩個合成夾具上離線 A/B 解碼位元組完全一致
+  （`p763_ab_evidence.json`，不進包）。opt-in：`detect` 留空、`enabled: false`、
+  不進任何棒次列、不在 `--static-only`，只能 `--order loadstring_dump_unwrap,...`
+  手動點名，交付封頂 `PARTIALLY_RESOLVED`／`unproven_lift`。MIT 非 copyleft，
+  無額外散播義務。

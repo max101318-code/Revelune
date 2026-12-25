@@ -735,6 +735,24 @@
       ],
       "needsNote": "本工具為 clean-room 獨立重寫（吸收 Centurion 靜態盤點方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/centurion_static_inventory.py; 輸出為 manifest.json＋listings/ 可讀清單（長字串縮短，非可執行原始碼），不是還原完成宣告。",
       "timeout": 120
+    },
+    {
+      "name": "loadstring_dump_unwrap",
+      "label": "loadstring-logger dump 靜態解包 (clean-room 獨立重寫, 純標準函式庫; 吸收靜態解包方法、不複製無授權原始碼; 找出 loadstring(<字面量>) 呼叫、按 Lua 詞法解碼並取最長 VM chunk, 永不執行輸入, 50% 比值與大小上限 fail-closed; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order loadstring_dump_unwrap,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/loadstring_dump_unwrap.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_ROOT/tools/loadstring_dump_unwrap.py"
+      ],
+      "needsNote": "本工具為 clean-room 獨立重寫（吸收 loadstring dump 靜態解包方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/loadstring_dump_unwrap.py; 另於 2-deobfuscators/LuraphV151OriginalStatic/ 逐位元組 vendored 3 個 caomod2077 MIT 增量檔供離線 A/B，見該夾 SOURCE.txt。",
+      "timeout": 120
     }
   ]
 }
