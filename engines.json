@@ -772,6 +772,118 @@
       ],
       "needsNote": "本工具為 clean-room 獨立重寫（吸收 luraph-multi 的 v14 家族版本判定與無橫幅形狀啟發式方法、不逐位元組複製無授權原始碼），純 Python 標準函式庫零相依，位於 tools/luraph_v14_family_probe.py；橫幅掃描視窗共讀 src/signatures.json 的 node_pipeline.luraph_header_window，不另立常數。與 bot 原版 version.py＋三版本 detect() 在 8 個合成夾具上離線 A/B 家族置信度逐值一致（p764_ab_evidence.json，不進包）。",
       "timeout": 120
+    },
+    {
+      "name": "luraph_v151_family",
+      "label": "wawa2009/Luraph-v15.1-Deobfuscator (MIT commit afb699d0…, 逐位元組 vendored 於 2-deobfuscators/LuraphV151Deobfuscator/, 見該夾 SOURCE.txt; 家族覆蓋條目, 對應 tools/luraph_v151_lift.py; 上游在隔離 Luau/Roblox sandbox 內執行輸入啟動階段以解密 lazy VM 常數再提升 VM bytecode, 屬輸入執行型引擎, 請只用在自己有權執行的檔上; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order luraph_v151_family,... 手動點名; 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/luraph_v151_lift.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/LuraphV151Deobfuscator/deob.js",
+        "$DEOB_ROOT/tools/luraph_v151_lift.py"
+      ],
+      "needsNote": "上游 MIT 純 Node/Python 已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/LuraphV151Deobfuscator/ (見 SOURCE.txt), 需 Node.js; 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/luraph_v151_lift.py; 直接照 cmd 呼叫不會得到部分還原頭, 屬已知限制.",
+      "timeout": 960
+    },
+    {
+      "name": "narsil_luraph_recover",
+      "label": "windaswitness/narsil v0.3.0 (MIT commit b41aa020…, 逐位元組 vendored 於 2-deobfuscators/NarsilLuraphRecovery/, 見該夾 SOURCE.txt; 家族覆蓋條目, 對應 tools/narsil_inspect.py; 純靜態字面值正規化與超大二進位 blob 抽離, 不去虛擬化、不反編譯、不執行輸入, 上游 manifest 自述 static literal normalization only; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order narsil_luraph_recover,... 手動點名; 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/narsil_inspect.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/NarsilLuraphRecovery/narsil/cli.py",
+        "$DEOB_ROOT/tools/narsil_inspect.py"
+      ],
+      "needsNote": "上游 MIT 純 Python 套件已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/NarsilLuraphRecovery/ (見 SOURCE.txt), 零外部相依; 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/narsil_inspect.py; 報表寫在同位置 .json, 只講字面值與載荷, 不是還原完成宣告.",
+      "timeout": 360
+    },
+    {
+      "name": "axom_moonveil_family",
+      "label": "axom0022/moonveil-deobfuscator-byaxom (MIT commit 518e8546…, 逐位元組 vendored 於 2-deobfuscators/AxomMoonveilDeobfuscator/, 見該夾 SOURCE.txt; 家族覆蓋條目, 入口 axom_lift.py 自帶部分還原頭與 fail-closed 護欄; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order axom_moonveil_family,... 手動點名; 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_TOOLS/2-deobfuscators/AxomMoonveilDeobfuscator/axom_lift.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/AxomMoonveilDeobfuscator/axom_lift.py"
+      ],
+      "needsNote": "上游 MIT 純 Python 已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/AxomMoonveilDeobfuscator/ (見 SOURCE.txt); axom_lift.py 為自包含入口 (以自身目錄為 cwd), 受支援的呼叫路徑是 auto-decompile.py 派工; 直接照 cmd 呼叫不會得到上游 wrapper 的全部護欄, 屬已知限制.",
+      "timeout": 660
+    },
+    {
+      "name": "moonveil_cs145_family",
+      "label": "prostone4/Moonveil-1.4.5-Deobfuscator (MIT LeakD, p739 vendored 於 2-deobfuscators/MoonveilCSharp145/, 見該夾 SOURCE.txt; 家族覆蓋條目, 對應 tools/moonveil_cs145.py; 只支援 MoonVeil 1.4.4/1.4.5 非 2.x, 需 .NET 10 SDK 與 bin/luau.exe, 缺一如實回 unavailable; luau-ast 解析通過只證明語法合法不證明語義等價; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order moonveil_cs145_family,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/moonveil_cs145.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/MoonveilCSharp145/MoonVeil/Cli/Program.cs",
+        "$DEOB_ROOT/tools/moonveil_cs145.py"
+      ],
+      "needsNote": "上游 MIT C# 原始碼已 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/MoonveilCSharp145/ (見 SOURCE.txt); 首次呼叫會在本機 dotnet build -c Release, 產物不進 zip/GitHub; 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/moonveil_cs145.py; 不執行使用者的 Lua, 不上網.",
+      "timeout": 660
+    },
+    {
+      "name": "moonveil_v145_family",
+      "label": "edwindev-spec/MoonVeil v0.13.0 (MIT commit a948c484…, 逐位元組 vendored 於 2-deobfuscators/MoonVeilDeobfuscator/, 見該夾 SOURCE.txt; 家族覆蓋條目, 入口 moonveil_lift.py 自帶部分還原頭與 fail-closed 護欄; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order moonveil_v145_family,... 手動點名; 無等價性證明, 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_TOOLS/2-deobfuscators/MoonVeilDeobfuscator/moonveil_lift.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/MoonVeilDeobfuscator/moonveil_lift.py"
+      ],
+      "needsNote": "上游 MIT 純 Python 已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/MoonVeilDeobfuscator/ (見 SOURCE.txt); 保留上游 LUAU_LICENSE.txt 與 THIRD_PARTY_NOTICES.md; moonveil_lift.py 為自包含入口 (以自身目錄為 cwd), 受支援的呼叫路徑是 auto-decompile.py 派工; 直接照 cmd 呼叫不會得到全部護欄.",
+      "timeout": 660
+    },
+    {
+      "name": "moonveil_profile_family",
+      "label": "Nonition/MoonveilDeobfuscator toolkit 0.1.0 (MIT commit f2fcc68b…, 逐位元組 vendored 於 2-deobfuscators/MoonveilProfileToolkit/, 見該夾 SOURCE.txt; 家族覆蓋條目, 對應 tools/moonveil_profile.py; 引擎自報 recovered_unverified 且無等價性證明器, 輸入上限 2 MiB, 純靜態 AST 直譯不執行輸入; opt-in: detect 留空、不進任何棒次列、不在 --static-only, 只能 --order moonveil_profile_family,... 手動點名; 交付封頂 PARTIALLY_RESOLVED / unproven_lift)",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/moonveil_profile.py",
+        "{input}",
+        "{output}"
+      ],
+      "needs": [
+        "$DEOB_TOOLS/2-deobfuscators/MoonveilProfileToolkit/moonveil/__main__.py",
+        "$DEOB_ROOT/tools/moonveil_profile.py"
+      ],
+      "needsNote": "上游 MIT 純 Python 已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/MoonveilProfileToolkit/ (見 SOURCE.txt); 解析器需 Node.js; 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/moonveil_profile.py; 輸出附狀態與引擎自報檔頭, 不是還原完成宣告.",
+      "timeout": 480
     }
   ]
 }
