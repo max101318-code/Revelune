@@ -93,4 +93,4 @@ Linkvertise 解碼＋Cloudflare 繞過＋`api.ipify.org` 上報 IP）一律不�
 - 圖形 exe：`Revelune-GUI-v1.1.exe`（67,057,441 B、md5 `6a14365757e3fb5140f41e034cd6213b`）。
 - 上一輪 zip 依規移進 `W\bak\desktop_superseded_zips\`，未刪任何 zip。
 - GitHub 同步：`p766_gh_sync.py` 同步至 `max101318-code/Revelune` main，
-  commit／push 後核對 local／remote HEAD 一致（見同步後補記）。
+  首筆 commit `8d0539a6001486a0227eb5938f4d5b049db0a587`，local／remote HEAD 一致。
