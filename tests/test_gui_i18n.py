@@ -164,6 +164,25 @@ def t_no_three_state_verdicts_in_i18n():
     assert "UNPROVEN" not in text
 
 
+def t_html_has_url_fetch_checkbox_and_input():
+    _require_gui()
+    h = g.build_html()
+    assert 'id="urlMode"' in h
+    assert 'id="urlBox"' in h
+    assert 'data-i18n-ph="url_ph"' in h
+    assert "status.pending_fetch" in h  # 黃字「抓取連結中請稍後」
+    assert "function syncUrlMode" in h
+    assert "fetch_and_restore" in h
+
+
+def t_fetch_and_restore_localizes_and_rejects_empty():
+    _require_gui()
+    api = g.Api()
+    assert api.fetch_and_restore("", None, "en")["log"] == "Paste a link first"
+    assert api.fetch_and_restore("", None, "ja")["log"] == "\u5148\u306b\u30ea\u30f3\u30af\u3092\u8cbc\u308a\u4ed8\u3051\u3066\u304f\u3060\u3055\u3044"
+    assert api.fetch_and_restore("", None, "en")["stage"] == "fetch"
+
+
 def t_i18n_file_under_assets_exempt_from_hygiene():
     p = ROOT / "assets" / "gui_i18n.json"
     assert p.is_file()

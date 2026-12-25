@@ -27,6 +27,13 @@ import traceback
 import zipfile
 from pathlib import Path
 
+# 乾淨開源連結抓取（純標準庫、只做公開純文字 GET，不繞過防護頁）；
+# 與本檔同目錄，PyInstaller 打包時由 build_exe.py 一併複製進 staging。
+try:
+    import link_fetch as lf
+except ImportError:
+    lf = None
+
 try:
     import webview
 except ImportError:
@@ -314,8 +321,14 @@ HTML = r"""<!DOCTYPE html>
   .file .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
   .status { font-size: 13px; color: var(--muted); margin-left: auto; }
   .status.run { color: var(--warn); }
+  .status.pending_fetch { color: #ffd54a; font-weight: 600; }
   .status.ok { color: var(--accent2); }
   .status.err { color: var(--err); }
+  input.urlbox { width: 100%; padding: 10px 14px; border-radius: 8px; font: inherit;
+    background: var(--panel2); color: var(--fg); border: 1px solid var(--line);
+    display: none; margin-bottom: 12px; }
+  input.urlbox.show { display: block; }
+  input.urlbox:focus { outline: none; border-color: var(--accent); }
   pre { margin: 0; background: #0b0d13; border: 1px solid var(--line); border-radius: 8px;
     padding: 14px; height: 300px; overflow: auto; white-space: pre-wrap; word-break: break-word;
     font-family: Consolas, "Courier New", monospace; font-size: 12.5px; line-height: 1.55; color: #cfd6e6; }
@@ -337,6 +350,8 @@ HTML = r"""<!DOCTYPE html>
 </header>
 <main>
   <div class="card">
+    <input type="text" class="urlbox" id="urlBox" autocomplete="off" spellcheck="false"
+           data-i18n-ph="url_ph" placeholder="">
     <div class="drop" id="drop">
       <span data-i18n-html="drop_main"></span><br>
       <span style="font-size:12px" data-i18n="drop_sub"></span>
@@ -351,10 +366,12 @@ HTML = r"""<!DOCTYPE html>
       <button id="audit" disabled data-i18n="btn_audit"></button>
       <label class="chk"><input type="checkbox" id="static" checked> <span data-i18n="chk_static"></span></label>
       <label class="chk"><input type="checkbox" id="detect"> <span data-i18n="chk_detect"></span></label>
+      <label class="chk"><input type="checkbox" id="urlMode"> <span data-i18n="chk_url"></span></label>
       <span class="status" id="status" data-i18n="status_wait"></span>
     </div>
     <div class="hint" style="margin-top:8px" data-i18n-html="audit_hint"></div>
     <div class="hint" id="deepHint" style="display:none" data-i18n-html="deep_hint"></div>
+    <div class="hint" id="urlHint" style="display:none" data-i18n-html="url_hint"></div>
   </div>
 
   <div class="card">
@@ -372,7 +389,8 @@ HTML = r"""<!DOCTYPE html>
   const DEFAULT_LANG = "__DEFAULT_LANG__";
   const $ = id => document.getElementById(id);
   const drop = $('drop'), picker = $('picker'), run = $('run'), audit = $('audit'),
-        status = $('status'), log = $('log'), fileBox = $('fileBox'), langSel = $('lang');
+        status = $('status'), log = $('log'), fileBox = $('fileBox'), langSel = $('lang'),
+        urlBox = $('urlBox'), urlMode = $('urlMode'), urlHint = $('urlHint');
   let paths = [];
   let curLang = DEFAULT_LANG;
   let statusState = { key: 'status_wait', cls: '', args: {} };
@@ -397,6 +415,7 @@ HTML = r"""<!DOCTYPE html>
     logHasOutput = true;
   }
   function showFiles(list) {
+    if (urlMode && urlMode.checked) return;
     paths = list.filter(p => /\.(lua|luau|txt)$/i.test(p));
     if (!paths.length) { setStatus('status_no_files', 'err'); return; }
     fileBox.classList.add('show');
@@ -418,6 +437,30 @@ HTML = r"""<!DOCTYPE html>
   $('clear').addEventListener('click', () => { log.textContent = ''; logHasOutput = false; });
   $('static').addEventListener('change', () => {
     $('deepHint').style.display = $('static').checked ? 'none' : 'block';
+  });
+  function syncUrlMode() {
+    const on = urlMode.checked;
+    urlBox.classList.toggle('show', on);
+    drop.style.display = on ? 'none' : '';
+    urlHint.style.display = on ? 'block' : 'none';
+    if (on) {
+      fileBox.classList.remove('show');
+      audit.disabled = true;
+      setStatus(urlBox.value.trim() ? 'status_pending' : 'status_wait', '', { n: 0 });
+      run.disabled = !urlBox.value.trim();
+      urlBox.focus();
+    } else {
+      run.disabled = !paths.length;
+      audit.disabled = !paths.length;
+      setStatus(paths.length ? 'status_pending' : 'status_wait', '', { n: paths.length });
+    }
+  }
+  urlMode.addEventListener('change', syncUrlMode);
+  urlBox.addEventListener('input', () => {
+    if (urlMode.checked) run.disabled = !urlBox.value.trim();
+  });
+  urlBox.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && urlMode.checked && !run.disabled) run.click();
   });
 
   function showEngine(info) {
@@ -443,6 +486,9 @@ HTML = r"""<!DOCTYPE html>
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       el.innerHTML = t(el.getAttribute('data-i18n-html'));
     });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      el.placeholder = t(el.getAttribute('data-i18n-ph'));
+    });
     // 動態狀態一併重譯（不覆蓋已累積的日誌內容）
     setStatus(statusState.key, statusState.cls, statusState.args);
     if (paths.length) {
@@ -465,12 +511,27 @@ HTML = r"""<!DOCTYPE html>
 
   run.addEventListener('click', async () => {
     run.disabled = true;
-    setStatus('status_processing', 'run');
     const opts = {
       staticOnly: $('static').checked,
       detect: $('detect').checked,
       allowExecute: !$('static').checked && !$('detect').checked,
     };
+    if (urlMode.checked) {
+      setStatus('status_fetching', 'pending_fetch');
+      try {
+        const res = await window.pywebview.api.fetch_and_restore(urlBox.value.trim(), opts, curLang);
+        if (res.log) appendLog(res.log);
+        if (res.ok) { setStatus('status_done', 'ok'); }
+        else if (res.stage === 'fetch') { setStatus('status_fetch_failed', 'err'); }
+        else { setStatus('status_failed', 'err'); }
+      } catch (e) {
+        appendLog(t('log_gui_error', { e: e }));
+        setStatus('status_fetch_failed', 'err');
+      }
+      run.disabled = !urlBox.value.trim();
+      return;
+    }
+    setStatus('status_processing', 'run');
     try {
       const res = await window.pywebview.api.restore(paths, opts, curLang);
       if (res.log) appendLog(res.log);
@@ -597,6 +658,45 @@ class Api:
         except Exception:
             return {"ok": False, "log": self._t("err_crash", lang,
                                                 trace=traceback.format_exc())}
+        finally:
+            self._busy = False
+
+    def fetch_and_restore(self, raw, options=None, lang=None) -> dict:
+        """乾淨連結抓取 → 存成「連結抓取LUA資料夾/<12位碼>.LUA」→ 交給既有反混流程。
+
+        只抓公開純文字 http/https 連結（不繞過防護頁／付費牆／授權保護）。
+        12 位碼首位依目前介面語言選 1/2/3/4，後 11 位隨機且每次不重複。
+        抓取失敗時回 {'ok': False, 'stage': 'fetch', ...}，前端顯示「抓取失敗」並可重點。
+        """
+        options = options or {}
+        if self._busy:
+            return {"ok": False, "log": self._t("err_busy", lang)}
+        if lf is None:
+            return {"ok": False, "stage": "fetch",
+                    "log": self._t("err_fetch_no_module", lang)}
+        text = (raw or "").strip()
+        if not text:
+            return {"ok": False, "stage": "fetch",
+                    "log": self._t("err_fetch_empty", lang)}
+        self._busy = True
+        try:
+            code = lf.make_code(lang or DEFAULT_LANG)
+            g = lf.grab(text, code)
+            if not g["ok"]:
+                return {"ok": False, "stage": "fetch", "error_code": g.get("error_code", ""),
+                        "log": self._t("err_fetch_failed", lang,
+                                       reason=g.get("error_code", ""),
+                                       detail=g.get("detail", ""),
+                                       status=g.get("status", 0))}
+            summary = self._t("log_fetched", lang,
+                              name=g["saved_name"], size=g["size"],
+                              path=g["path"], code_first=g["code"][0])
+            res = self._restore_impl([g["path"]], options, lang)
+            return {"ok": res["ok"], "stage": "restore",
+                    "log": summary + "\n" + res["log"]}
+        except Exception:
+            return {"ok": False, "stage": "fetch",
+                    "log": self._t("err_crash", lang, trace=traceback.format_exc())}
         finally:
             self._busy = False
 

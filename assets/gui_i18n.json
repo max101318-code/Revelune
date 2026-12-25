@@ -62,7 +62,16 @@
       "backend_engine_embedded": "Engine: embedded slim (static cleanup)",
       "backend_node": "Node: {node}",
       "backend_python": "Python: {py}",
-      "backend_py_missing": "not found (needed for deep restore)"
+      "backend_py_missing": "not found (needed for deep restore)",
+      "chk_url": "Fetch from link (public plain-text)",
+      "url_ph": "Paste any script or link",
+      "url_hint": "<b>Fetch from link</b> accepts a public http(s) link or bare domain (LOADING prefix tolerated), fetches plain text once into <code>連結抓取LUA資料夾/&lt;12-char code&gt;.LUA</code>, then restores it. No Cloudflare / paywall / license bypass; if the site blocks or returns non-text, it reports \"Fetch failed\" and you can retry.",
+      "status_fetching": "Fetching link, please wait…",
+      "status_fetch_failed": "Fetch failed",
+      "log_fetched": "Fetched {name} ({size} B) -> {path} (code prefix {code_first})",
+      "err_fetch_failed": "Fetch failed ({reason}, detail={detail}, status={status})",
+      "err_fetch_empty": "Paste a link first",
+      "err_fetch_no_module": "Link fetch module unavailable"
     },
     "zh-Hant": {
       "lang_label": "語言",
@@ -118,7 +127,16 @@
       "backend_engine_embedded": "引擎：內嵌精簡引擎（靜態清理）",
       "backend_node": "Node：{node}",
       "backend_python": "Python：{py}",
-      "backend_py_missing": "未找到（深度還原需要）"
+      "backend_py_missing": "未找到（深度還原需要）",
+      "chk_url": "用連結抓取（公開純文字）",
+      "url_ph": "請貼上任何腳本或連結",
+      "url_hint": "<b>用連結抓取</b>接受公開 http(s) 連結或裸網域（可省略 LOADING 前綴），單次抓純文字存成 <code>連結抓取LUA資料夾/&lt;12位碼&gt;.LUA</code> 後自動還原。不繞過 Cloudflare／付費牆／授權保護；若被擋或回傳非純文字，顯示「抓取失敗」可重試。",
+      "status_fetching": "抓取連結中請稍後",
+      "status_fetch_failed": "抓取失敗",
+      "log_fetched": "已抓取 {name}（{size} B）→ {path}（碼首 {code_first}）",
+      "err_fetch_failed": "抓取失敗（{reason}，詳情 {detail}，狀態 {status}）",
+      "err_fetch_empty": "請先貼上連結",
+      "err_fetch_no_module": "連結抓取模組不可用"
     },
     "zh-Hans": {
       "lang_label": "语言",
@@ -174,7 +192,16 @@
       "backend_engine_embedded": "引擎：内嵌精简引擎（静态清理）",
       "backend_node": "Node：{node}",
       "backend_python": "Python：{py}",
-      "backend_py_missing": "未找到（深度还原需要）"
+      "backend_py_missing": "未找到（深度还原需要）",
+      "chk_url": "用链接抓取（公开纯文字）",
+      "url_ph": "请粘贴任何脚本或链接",
+      "url_hint": "<b>用链接抓取</b>接受公开 http(s) 链接或裸域名（可省略 LOADING 前缀），单次抓纯文字存成 <code>連結抓取LUA資料夾/&lt;12位码&gt;.LUA</code> 后自动还原。不绕过 Cloudflare／付费墙／授权保护；若被拦或返回非纯文字，显示「抓取失败」可重试。",
+      "status_fetching": "抓取链接中请稍后",
+      "status_fetch_failed": "抓取失败",
+      "log_fetched": "已抓取 {name}（{size} B）→ {path}（码首 {code_first}）",
+      "err_fetch_failed": "抓取失败（{reason}，详情 {detail}，状态 {status}）",
+      "err_fetch_empty": "请先粘贴链接",
+      "err_fetch_no_module": "链接抓取模块不可用"
     },
     "ja": {
       "lang_label": "言語",
@@ -230,7 +257,16 @@
       "backend_engine_embedded": "エンジン：内蔵軽量（静的クリーンアップ）",
       "backend_node": "Node：{node}",
       "backend_python": "Python：{py}",
-      "backend_py_missing": "見つかりません（深層復元に必要）"
+      "backend_py_missing": "見つかりません（深層復元に必要）",
+      "chk_url": "リンクから取得（公開プレーンテキスト）",
+      "url_ph": "スクリプトまたはリンクを貼り付け",
+      "url_hint": "<b>リンクから取得</b>は公開 http(s) URL またはドメイン（LOADING 接頭辞可）を1回だけ取得し、<code>連結抓取LUA資料夾/&lt;12文字コード&gt;.LUA</code> に保存して復元します。Cloudflare／有料壁／認証保護は回避しません。ブロックまたは非テキストの場合は「取得失敗」と表示し再試行できます。",
+      "status_fetching": "リンクを取得中、しばらくお待ちください…",
+      "status_fetch_failed": "取得失敗",
+      "log_fetched": "取得しました {name}（{size} B）→ {path}（コード先頭 {code_first}）",
+      "err_fetch_failed": "取得失敗（{reason}、詳細 {detail}、状態 {status}）",
+      "err_fetch_empty": "先にリンクを貼り付けてください",
+      "err_fetch_no_module": "リンク取得モジュールが利用できません"
     }
   }
 }
