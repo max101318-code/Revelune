@@ -104,4 +104,4 @@
 - 上一輪 zip（`fecad1e3`，7,928 entries）依規移進
   `W\bak\desktop_superseded_zips\`，未刪任何 zip。
 - GitHub 同步：`p765_gh_sync.py` 同步至 `max101318-code/Revelune` main，
-  commit／push 後核對 local／remote HEAD 一致（見同步後補記）。
+  commit `91ae945664b87f49f1f87cd9e10e770c1319566e` push 後核對 local／remote HEAD 一致。
