@@ -1970,3 +1970,25 @@ AST 層 Call→Constant 差異點做對稱檢查，任何非已證明形狀的�
 - **未接入生產鏈**：依 p746 血淚教訓，接入前必須對 v15.0（`9eccab` 451,788 B）
   等全部舊格式做真實 A/B 回 regress 並確認新格式生效、舊格式不被誤傷；本輪只把
   能力做實並以真實語料驗證，**不宣稱強度／深度提升、不碰三態、不執行 Lua、不上網、不改寫輸入**。
+
+### 2026-12-26（p770）五階段收口：統一管線 `stage_pipeline`＋Worker Pool 擴為 8 項
+
+把 p754～p759 各自落地的五階段從「彼此孤立的自檢」收口成一條可重查的端到端流程：
+
+- 新增 `tools/stage_pipeline.py`＋`tests/test_stage_pipeline.py`（純標準函式庫）：
+  依序跑階段一驗收閘（真樣本 341/370、29 處不可安全折）、階段二受控 hook＋雙軌
+  （兩份合成夾具、六種事件、AGREE）、階段三 IR 往返閘＋窄域常數摺疊（printer 3/3
+  CONSERVED、fold 3/10 CONSERVED 其餘 fail-closed UNPROVEN）、階段四 Concolic＋
+  模式挖掘（結構模式 3/3 遷移、具體值 0/5 遷移）、階段五 Worker Pool 全數通過；
+  報告 `schema=revelune.stage-pipeline/1`、`origin=pipeline://<報告sha256>`、
+  每階段 `DONE/FAIL/SKIPPED` 如實回報（缺 node 或 luau-ast 時 SKIPPED 不冒充通過）。
+  自測 11/11、單測 9/9（含 origin／階段失敗兩項拆衛）。
+- `tools/worker_pool.py` 白名單 4→8：加入 `concolic_explore`、`envlog_trace_hook`、
+  `ir_passes`、`ir_printer`，覆蓋五階段全部已落地工具的 `--self-test`；
+  `tools/local_dashboard.py` 的 `STAGES` 同步為收口後狀態（階段一如實維持
+  `PARTIALLY_RESOLVED`）。
+- 邊界不變：階段二、四只跑自帶無害合成夾具；階段一、三為唯讀靜態分析；
+  階段五只調度白名單自檢；不執行不明樣本、不碰 `sample/`、不開網路、不改寫輸入、
+  不改 `runtime/envlog.luau`。CONSERVED/UNPROVEN、事件流與模式清單只是信心附註，
+  **不是語意等價證明、不宣稱真實腳本已被還原、不改 FULL/PARTIAL/UNRESOLVED 三態判詞**；
+  強度／深度如實不因人為灌水而上升。

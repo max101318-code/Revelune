@@ -1294,6 +1294,14 @@ GET 且只認 `/`、`/health`、`/report`、`/stages`，其餘方法 405、其�
 `worker_pool` `--self-test` 14/14、`tests/test_worker_pool.py` 11/11；
 `local_dashboard` `--self-test` 15/15、`tests/test_local_dashboard.py` 8/8（均含拆衛）。
 
+**p770 收口**：`worker_pool.py` 白名單由 4 項擴為 8 項（加入 `concolic_explore`、
+`envlog_trace_hook`、`ir_passes`、`ir_printer`），覆蓋五階段全部已落地工具的自檢；
+新增 `tools/stage_pipeline.py`＋`tests/test_stage_pipeline.py` 把五階段串成一條
+端到端統一管線（`origin=pipeline://<報告sha256>`、每階段 DONE/FAIL/SKIPPED 如實回報、
+自測 11/11、單測 9/9），`local_dashboard.py` 的 `STAGES` 同步為收口後狀態。
+五階段「全部做完」的邊界不變：階段二、四只跑自帶無害合成夾具，階段一、三為唯讀
+靜態分析，階段五只調度白名單自檢；不執行不明樣本、不碰三態、不宣稱真實腳本已還原。
+
 ### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
 
 vendored 的 MoonVeilProfileToolkit `analyze` 會把 2.0.26 的 table-dispatch VM 匯出成

@@ -43,11 +43,16 @@ TIMEOUT_SEC = 120
 MAX_STDOUT_BYTES = 256 * 1024
 
 # 白名單：(任務名, 相對 ROOT 的工具路徑, 固定引數)。全部純靜態／唯讀自檢，不執行不明 Lua。
+# p770：由 4 項擴為 8 項，覆蓋五階段全部已落地工具的 --self-test。
 TASKS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("anti_sandbox_probe", "tools/anti_sandbox_probe.py", ("--self-test",)),
-    ("dialect_syntax_gate", "tools/dialect_syntax_gate.py", ("--self-test",)),
-    ("ir_pipeline", "tools/ir_pipeline.py", ("--self-test",)),
     ("auto_pattern_mine", "tools/auto_pattern_mine.py", ("--self-test",)),
+    ("concolic_explore", "tools/concolic_explore.py", ("--self-test",)),
+    ("dialect_syntax_gate", "tools/dialect_syntax_gate.py", ("--self-test",)),
+    ("envlog_trace_hook", "tools/envlog_trace_hook.py", ("--self-test",)),
+    ("ir_passes", "tools/ir_passes.py", ("--self-test",)),
+    ("ir_pipeline", "tools/ir_pipeline.py", ("--self-test",)),
+    ("ir_printer", "tools/ir_printer.py", ("--self-test",)),
 )
 
 HONESTY = (

@@ -77,4 +77,7 @@ p751 已補上第一個有內容的 Pass：
 （`assets/gui_i18n.json`＋`tools/gui/revelune_gui.py`＋`tests/test_gui_i18n.py`）。
 
 至此階段三的四刀（IR 核心＋Pass 骨架、方言語法閘、IR→Lua printer、有內容的 Pass＋靜態證明）皆已落地；
-階段四～五仍未啟動。
+階段四～五於 p756～p758 落地（`concolic_explore.py`／`auto_pattern_mine.py`／`worker_pool.py`／
+`local_dashboard.py`），並於 p770 由 `tools/stage_pipeline.py` 把五階段串成一條端到端統一管線
+（自測 11/11、單測 9/9）。五階段「全部做完」的邊界不變：階段二、四只跑自帶無害合成夾具，
+階段一、三為唯讀靜態分析，不執行不明樣本、不碰三態、不宣稱真實腳本已被還原。

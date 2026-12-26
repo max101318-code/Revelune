@@ -40,15 +40,15 @@ ALLOWED_GET = frozenset({"/", "/health", "/report", "/stages"})
 
 STAGES = (
     {"id": 1, "name": "有界常量傳播與 XOR 解碼", "status": "PARTIALLY_RESOLVED",
-     "note": "MoonVeil 1.2.2 真樣本 341/370，剩 29 處分支域靜態證明不可安全折"},
-    {"id": 2, "name": "MoonVeil 2.0+ / IronBrew 2 動態提取", "status": "DONE",
-     "note": "離線事件流＋受控動態 hook，fail-closed 只跑合成夾具"},
+     "note": "MoonVeil 1.2.2 真樣本 341/370，剩 29 處分支域靜態證明不可安全折；統一管線階段一實跑"},
+    {"id": 2, "name": "受控動態追蹤 hook＋雙軌交叉驗證", "status": "DONE",
+     "note": "合成夾具六種事件＋雙軌 AGREE；統一管線階段二實跑，fail-closed 只跑合成夾具"},
     {"id": 3, "name": "IR／Pass／方言語法閘體系", "status": "DONE",
-     "note": "revelune.ir/1＋roundtrip 閉環＋窄域常數摺疊，只附註不碰三態"},
+     "note": "revelune.ir/1 往返閘＋窄域常數摺疊 CONSERVED/UNPROVEN；統一管線階段三實跑"},
     {"id": 4, "name": "Concolic 路徑探索＋Auto-Pattern Mining", "status": "DONE",
-     "note": "受控合成夾具，多輪差分歸因，3/3 結構模式遷移、0/5 具體值不遷移"},
+     "note": "受控合成夾具多輪差分歸因，3/3 結構模式遷移、0/5 具體值不遷移；統一管線階段四實跑"},
     {"id": 5, "name": "Worker Pool＋本地 Web UI 儀表板", "status": "DONE",
-     "note": "白名單自檢並行調度＋127.0.0.1 回環唯讀呈現，不執行不明樣本"},
+     "note": "8 項白名單自檢並行調度＋127.0.0.1 回環唯讀呈現；統一管線階段五實跑，不執行不明樣本"},
 )
 
 HONESTY = (
@@ -211,7 +211,7 @@ def self_test() -> int:
 
     snap = _load_report(None)
     check("快照綁 workerpool origin", snap["origin"].startswith("workerpool://"))
-    check("快照全部白名單任務通過", snap["tasks_passed"] == snap["tasks_total"] == 4)
+    check("快照全部白名單任務通過", snap["tasks_passed"] == snap["tasks_total"] == 8)
     check("HTML 跳脫實測", "&lt;script&gt;" in _render_html(
         {**snap, "results": [{**snap["results"][0], "summary": "<script>x</script>"}]}))
 
