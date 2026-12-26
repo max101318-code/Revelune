@@ -150,6 +150,22 @@ def test_sample_version_subfolder_is_not_the_corpus():
     assert r["checks"]["no_external_corpus"], r["findings"]
 
 
+def test_private_vip_files_are_rejected():
+    for rel in ("VIP私人工具/連結抓取工具.exe", "src/hookmode.js",
+                "runtime/hook_plugin.luau", "runtime/rb_plugin.luau",
+                "Revelune-20261226(VIP).zip"):
+        r = report(base() + [Info(f"{ROOT}/{rel}")])
+        assert r["stats"]["private_vip_hits"] == 1, rel
+        assert not r["checks"]["no_private_vip"], rel
+        assert any("private_vip_leak" in f for f in r["findings"]), rel
+
+
+def test_clean_base_has_no_private_vip_hits():
+    r = report(base())
+    assert r["stats"]["private_vip_hits"] == 0
+    assert r["checks"]["no_private_vip"]
+
+
 def test_single_oversize_is_rejected():
     r = report(base() + [Info(f"{ROOT}/huge.bin", size=M.MAX_SINGLE_FILE + 1)])
     assert not r["checks"]["size_limits"]
@@ -255,6 +271,8 @@ for name, fn in [
     ("broskie prefix is rejected", test_broskie_prefix_is_rejected),
     ("manifest csv is rejected", test_manifest_csv_is_rejected),
     ("sample version subfolder is not the corpus", test_sample_version_subfolder_is_not_the_corpus),
+    ("private VIP files are rejected", test_private_vip_files_are_rejected),
+    ("clean base has no private VIP hits", test_clean_base_has_no_private_vip_hits),
     ("single oversize is rejected", test_single_oversize_is_rejected),
     ("total uncompressed limit is rejected", test_total_uncompressed_limit_is_rejected),
     ("entry limit is rejected", test_entry_limit_is_rejected),

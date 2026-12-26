@@ -10,6 +10,8 @@
   - 無 `_zipcheck` / `__pycache__` / `obj` / `_build` 等暫存殘值；
   - 無外部 2234 樣本語料的痕跡（根層 v14.x/v15.x 資料夾、`more_sources/`、
     `broskie_` 前綴、`.lua.lua`、`MANIFEST.csv`、巢狀 `.zip`）；
+  - 無私人 VIP 條目混入開源包（`VIP私人工具/`、檔名含 `(VIP)`、
+    `src/hookmode.js`、`runtime/hook_plugin.luau`、`runtime/rb_plugin.luau`）；
   - 體積上限與單檔上限（外部語料 1.18 GB 未壓縮，正常交付遠低於此）；
   - 必要的入口、清冊、稽核器與測試、圖形 exe 必須都在包裡。
 
@@ -57,6 +59,13 @@ BANNED_SEGMENTS = {
     ".pytest_cache", "deob_output", "external", "inbox", "input_downloads",
     "obj", "processed", "scratch",
 }
+# 私人 VIP 路的自改條目：只允許存在桌面 VIP 包，絕不可混入開源交付 zip。
+PRIVATE_VIP_FILES = frozenset({
+    "src/hookmode.js",
+    "runtime/hook_plugin.luau",
+    "runtime/rb_plugin.luau",
+})
+PRIVATE_VIP_SEGMENT = "VIP私人工具"
 
 
 def _rel_name(name: str, root: str):
@@ -86,6 +95,7 @@ def audit_infos(infos, root: str = ROOT_NAME) -> dict:
     temp_hits = 0
     nested_zip = 0
     corpus_hits = 0
+    private_vip = 0
     oversized = 0
     gui = ""
 
@@ -125,6 +135,10 @@ def audit_infos(infos, root: str = ROOT_NAME) -> dict:
                 or leaf.lower().endswith(".lua.lua") \
                 or leaf.lower() in ("manifest.csv", "luraph_2234_samples.zip"):
             corpus_hits += 1
+        if rel is not None and (rel in PRIVATE_VIP_FILES
+                                or PRIVATE_VIP_SEGMENT in parts
+                                or any("(VIP)" in p for p in parts)):
+            private_vip += 1
         if GUI_RE.match(leaf):
             gui = rel
 
@@ -147,6 +161,8 @@ def audit_infos(infos, root: str = ROOT_NAME) -> dict:
         findings.append(f"nested_zip: 包中包 {nested_zip}")
     if corpus_hits:
         findings.append(f"external_corpus: 外部樣本語料痕跡 {corpus_hits}")
+    if private_vip:
+        findings.append(f"private_vip_leak: 私人 VIP 條目混入開源包 {private_vip}")
     if oversized:
         findings.append(f"oversized_entry: 單檔超過 {MAX_SINGLE_FILE:,} B 共 {oversized}")
     if uncompressed > MAX_UNCOMPRESSED:
@@ -170,6 +186,7 @@ def audit_infos(infos, root: str = ROOT_NAME) -> dict:
         "no_temp_segments": temp_hits == 0,
         "no_nested_zip": nested_zip == 0,
         "no_external_corpus": corpus_hits == 0,
+        "no_private_vip": private_vip == 0,
         "size_limits": oversized == 0 and uncompressed <= MAX_UNCOMPRESSED and len(names) <= MAX_ENTRIES,
         "required_entries": not missing,
         "gui_exe": bool(gui),
@@ -188,6 +205,7 @@ def audit_infos(infos, root: str = ROOT_NAME) -> dict:
         "gui_exe": gui,
         "temp_segments": temp_hits,
         "external_corpus_hits": corpus_hits,
+        "private_vip_hits": private_vip,
     }
     return {"ok": not findings, "checks": checks, "stats": stats, "findings": findings}
 

@@ -1210,7 +1210,9 @@ exe 內嵌 Node、可攜 Python 與 `luau-ast` 解析閘門，並會就地找到
 
 `tools/release_zip_audit.py` 把壓縮包當成中繼資料來驗：只讀中央目錄，不解壓、不執行、
 不讀成員內容、不校驗 CRC。它會擋下多根目錄、加密條目、絕對路徑／`..`、重複名稱、
-暫存殘值、包中包、外部 2234 樣本語料痕跡、體積超限，以及缺入口／清冊／圖形 exe 的包。
+暫存殘值、包中包、外部 2234 樣本語料痕跡、私人 VIP 自改條目（`VIP私人工具/`、
+`src/hookmode.js`、`runtime/hook_plugin.luau`、`runtime/rb_plugin.luau`、檔名含 `(VIP)`）、
+體積超限，以及缺入口／清冊／圖形 exe 的包。
 這道閘寫在 `build_zip.py`（覆蓋桌面前）、`prepublish_audit.py` 的第 4 項與 `verify_zip.py`
 （解包後用包裡那一份再驗一次）；`npm test` 的 `test_release_zip_audit` 用合成包把每條紅線
 逐項打紅。**樣本本體不進公開發布包**：2,234 份語料是分析輸入，不是交付物；
