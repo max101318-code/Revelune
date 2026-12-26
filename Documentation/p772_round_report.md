@@ -64,16 +64,16 @@
 - `p180` MISMATCHES 0／`p179` TOTAL NEEDLE PROBLEMS 0／`p318` unexplained 0、zip-only 0／
   `p550` 僅既有 fixture／`p684` BULLET OK 13/13／`p772_shipproof.py` SHIP_TREE_PROOF PROVEN
   （含 `V151_STATIC_PROBE_OK`、`PRIVATE_VIP_GUARD_OK`、桌面源碼乾淨、加密 exe `dd8574d2…` 未變）。
-- **強度**：__STRENGTH__；本輪是靜態診斷能力，不進凍結語料、不調權重／分母／語料。
-- **深度**：__DEPTH__；維持 `unproven_lift`，不碰三態判詞，不聲稱該 v15.1 樣本已還原。
+- **強度**：`145047.0 / 145047.0 = 1.0`（門檻 1.20，**如實未達**）；本輪是靜態診斷能力，不進凍結語料、不調權重／分母／語料。
+- **深度**：16 軸 Δ0（`_p772_depth.log`）；維持 `unproven_lift`，不碰三態判詞，不聲稱該 v15.1 樣本已還原。
 
 ## 四、交付與同步
 
 - 乾淨開源：`Revelune-20261227.zip`（7,985／191,142,374 B／`f93c274a1d95…`）與
   `Revelune-GUI-v1.1.exe`（`157f6994…`）歸檔 `乾淨開源版/`，與 `_zipbuild.zip`、
   安裝副本三側一致；桌面 `Revelune-20261226.exe` 同步為本輪乾淨 exe。
-- 私人 VIP：桌面 `Revelune-20261227(VIP).zip`（__VIP__）＝最新 `_zipbuild.zip` 全部條目，
+- 私人 VIP：桌面 `Revelune-20261227(VIP).zip`（7,989 entries／207,961,613 B／md5 `2049d0ef79bcd0dbe1a1947f1a5db521`）＝最新 `_zipbuild.zip` 全部條目，
   由 `p772_finalize.py` 動態保留使用者 20:39 自改的全部 11 檔；
   `Revelune-GUI-v1.1(VIP).exe`（75,550,912 B／`4f858dad…`）原樣未動，與 zip 內嵌入 exe 一致；
   舊 VIP 包移 `W\bak\vip_superseded_*`（未刪）。
-- GitHub `max101318-code/Revelune` main 同步（`p772_gh_sync.py`）：__GH__。
+- GitHub `max101318-code/Revelune` main 同步（`p772_gh_sync.py`）：首筆 commit `ac6a720`（7 個路徑：`tools/luraph_v151_static_probe.py`、`tests/test_luraph_v151_static_probe.py`、`README.md`、`package.json`、`Documentation/自動化腳本說明.md`、`Documentation/README_DETAILS.md`、`Documentation/p772_round_report.md`），local／remote HEAD 一致。
