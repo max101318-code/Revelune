@@ -79,7 +79,10 @@ p767 把「用連結抓取」接進 GUI（乾淨開源版）。本輪對交付�
 
 ## 六、交付與同步
 
-- 乾淨開源：歸檔 `乾淨開源版/`；GitHub `max101318-code/Revelune` main 同步（__GH__）。
+- 乾淨開源：歸檔 `乾淨開源版/`；GitHub `max101318-code/Revelune` main 同步
+  （`p769_gh_sync.py`）：首筆 commit `ac80a4e`，local／remote HEAD 一致；
+  本輪只改 4 個路徑（`README.md`、`tools/gui/link_fetch.py`、`tests/test_link_fetch.py`、
+  新增 `Documentation/p769_round_report.md`），沒有帶任何二進位進 GitHub。
 - 私人 VIP：桌面 `Revelune-20261226(VIP).zip`（7,982 entries／207,729,402 B／md5
   `4a45d8d512ad7f581bbb47882fce8323`）＝最新 `_zipbuild.zip` 全部條目，但保留使用者自改的 4 檔
   （自改 `Revelune-GUI-v1.1.exe` md5 `bb339653`、`SBOM.json`、`SHA256SUMS.txt`、
