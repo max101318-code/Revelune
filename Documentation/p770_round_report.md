@@ -73,7 +73,12 @@ FAIL／SKIPPED，且階段五的白名單覆蓋全部已落地工具**，落地�
 ## 五、交付與同步
 
 - 乾淨開源：歸檔 `乾淨開源版/`（舊 `e79e5571…`／舊 exe `7a844284…` 移 `W\bak\`，未刪）；
-  GitHub `max101318-code/Revelune` main 同步（`p770_gh_sync.py`）：__GH__。
+  GitHub `max101318-code/Revelune` main 同步（`p770_gh_sync.py`）：首筆 commit `ca0109d`
+  （11 個路徑：新增 `tools/stage_pipeline.py`、`tests/test_stage_pipeline.py`、
+  `Documentation/p770_round_report.md`；修改 `tools/worker_pool.py`、
+  `tools/local_dashboard.py`、`package.json`、`README.md`、`README_ENGINES.md`、
+  `Documentation/自動化腳本說明.md`、`Documentation/README_DETAILS.md`、
+  `Documentation/stage3_ir_design.md`），local／remote HEAD 一致。
 - 私人 VIP：桌面 `Revelune-20261226(VIP).zip`（7,984 entries／207,739,212 B／md5
   `556395bdc61a7ae71d820203c9dff1bc`）＝最新 `_zipbuild.zip` 全部條目，保留使用者自改的
   4 檔（自改 `Revelune-GUI-v1.1.exe` md5 `bb339653`、`SBOM.json` `f7174ab0`、
