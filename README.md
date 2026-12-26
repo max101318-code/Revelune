@@ -125,9 +125,9 @@ disrobe is source-available proprietary and Luactopus has no whole-repo license;
 The archive's `Revelune-GUI-v1.1.exe` is a real graphical window: unzip and double-click, and it embeds Node, a portable Python and `luau-ast`, then finds the full core in the same folder. Static mode does not execute scripts; deep lifting and the "safety audit" each have their own boundary: the safety audit is a purely static heuristic hint, not a security guarantee, and `PARTIALLY_RESOLVED` / `unproven_lift` are kept honestly.
 
 - The archive is **7,981 entries — 395.9 MB unpacked, 188.7 MB of compressed stream
-  (191.1 MB as the file you download)** (measured on the built zip, 2026-12-25; **1 MB here is
+  (191.1 MB as the file you download)** (measured on the built zip, 2026-12-26; **1 MB here is
   1,000,000 bytes**, so Windows Properties, which counts in MiB, reads the same archive as
-  377.5 MiB unpacked / 182.3 MiB for the file — that difference is units, not drift) — and most of
+  377.6 MiB unpacked / 182.3 MiB for the file — that difference is units, not drift) — and most of
   that is third-party decompilers (`decompiler-tools/`,
   302.2 MB / 7,616 entries; the 108 native .exe/.dll/.jar files inside that folder are
   178.3 MB) and the

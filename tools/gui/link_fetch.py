@@ -38,9 +38,19 @@ TIMEOUT = 25
 UA = "ReveluneLinkFetch/1.0 (+public plain-text GET)"
 
 URL_RE = re.compile(r"https?://[^\s\"'<>\)\]\}]+", re.I)
+# 使用者常把連結夾在中文句子裡（「連結：https://…，請抓」）：遇到全形標點／中日韓字元就切斷，
+# 免得整段中文被當成網址的一部分送出去。
+_URL_STOP_RE = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
+_TAIL_PUNCT = ".,;:!?'\""
 DOMAIN_RE = re.compile(
     r"^(?:[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?::\d+)?(?:[/?#].*)?$")
 HOSTPORT_RE = re.compile(r"^[A-Za-z0-9.\-]+:\d+(?:[/?#].*)?$")
+
+
+def _cut_tail(u: str) -> str:
+    """切掉網址尾端夾帶的中文／全形標點與句末標點。"""
+    u = _URL_STOP_RE.split(u or "", 1)[0]
+    return u.rstrip(_TAIL_PUNCT)
 
 
 def base_dir() -> str:
@@ -86,13 +96,15 @@ def normalize_url(raw):
         return None
     m = URL_RE.search(s)
     if m:
-        u = m.group(0).rstrip(".,;")
+        u = _cut_tail(m.group(0))
     else:
         m2 = re.match(r"^\s*loading[\s:=\-]*", s, re.I)
         rest = s[m2.end():].strip() if m2 else s
         if not rest or rest.startswith("."):
             return None
-        u = rest
+        u = _cut_tail(rest)
+        if not u:
+            return None
     if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", u):
         if re.match(
             r"^(?:localhost|127\.0\.0\.1|\[::1\]|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?:[/?#]|$)",
@@ -133,39 +145,55 @@ def _decode_body(data: bytes, encoding: str) -> bytes:
 def fetch_public(url: str) -> dict:
     """單次公開 GET：固定誠實的 UA，不偽裝、不帶 cookie、不換協定重試。
 
-    回傳 {'ok', 'status', 'data', 'content_type', 'final_url', 'error'}。
+    回傳 {'ok', 'status', 'data', 'content_type', 'final_url', 'error', 'error_code'}。
+    超過 MAX_BYTES（原始位元組或解壓後）一律如實回報 too_large，不截斷、不存半份壞檔。
     """
     req = urllib.request.Request(
         url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            status = getattr(r, "status", 200)
+            ctype = r.headers.get("Content-Type", "") or ""
+            enc = r.headers.get("Content-Encoding", "") or ""
+            final = r.geturl()
             raw = r.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raw = raw[:MAX_BYTES]
-            data = _decode_body(raw, r.headers.get("Content-Encoding", ""))
-            return {
-                "ok": True, "status": getattr(r, "status", 200), "data": data,
-                "content_type": r.headers.get("Content-Type", "") or "",
-                "final_url": r.geturl(), "error": "",
-            }
+        if len(raw) > MAX_BYTES:
+            return {"ok": False, "status": status, "data": b"", "content_type": ctype,
+                    "final_url": final, "error_code": "too_large",
+                    "error": "body larger than %d bytes" % MAX_BYTES}
+        data = _decode_body(raw, enc)
+        if len(data) > MAX_BYTES:
+            return {"ok": False, "status": status, "data": b"", "content_type": ctype,
+                    "final_url": final, "error_code": "too_large",
+                    "error": "decoded body larger than %d bytes" % MAX_BYTES}
+        return {
+            "ok": True, "status": status, "data": data, "content_type": ctype,
+            "final_url": final, "error": "", "error_code": "",
+        }
     except urllib.error.HTTPError as e:
         return {"ok": False, "status": e.code, "data": b"", "content_type": "",
-                "final_url": url, "error": "HTTP %s %s" % (e.code, e.reason)}
+                "final_url": url, "error_code": "http",
+                "error": "HTTP %s %s" % (e.code, e.reason)}
     except Exception as e:
         return {"ok": False, "status": 0, "data": b"", "content_type": "",
-                "final_url": url, "error": "%s: %s" % (type(e).__name__, e)}
+                "final_url": url, "error_code": "network",
+                "error": "%s: %s" % (type(e).__name__, e)}
 
 
 def looks_like_plain_text(data: bytes) -> bool:
     """只要判定抓回的是不是純文字（非二進位、非 HTML 防護／驗證頁）。
 
     這裡不做任何繞過，單純拒絕把防護頁或二進位當成 Lua 存檔。
+    UTF-8 BOM 先剝掉再判，免得 BOM + HTML 的頁面混過純文字檢查。
     """
+    if data.startswith(b"\xef\xbb\xbf"):
+        data = data[3:]
     if not data or b"\x00" in data[:4000]:
         return False
     head = data[:4000].decode("utf-8", "replace").lstrip().lower()
-    if head.startswith("<!doctype html") or head.startswith("<html"):
-        return False
+    for lead in ("<!doctype html", "<html", "<head", "<body", "<!--", "<script"):
+        if head.startswith(lead):
+            return False
     try:
         data.decode("utf-8")
         return True
@@ -183,7 +211,7 @@ def grab(raw_input, code: str) -> dict:
         return {"ok": False, "error_code": "bad_url", "detail": raw_input or ""}
     r = fetch_public(url)
     if not r["ok"]:
-        ec = "http" if r["status"] else "network"
+        ec = r.get("error_code") or ("http" if r["status"] else "network")
         return {"ok": False, "error_code": ec, "status": r["status"],
                 "detail": r["error"], "url": url}
     data = r["data"]
