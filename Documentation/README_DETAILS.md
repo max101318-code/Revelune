@@ -1304,6 +1304,18 @@ GET 且只認 `/`、`/health`、`/report`、`/stages`，其餘方法 405、其�
 五階段「全部做完」的邊界不變：階段二、四只跑自帶無害合成夾具，階段一、三為唯讀
 靜態分析，階段五只調度白名單自檢；不執行不明樣本、不碰三態、不宣稱真實腳本已還原。
 
+**p772（v15.1 靜態結構探針）**：`tools/luraph_v151_static_probe.py`＋
+`tests/test_luraph_v151_static_probe.py` 只讀文字並呼叫 `bin/luau-ast.exe`，量出
+派發迴圈、外層 17 參數（含重名）maker 與派發迴圈的巢狀間距、classic／outer VM
+模型數、`state_vars` 數與 `rPy[...]` 常數表分布；`verdict` 固定
+`STATIC_ONLY_NO_LIFT`（信心附註，不是三態判詞），缺 `state_vars` 時如實標
+`trace_required=true`，不執行 Lua、不產出還原腳本。自測 8/8、單測 8/8。
+對一筆 v15.1 真實殼的離線量測（只記結構與位元組數，樣本本體不進公開包）：
+8,066,447 B／2 行，4 個派發迴圈、227 個 `rPy` 條目（124 函式／6 字面值／97 運算式）、
+classic VM 模型 0、outer 模型 4 但 `state_vars` 0、`trace_required=true`；
+這正是「行為追蹤沒產出就退回 UNRESOLVED」的靜態成因。開源路線要真正解這類
+v15.1 殼，仍須補上純靜態 VM 狀態變數還原，而非靠執行或不明外部服務。
+
 ### VM 結構化映射交叉驗證與基準語料（2026-12-21，階段二子任務一）
 
 vendored 的 MoonVeilProfileToolkit `analyze` 會把 2.0.26 的 table-dispatch VM 匯出成
