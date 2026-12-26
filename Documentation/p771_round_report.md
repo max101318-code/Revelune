@@ -69,7 +69,7 @@
   `Revelune-GUI-v1.1.exe`（`beae1df0…`）歸檔 `乾淨開源版/`，與 `_zipbuild.zip`、
   安裝副本三側一致；桌面 `Revelune-20261226.exe`（`beae1df0…`）為使用者要求的乾淨 exe 同步版。
 - 私人 VIP：桌面 `Revelune-20261226(VIP).zip`（7,987 entries／207,943,842 B／
-  md5 __VIPMD5__）＝最新 `_zipbuild.zip` 全部條目，保留使用者 20:39 自改的全部 11 檔；
+  md5 532f7a78ea3c4fc4753481bee8ce1787）＝最新 `_zipbuild.zip` 全部條目，保留使用者 20:39 自改的全部 11 檔；
   `Revelune-GUI-v1.1(VIP).exe`（75,550,912 B／`4f858dad…`）原樣未動，與 zip 內嵌入 exe 一致。
   舊 VIP 包 `4237b8f8…` 移 `W\bak\vip_superseded_*`（未刪）。
-- GitHub `max101318-code/Revelune` main 同步（`p771_gh_sync.py`）：__GH__。
+- GitHub `max101318-code/Revelune` main 同步（`p771_gh_sync.py`）：首筆 commit `953a8b3`（3 個路徑：`tools/release_zip_audit.py`、`tests/test_release_zip_audit.py`、`Documentation/README_DETAILS.md`，另含 `Documentation/p771_round_report.md`），local／remote HEAD 一致。
