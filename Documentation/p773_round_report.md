@@ -76,4 +76,5 @@
   （已吸收的 10 檔由本輪開源新版提供）；桌面 `Revelune-GUI-v1.1(VIP).exe`
   （81,518,075 B／`40cc5d65…`）原樣未動，且已原樣嵌入新 VIP zip，兩側一致；
   舊 VIP 包移 `bak/vip_superseded_*`（未刪）。
-- GitHub `max101318-code/Revelune` main 同步（`p773_gh_sync.py`），同步後核對 local／remote HEAD。
+- GitHub `max101318-code/Revelune` main 同步（`p773_gh_sync.py`）：首筆 commit
+  `1f68bd3`（16 個路徑），local／remote HEAD 一致。
