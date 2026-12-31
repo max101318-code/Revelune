@@ -873,3 +873,9 @@ buffer、8 位元組 XOR key、`ldexp` 雙精度、暫存器提升成 Luau／Lua
   `2ef18387` 反而比包內 `5313d531` 更新、`MoonsecDeobfuscator`（GPL-3.0）與
   `prometheus`（自訂 PROMETHEUS LICENSE）非 MIT/Apache 且無實質源碼增量、
   `the-big-unveilr-v1-main` 與 `zala-src-main` 無上游 URL／commit 可釘選。
+
+## Lua 5.4.8 Windows x64 binaries (p773)
+
+- `tools/lua54/lua54.exe`、`tools/lua54/lua54.dll`：LuaBinaries 官方預編譯
+  （Lua.org 原始碼，MIT License，https://www.lua.org/license.html），
+  來源見 `tools/lua54/README.txt`；供受控沙盒後備使用，不執行不明樣本。

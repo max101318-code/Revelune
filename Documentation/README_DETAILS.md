@@ -1305,7 +1305,7 @@ GET 且只認 `/`、`/health`、`/report`、`/stages`，其餘方法 405、其�
 靜態分析，階段五只調度白名單自檢；不執行不明樣本、不碰三態、不宣稱真實腳本已還原。
 
 **p772（v15.1 靜態結構探針）**：`tools/luraph_v151_static_probe.py`＋
-`tests/test_luraph_v151_static_probe.py` 只讀文字並呼叫 `bin/luau-ast.exe`，量出
+`tests/test_luraph_v151_static_probe`、`test_ib1_absorbed.py` 只讀文字並呼叫 `bin/luau-ast.exe`，量出
 派發迴圈、外層 17 參數（含重名）maker 與派發迴圈的巢狀間距、classic／outer VM
 模型數、`state_vars` 數與 `rPy[...]` 常數表分布；`verdict` 固定
 `STATIC_ONLY_NO_LIFT`（信心附註，不是三態判詞），缺 `state_vars` 時如實標

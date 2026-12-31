@@ -884,6 +884,42 @@
       ],
       "needsNote": "上游 MIT 純 Python 已逐位元組 vendored 於 <本夾>/decompiler-tools/2-deobfuscators/MoonveilProfileToolkit/ (見 SOURCE.txt); 解析器需 Node.js; 受支援的呼叫路徑是 auto-decompile.py 派工到 tools/moonveil_profile.py; 輸出附狀態與引擎自報檔頭, 不是還原完成宣告.",
       "timeout": 480
+    },
+    {
+      "name": "ironbrew1_fork",
+      "label": "luraph-v14x-v15-deobfuscator fork 的 ironbrew1/ 子模組（樹內 vendored，見該夾 IRONBREW1.md；Luau AST 插樁抓 VM proto＋符號執行提升回 Luau 原始碼，對應 tools/ironbrew1_fork_run.py，只接受上游 --detect 自判為 ironbrew1 的檔，opt-in：detect 留空、不進任何棒次列、不在 --static-only，只能 --order ironbrew1_fork,... 手動點名；無等價性證明，交付封頂 PARTIALLY_RESOLVED / unproven_lift）",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/ironbrew1_fork_run.py",
+        "{input}",
+        "{output}"
+      ],
+      "cwd": "$DEOB_ROOT",
+      "needs": [
+        "$DEOB_ROOT/tools/ironbrew1_fork_run.py"
+      ],
+      "timeout": 300
+    },
+    {
+      "name": "ironbrew2_run",
+      "label": "IronBrew2 CLI＋樹內 unluac-rs／cLuaDecompiler 位元碼還原後備，對應 tools/ironbrew2_run.py；opt-in：detect 留空、不進任何棒次列、不在 --static-only，只能 --order ironbrew2_run,... 手動點名；無等價性證明，交付封頂 PARTIALLY_RESOLVED / unproven_lift",
+      "enabled": false,
+      "detect": [],
+      "brands": [],
+      "cmd": [
+        "python",
+        "$DEOB_ROOT/tools/ironbrew2_run.py",
+        "{input}",
+        "{output}"
+      ],
+      "cwd": "$DEOB_ROOT",
+      "needs": [
+        "$DEOB_ROOT/tools/ironbrew2_run.py"
+      ],
+      "timeout": 300
     }
   ]
 }
